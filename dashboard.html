@@ -1,0 +1,342 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CrisisSignal | Network lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f1;color:#142831;font:15px/1.45 system-ui,sans-serif}
+main,header>div{max-width:1420px;margin:auto;padding:0 4%}header{background:white;border-bottom:1px solid #dde1df}
+header>div,.row,.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header>div{height:68px}b.logo{font-size:21px;letter-spacing:-1px}b.logo:before{content:'✳';color:#00796e;margin-right:8px;font-size:25px}
+small,label,th{font-size:11px;letter-spacing:1.1px;text-transform:uppercase;font-weight:650}
+small{color:#006e63}h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,3vw,42px);letter-spacing:-1.6px}h2{font-size:18px;letter-spacing:-.45px}p{color:#52646b;font-size:14px}
+.intro{margin:26px 0 20px}button,select{background:white;color:inherit;padding:9px 12px;border:1px solid #ccd6d3;border-radius:7px;cursor:pointer;font:600 13px system-ui;max-width:100%}button:hover,select:hover{border-color:#00a891}
+.grid{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(325px,1fr);gap:18px;margin-bottom:18px}
+section{background:white;border-radius:15px;border:1px solid #dfe5e2;overflow:hidden;padding:20px;min-width:0}
+.dark{background:#102331;color:#effafa;border:none;display:flex;flex-direction:column}
+.dark p,.dark label{color:#a1b9c6}.dark button,.primary{background:#89f1cd;color:#0d302b;border:none}
+.dark svg{display:block;width:100%;flex:1;min-height:300px;max-height:460px}
+.controls{border-top:1px solid #38505f;padding-top:14px;margin-top:10px}input{accent-color:#63ddbd;min-width:70px;flex:1}
+#legend{font-size:12px;color:#bbccda;display:flex;flex-wrap:wrap;gap:12px}#legend span:before{content:'●';color:var(--c);margin-right:4px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid #344a59;margin-top:14px;padding-bottom:12px;gap:6px}
+.stats b{display:block;font-size:22px;font-weight:600}.stats label{font-size:10px}
+aside{display:flex;flex-direction:column;gap:14px;min-width:0}
+#post{font-size:18px;font-weight:550;line-height:1.45;margin:14px 0;letter-spacing:-.35px;overflow-wrap:anywhere}
+#list{overflow:auto;height:198px;margin-top:10px}
+#list button{display:block;width:100%;text-align:left;border:0;border-radius:0;border-top:1px solid #e3e8e7;padding:12px 8px}
+#list button.active{background:#e0f5ef;border-left:3px solid #087a6c}
+#list span{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;margin-top:4px;font-weight:400}
+#list strong{color:#007366;float:right;font-size:11px}
+#detail{flex:1}#review{background:#056b61;color:white;margin-top:15px}
+#result{margin-top:9px;color:#07685d}
+table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums;font-size:13px}
+th,td{border-bottom:1px solid #e6eae9;padding:8px 3px}th:first-child,td:first-child{text-align:left}th{color:#607078;font-size:10px}td button{border:none;color:#006e63;padding:2px}
+summary{cursor:pointer;font-weight:600}details{margin:14px 0}footer{padding-bottom:35px}#impact{background:#eef5f2;padding:12px;border-radius:8px;margin:12px 0}#impact p{margin-top:3px}
+@media(max-width:850px){.grid{grid-template-columns:1fr}section{padding:14px}.stats label,th{font-size:9px;letter-spacing:0}.dark svg{min-height:220px}header>div{height:auto;padding-block:12px}#list{height:150px}}
+@media(max-width:480px){#table th,#table td{font-size:10px;padding:6px 1px}#table td:first-child{min-width:58px}#table th{font-size:8px}}
+@media(max-width:480px){#generalize td{font-size:10px;padding:6px 1px}#generalize th{font-size:8px;padding:6px 1px;letter-spacing:0}#generalize td:first-child{max-width:75px}}
+</style>
+<style>
+#list{height:210px}.dark svg{max-height:490px}#detail p,section>p{margin:8px 0}
+.bar{height:10px;background:#e6efed;border-radius:8px;overflow:hidden;margin:5px 0 12px}
+.bar div{height:100%;background:#08796c}.muted div{background:#738795}
+#legend{margin:8px 0}a{color:#006e63}.dark svg g:focus{outline:2px solid white}
+#map{background:radial-gradient(ellipse at center,#193646,transparent 70%)}
+</style>
+<style>
+textarea{width:100%;padding:12px;border-radius:8px;border:1px solid #b9cbc9;margin:8px 0;font:15px/1.45 system-ui;resize:vertical}
+#classify{background:#006f61;color:white}#decision{background:#edf5f2;border-radius:8px;padding:12px;margin:12px 0}
+#decision b{font-size:17px}#event{font-size:15px;padding:12px}
+#graph svg{max-height:360px;min-height:240px}#graph p{font-size:13px}
+#graph .stats{margin-bottom:8px}#table{overflow:auto}#table td:first-child{min-width:100px}
+#legend{gap:8px}.intro p{margin-top:6px}#info{min-height:46px}
+#labels p{display:flex;justify-content:space-between;gap:12px}
+#labels{margin:12px 0}#note{font-size:13px}#detail{min-width:0}
+</style>
+<header><div><b class="logo">CrisisSignal</b><small>US events / Research only</small></div></header>
+<main><div class="intro row"><div><h1>Who gets mentioned in a crisis?</h1><p id="summary"></p></div>
+<select id="event" aria-label="US event"></select></div>
+<div class="grid">
+<section class="dark" id="graph"><div class="row"><h2>Co-mention network</h2><label id="eventName"></label></div>
+<div class="stats" id="stats"></div>
+<svg id="map" viewBox="0 0 690 370" aria-label="Pseudonymous accounts tagged together in tweets"></svg>
+<div id="legend"></div><p id="info"></p>
+<p>Each line connects accounts tagged in the same tweet. Thicker lines indicate more shared tweets. The view shows the 45 accounts with the greatest total tie weight.</p></section>
+<section id="detail"><small>Portable text baseline</small><h2>Is someone asking for help?</h2>
+<p>Try an example or enter English text. This lightweight model runs in your browser.</p>
+<textarea id="input" rows="4" maxlength="2000" aria-label="Tweet text" spellcheck="false"></textarea>
+<div class="row"><button id="classify">Check text</button><button id="next">Next example</button></div>
+<div id="decision" role="status"></div>
+<p id="note">Sentiment was trained on airline tweets. Intent, topic and the review flag can disagree. Archived cases use a separate contextual intent model. This tool can miss emergencies and never sends alerts.</p>
+<details><summary>How the score works</summary><p>The text model uses individual words and adjacent pairs. A positive margin above the decision threshold flags a possible request. The margin is not a probability. Development data determined the threshold. The model favors precision and prioritizes human review only.</p></details>
+</section></div>
+<section style="margin-bottom:18px;overflow:auto">
+<h2>Request, offer or discussion?</h2>
+<p>A request describes an unmet need or asks for help. An offer makes aid available. Discussion includes news, sympathy and general fundraising. The model classifies wording, so a person asking for someone else still counts as a request.</p>
+<details><summary id="intentSummary">Intent check</summary>
+<p>Rows show the assigned category. Columns show the contextual prediction. An assistant reviewed a targeted sample of 72 archived tweets, excluding two ambiguous cases. These judgments are exploratory. The dataset lacks a dedicated offer label.</p>
+<table><thead><tr><th>Assigned</th><th>Request</th><th>Offer</th><th>Discussion</th></tr></thead><tbody id="intentCheck"></tbody></table>
+<p id="contrastCheck"></p></details></section>
+<section id="generalize" style="margin-bottom:18px;overflow:auto">
+<div class="row"><h2>Can the detector generalize to another storm?</h2>
+<select id="storm" aria-label="Evaluation set">
+<option value="unseen">All unseen storms</option>
+<option value="hurricane_dorian_2019">Dorian · 2019</option>
+<option value="hurricane_irma_2017">Irma · 2017</option>
+<option value="hurricane_maria_2017">Maria · 2017</option>
+<option value="expanded">Original five test sets</option>
+</select>
+<select id="measure" aria-label="Review policy"><option value="matched">Match previous volume</option><option value="fixed">Original 1.47% quota</option><option value="threshold">Development thresholds</option></select></div>
+<p id="sample"></p>
+<table><thead><tr><th>Model</th><th>Reviews</th><th>Precision</th><th>Recall</th><th>Found</th><th>False alerts</th><th>Missed</th></tr></thead><tbody id="comparisons"></tbody></table>
+<h2 style="margin-top:20px">Where do false alerts come from?</h2>
+<p>Counts by the original human label. A false alert here means a label mismatch. It does not establish deception.</p>
+<table><thead><tr><th>Human label</th><th>Frozen pair</th><th>Mined pair</th><th>Random mix</th><th>Mined mix</th><th>Intent blend</th></tr></thead><tbody id="errors"></tbody></table>
+<p id="turnover"></p>
+<p id="contrast" style="margin-top:10px;background:#edf5f2;padding:12px"></p>
+<p id="joint"></p><details><summary>Training and evaluation</summary><p>Each new storm is excluded from that fold’s training and threshold selection. The original comparison uses the familiar five test sets. US place references filter the new hurricane collections, including Puerto Rico. Author locations are unknown. The matched comparison ranks the same number of tweets as the previous model flagged for each storm. The smaller quota ranks about 1.47% of each storm. Both require a complete batch. The threshold view uses development data to set each model’s own cutoff.</p>
+<p>The frozen control adds the extra training records. The fine-tuned model updates MiniLM’s last transformer block and classification head. The combined classifier also uses word evidence and request phrases. BGE and E5 each use a separate classifier with word features. The evidence model uses earlier, related reports and their model scores. Both mixes combine the frozen pair, fine-tuned scores and wording cues. Mined training uses out-of-fold difficult negatives from training only. The random version has the same sample size and training schedule. The new models use a 55% development recall floor. Historical models used 45%. Compare equal workloads to separate ranking from threshold effects. A shared region or similar wording cannot establish an independent source. These scores predict dataset labels. No message reaches a government agency.</p></details>
+</section>
+<section style="margin-bottom:18px;overflow:auto">
+<div class="row"><h2>How many requests can a reviewer find?</h2><button id="goReview">Review test tweets</button></div>
+<p>Same 5,028 test tweets, same 74 reviews. Rankings cover the entire archive, across all five events.</p>
+<table><thead><tr><th>Model</th><th>Precision</th><th>Recall</th><th>Found</th><th>False alerts</th><th>Missed</th></tr></thead><tbody id="ranked"></tbody></table>
+<div id="impact2" style="padding:12px;background:#edf5f2;margin:10px 0"></div>
+<details><summary>What happens without a fixed review budget?</summary><p id="free"></p>
+<p>MiniLM encodes each tweet. The hybrid adds word features. The network model also uses prior co-mentions, repeated wording and place matches from the same event. Development thresholds require 45% recall on development data. The fixed budget is a retrospective comparison using the old queue size. It requires the complete batch.</p>
+<p>Held-out event results use separate models for each event. Their thresholds can differ, so pooled rankings across those models are exploratory. All test results use previously examined archives.</p></details>
+</section>
+<div class="grid">
+<section id="table"><h2>Which signals help identify requests?</h2>
+<p id="splits"></p><table><thead><tr><th>Model</th><th>Precision</th><th>Recall</th><th>F1</th><th>Missed</th><th>False alerts</th></tr></thead><tbody id="scores"></tbody></table>
+<div id="impact"></div>
+<h2>Text baseline by event</h2><table><thead><tr><th>Event</th><th>Test size</th><th>Found</th><th>Missed</th><th>False alerts</th></tr></thead><tbody id="breakdown"></tbody></table>
+<p id="transfer"></p><p>Maryland has no labeled requests in this collection. Its recall cannot be estimated. The test split contains the same events as training.</p></section>
+<section><div class="row"><h2>Account rankings</h2><select id="rank" aria-label="Account ranking"><option value="pr">PageRank</option><option value="bc">Betweenness</option><option value="degree">Partners</option></select></div>
+<p>Choose an account to highlight its visible ties.</p>
+<table><thead><tr><th>Account</th><th>Partners</th><th>PageRank</th><th>Betweenness</th></tr></thead><tbody id="leaders"></tbody></table>
+<p>Partners and weighted PageRank use the full event graph. Betweenness measures shortest paths in the displayed subgraph only. Communities use Louvain on that subgraph.</p></section>
+</div>
+<section style="margin-bottom:18px;overflow:auto">
+<h2>How well do the other models transfer?</h2>
+<p>Each row uses a different test set. Macro F1 gives each label equal weight.</p>
+<table><thead><tr><th>Prediction</th><th>Training</th><th>Test</th><th>Accuracy</th><th>Macro F1</th></tr></thead><tbody id="bench"></tbody></table>
+<details open><summary>Why claims stay unverified</summary>
+<p id="claimNote"></p><p id="mediaNote"></p><p>MediaEval labels the accompanying image. Text alone cannot verify a claim. The review queue never removes or downgrades a request based on this experiment or its sentiment.</p></details>
+<p>Sources include <a href="https://www.cs.ucsb.edu/~william/data/liar_dataset.zip">LIAR</a>, <a href="https://www.kaggle.com/datasets/crowdflower/twitter-airline-sentiment">US airline sentiment</a> and the <a href="https://github.com/MKLab-ITI/image-verification-corpus">MediaEval image verification corpus</a>.</p>
+</section>
+<section style="margin-bottom:18px">
+<div class="row"><h2>Review archived tweets</h2><select id="strategy" aria-label="Review model"><option value="context" selected>BGE + E5</option><option value="intentMix">Intent blend</option><option value="intentModel">Intent model</option><option value="hardStack">Mined mix</option><option value="randomStack">Random mix</option><option value="hardFT">Mined pair</option><option value="cutPair">Mined pair · threshold</option><option value="support">BGE + E5 with evidence</option><option value="hybrid">MiniLM + words · top 74</option><option value="tuned">Fine-tuned · top 74</option><option value="fusion">Fine-tuned + words · top 74</option><option value="fixed">Network · top 74 overall</option><option value="free">Network · uncapped</option><option value="old">Text baseline</option></select><select id="filter" aria-label="Review filter"><option value="flagged">Flagged</option><option value="missed">Missed requests</option><option value="false">False alerts</option><option value="avoided">False alerts removed</option><option value="introduced">New false alerts</option><option value="lost">Requests lost</option><option value="gained">Requests gained</option><option value="Request">Requests</option><option value="Offer">Offers</option><option value="Discussion">Discussion</option><option value="related">With earlier matches</option><option value="all">All tweets</option></select></div>
+<p>To compare reports, open a storm packet from data/context/review and choose “With earlier matches”. Storm packets open with the intent blend at the matched workload. The mined pair threshold option uses its own cutoff. The five original data/us event test files use the 74-review quota for contextual models. Other files use the text baseline. Change filters compare intent rankings with the mined mix and other rankings with frozen BGE + E5. Decisions stay in this tab until cleared. Nothing is sent. Contact details may remain in historical posts.</p>
+<div class="row"><input type="file" id="file" accept=".json" style="max-width:100%;margin:10px 0"><button id="clear">Clear review</button></div>
+<p id="batch" role="status"></p>
+<div hidden id="reviewBox"><div id="reviewText" style="overflow-wrap:anywhere;margin:12px 0"></div><p id="reviewLabel"></p><p id="reviewContext"></p><p id="evidence" style="white-space:pre-line;background:#edf5f2;padding:12px"></p>
+<div id="matches" style="margin:12px 0;overflow-wrap:anywhere"></div><label>Local review <select id="decisionStatus"><option>Pending</option><option>Needs corroboration</option><option>Duplicate</option><option>Request seen</option><option>Dismiss</option></select></label>
+<div class="row"><button id="prev">Previous</button><b id="position"></b><button id="advance">Next</button></div></div>
+</section>
+<footer><details><summary>All humanitarian labels</summary><div id="labels"></div></details>
+<p>Adapted from Alam, Qazi, Imran and Ofli (2021), <a href="https://huggingface.co/datasets/QCRI/HumAID-events">HumAID</a>. US-focused event collections from 2017 to 2019. Author location is unverified. Co-mentions do not establish contact, endorsement or response. The graph uses pseudonymous labels. Review text appears only when you open a local file.</p></footer></main>
+<script>
+const data=/*DATA*/;
+const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US'),pct=v=>(v*100).toFixed(1)+'%';
+const examples=['We need help, stranded in Houston with rising water. Please send a boat for rescue.','We can deliver drinking water to families today. Message us for pickup.','Thanks to the volunteers who delivered supplies yesterday.','Roads are closed due to flooding. Avoid driving through standing water.'];
+let example=0,selected=null;
+function countsFor(text){
+ const model=data.model,words=text.toLowerCase().replace(/https?:\/\/\S+|@[a-z0-9_]+/g,' ').match(/[a-z]+/g)||[];
+ if(!words.length)return null;
+ const counts=new Map();
+ for(const term of words.concat(words.slice(1).map((v,i)=>words[i]+' '+v))){
+ let h=2166136261;
+ for(let i=0;i<term.length;i++)h=Math.imul(h^term.charCodeAt(i),16777619)>>>0;
+ const k=h%model.dim;counts.set(k,(counts.get(k)||0)+1)
+ }
+ return counts
+}
+function score(text){
+ const counts=countsFor(text),model=data.model;
+ if(!counts)return null;
+ let norm=0,dot=0;
+ for(const [k,n] of counts){
+ const [idf,w]=model.weights[k]||[model.unknown,0],x=(1+Math.log(n))*idf;
+ norm+=x*x;dot+=x*w
+ }
+ return dot/Math.sqrt(norm)+model.bias-model.cutoff
+}
+function classify(text,name){
+ const model=name==='intent'?data.portableIntent:data.signals[name],counts=countsFor(text);
+ if(!counts)return null;
+ const dot=model.bias.map(()=>0);
+ let norm=0;
+ for(const [k,n] of counts){
+  const entry=model.weights[k];if(!entry)continue;
+  const x=(1+Math.log(n))*entry[0];norm+=x*x;
+  dot.forEach((_,i)=>dot[i]+=x*entry[i+1])
+ }
+ const scores=dot.map((d,i)=>model.bias[i]+d/(Math.sqrt(norm)||1));
+ const best=scores.length===1?Number(scores[0]>0):scores.indexOf(Math.max(...scores));
+ return {scores,label:norm?model.labels[best].replaceAll('_',' '):'insufficient vocabulary'}
+}
+function context(text,intent){
+ return '<b>Intent · '+(intent||classify(text,'intent').label)+'</b><br>Sentiment · '+classify(text,'sentiment').label+'<br>Topic · '+classify(text,'topic').label+'<br>Claim · Unverified'
+}
+function run(){
+ const m=score($('input').value);
+ $('decision').innerHTML=m===null?'Enter some English words.':'<b>'+(m>=0?'Possible request for help':'Below the review threshold')+'</b><p>Margin '+(m>=0?'+':'')+m.toFixed(3)+' · Text only</p><p>'+context($('input').value)+'</p>'
+}
+$('input').oninput=()=>{$('decision').textContent='Check the edited text to update the result.'};
+$('classify').onclick=run;
+$('next').onclick=()=>{$('input').value=examples[++example%examples.length];run()};
+$('input').value=examples[0];run();
+$('bench').innerHTML=Object.entries(data.signals).map(([key,{stats:s}])=>'<tr><td>'+({claims:'US political claims',topic:'HumAID topic',media:'Image label',sentiment:'Airline sentiment'})[key]+'</td><td>'+fmt(s.train)+'</td><td>'+fmt(s.test)+'</td><td>'+pct(s.accuracy)+'</td><td>'+s.macro.toFixed(3)+'</td></tr>').join('');
+const claim=data.signals.claims.stats;
+$('claimNote').textContent='On '+claim.test+' US political claims attributed to Twitter from held-out speakers, the model got '+(claim.confusion[0][0]+claim.confusion[1][1])+' correct. Always guessing false got '+Math.round(claim.baseline*claim.test)+' correct. This small benchmark does not establish accuracy on emergency claims.';
+const media=data.signals.media.stats;
+$('mediaNote').textContent='A model trained on Hurricane Sandy captions identified '+media.confusion[0][0]+' of '+(media.confusion[0][0]+media.confusion[0][1])+' fake-image posts in the Boston test. It incorrectly flagged '+media.confusion[1][0]+' real-image posts. Always guessing real would score '+pct(media.confusion[1].reduce((a,b)=>a+b)/media.test)+' accuracy.';
+$('summary').textContent=fmt(data.splits.reduce((a,b)=>a+b))+' tweets · '+data.labels.requests_or_urgent_needs+' labeled requests or urgent needs · 5 events';
+$('splits').textContent=data.splits.map((v,i)=>fmt(v)+' '+['training','development','test'][i]).join(' · ');
+$('scores').innerHTML=data.results.map((r,i)=>'<tr><td>'+['First text model','Network only','Both','Text baseline'][i]+'</td><td>'+pct(r.precision)+'</td><td>'+pct(r.recall)+'</td><td>'+r.f1.toFixed(3)+'</td><td>'+r.fn+'</td><td>'+r.fp+'</td></tr>').join('');
+const result=data.results[3],base=data.results[0];
+$('impact').textContent='The text model found '+result.tp+' of '+(result.tp+result.fn)+' labeled requests. Against the text baseline, false alerts fell from '+base.fp+' to '+result.fp+', while misses rose from '+base.fn+' to '+result.fn+'. No posts are forwarded.';
+const total=k=>data.transfer.reduce((n,r)=>n+r[k],0);
+$('transfer').textContent='When each test event was excluded from both training and tuning, pooled precision was '+pct(total('tp')/(total('tp')+total('fp')))+' and recall was '+pct(total('tp')/(total('tp')+total('fn')))+'.';
+$('breakdown').innerHTML=data.events.map(e=>{const m=e.metrics;return '<tr><td>'+e.name+'</td><td>'+fmt(m.tp+m.tn+m.fp+m.fn)+'</td><td>'+m.tp+'</td><td>'+m.fn+'</td><td>'+m.fp+'</td></tr>'}).join('');
+$('labels').innerHTML=Object.entries(data.labels).sort((a,b)=>b[1]-a[1]).map(([name,n])=>'<p>'+name.replaceAll('_',' ')+' <b>'+fmt(n)+'</b></p>').join('');
+$('event').innerHTML=data.events.map((e,i)=>'<option value="'+i+'">'+e.name+' ('+e.year+')</option>').join('');$('event').value=3;
+function draw(){
+ const e=data.events[+$('event').value],{nodes,edges,accounts,ties,posts}=e.graph;
+ $('eventName').textContent=e.name;
+ $('stats').innerHTML=[['Tweets',e.size],['Requests',e.positive],['Accounts',accounts],['Pairs',ties]].map(([name,n])=>'<div><label>'+name+'</label><b>'+fmt(n)+'</b></div>').join('');
+ const colors=['#66e4cf','#ffb46b','#a699ff','#f58bab','#76bfff','#dae87e','#bdc8cf'];
+ const xy=nodes.map(n=>[25+640*n.x,24+322*n.y]);
+ const max=Math.max(...nodes.map(n=>n.pr));
+ const active=new Set([selected]);
+ $('map').innerHTML=edges.map(([a,b,w])=>{
+ const lit=a===selected||b===selected;if(lit){active.add(a);active.add(b)}
+ return '<line x1="'+xy[a][0]+'" y1="'+xy[a][1]+'" x2="'+xy[b][0]+'" y2="'+xy[b][1]+'" stroke="#adebdc" stroke-width="'+(1+Math.log(w))+'" opacity="'+(lit?.95:selected===null?.3:.08)+'"/>'
+ }).join('')+nodes.map((n,i)=>'<g data-id="'+i+'" style="cursor:pointer" transform="translate('+xy[i].join(' ')+')"><title>A'+(i+1)+' · '+n.degree+' partners</title><circle r="'+(5+10*Math.sqrt(n.pr/max))+'" fill="'+colors[Math.min(n.g,6)]+'" stroke="'+(i===selected?'white':'#102331')+'" stroke-width="2" opacity="'+(selected===null||active.has(i)?1:.32)+'"/></g>').join('');
+ $('legend').innerHTML=colors.slice(0,Math.max(...nodes.map(n=>n.g))+1).map((c,i)=>'<span style="--c:'+c+'">'+(i===6?'Others':'G'+(i+1))+'</span>').join('');
+ $('info').textContent=selected===null?fmt(posts)+' tweets tagged at least two accounts. Dot size represents PageRank. Select a dot for details.':'A'+(selected+1)+' · Group '+(nodes[selected].g+1)+' · '+nodes[selected].degree+' partners overall · '+(active.size-1)+' shown. Select again to clear.';
+ const key=$('rank').value;
+ $('leaders').innerHTML=nodes.map((n,i)=>i).sort((a,b)=>nodes[b][key]-nodes[a][key]).slice(0,6).map(i=>{const n=nodes[i];return '<tr><td><button data-id="'+i+'">A'+(i+1)+'</button></td><td>'+n.degree+'</td><td>'+n.pr.toFixed(4)+'</td><td>'+n.bc.toFixed(3)+'</td></tr>'}).join('')
+}
+function inspect(e){const el=e.target.closest('[data-id]');if(el){const i=+el.dataset.id;selected=selected===i?null:i;draw()}}
+$('leaders').onclick=inspect;$('map').onclick=inspect;$('event').onchange=()=>{selected=null;draw()};$('rank').onchange=draw;draw();
+let reviews=[],queue=[],cursor=0,generation=0;
+const audit=data.intent.audit;
+$('intentSummary').textContent='Explore '+audit.size+' reviewed examples · '+audit.correct+' matched';
+$('intentCheck').innerHTML=audit.confusion.map((row,i)=>'<tr><td>'+data.portableIntent.labels[i]+'</td>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('');
+$('contrastCheck').textContent='A separate check on fictional wording contrasts matched '+data.intent.contrast.correct+' of '+data.intent.contrast.size+'. Both checks informed development. The intent blend uses development data to weight the mined and intent models. It never excludes a post solely because of its predicted intent.';
+function showBenchmark(){
+ const experiment=data.hard[$('storm').value],sample={...data.fine[$('storm').value],...experiment},mode=$('measure').value;
+ sample.intentModel=data.intent.results[$('storm').value];sample.intentMix=data.intent.combined[$('storm').value];
+ const models=['previous','control','tuned','fusion','bge','e5','blend','evidence','randomFT','hardBGE','hardE5','hardFT','randomStack','hardStack','intentModel','intentMix'],labels=['Previous MiniLM + words','Frozen + extra data','Fine-tuned MiniLM','Fine-tuned + words','BGE + words','E5 + words','BGE and E5','BGE and E5 + evidence','Random negatives · pair','Mined · BGE','Mined · E5','Mined · pair','Random mix','Mined mix','Intent model','Intent blend'];
+ $('sample').textContent=fmt(sample.size)+' tweets · '+sample.positive+' labeled requests · '+(mode==='threshold'?'Review volume varies by model':(mode==='fixed'?sample.budget:sample.workload)+' reviews per model');
+ $('comparisons').innerHTML=models.map((key,i)=>{
+ const m=sample[key][mode];
+ return '<tr><td>'+labels[i]+'</td><td>'+(m.tp+m.fp)+'</td><td>'+(m.tp+m.fp?pct(m.precision):'N/A')+'</td><td>'+pct(m.recall)+'</td><td>'+m.tp+'</td><td>'+m.fp+'</td><td>'+m.fn+'</td></tr>'
+ }).join('');
+ const focus=['blend','hardFT','randomStack','hardStack','intentMix'].map(k=>sample[k][mode]);
+ const categories=[...new Set(focus.flatMap(m=>Object.keys(m.errors)))].sort((a,b)=>(focus[0].errors[b]||0)-(focus[0].errors[a]||0));
+ $('errors').innerHTML=categories.map(k=>'<tr><td>'+k.replaceAll('_',' ')+'</td>'+focus.map(m=>'<td>'+(m.errors[k]||0)+'</td>').join('')+'</tr>').join('');
+ const mixed=focus[3],role=focus[4];
+ $('turnover').textContent='Compared with the mined mix, the intent blend found '+role.added+' previously missed requests and lost '+role.lost+' previously detected requests.';
+ const joint=data.intent.combined.joint.matched;
+ $('joint').textContent=$('storm').value==='unseen'&&mode==='matched'?'Additional check with all three storms excluded together, the intent blend found '+joint.tp+' requests in 404 reviews ('+pct(joint.precision)+' precision, '+pct(joint.recall)+' recall). These same storms have been evaluated before.':'';
+ const pair=sample.hardFT[mode],frozen=sample.blend[mode];
+ $('contrast').textContent='Frozen BGE and E5 found '+frozen.tp+' requests with '+frozen.fp+' false alerts. The mined pair found '+pair.tp+' with '+pair.fp+' false alerts. The mined mix found '+mixed.tp+' with '+mixed.fp+' false alerts. The intent blend found '+role.tp+' with '+role.fp+' false alerts.';
+}
+$('storm').onchange=showBenchmark;$('measure').onchange=showBenchmark;showBenchmark();
+const study=data.study;
+const fixed=study.network.fixed;
+$('ranked').innerHTML=[['Text baseline',study.baseline],['MiniLM',study.transformer.fixed],['MiniLM + words',study.hybrid.fixed],['MiniLM + words + network',fixed],['Network model, unseen events',study.held_fixed]].map(([label,m])=>'<tr><td>'+label+'</td><td>'+pct(m.precision)+'</td><td>'+pct(m.recall)+'</td><td>'+m.tp+'</td><td>'+m.fp+'</td><td>'+m.fn+'</td></tr>').join('');
+$('impact2').textContent='At the original workload, the network model found '+fixed.tp+' of 102 requests. It missed '+fixed.fn+'. These results support manual research review only.';
+$('free').textContent='Without a cap, the network model found '+study.network.tp+' requests with '+study.network.fp+' false alerts. When each event was held out, it found '+study.held.tp+' with '+study.held.fp+' false alerts.';
+$('goReview').onclick=()=>$('file').scrollIntoView({block:'center',behavior:'smooth'});
+function evidenceText(o){
+ if(!o)return 'No transformer results for this file. Using the portable text baseline.';
+ return 'Fine-tuned rank '+o.tunedRank+' · Combined rank '+o.fusionRank+' · MiniLM + words rank '+o.wordRank+' · Network rank '+o.rank+' / 5,028 · '+new Date(o.time).toISOString().replace('T',' ').slice(0,19)+' UTC · '+(o.places.join(', ')||'No recognized place')+(o.outside?' · Check event location':'')+
+ '\nEarlier hour: '+o.duplicates+' near duplicates, '+o.support+' similar reports naming the same city or county. Shared-tag repeats in ten minutes: '+o.burst+'.'+
+ '\nPrior mention partners (maximum): '+o.degree+'. Previously linked pairs: '+o.ties+'. Author independence, coordination and credibility remain unverified.'
+}
+function renderMatches(r){
+ const box=$('matches'); box.replaceChildren();
+ if(!r?.obs)return;
+ const header=document.createElement('b');
+ header.textContent=r.obs.matches.length?'Earlier reports for manual comparison':'No qualifying earlier reports. Lack of a match does not disprove a request.';
+ box.append(header);
+ for(const item of r.obs.matches){
+  const panel=document.createElement('details'),title=document.createElement('summary'),body=document.createElement('p');
+  title.textContent=item.place+' · '+item.need+' · '+item.minutes+' min earlier';
+  body.textContent=r.source[item.row].text;
+  const info=document.createElement('p');
+  info.textContent=(item.local?'Specific place':'Broad region')+' · '+item.kind+' · Cosine '+item.similarity.toFixed(2)+' · Source independence unknown';
+  panel.append(title,info,body);box.append(panel)
+ }
+}
+function rerank(){
+ const mode=$('strategy').value;
+ for(const r of reviews){
+ const o=r.evidence;
+ if(r.obs&&mode==='cutPair'){
+  r.margin=r.obs.hardFT;r.flag=r.margin>=0;continue
+ }
+ if(r.obs&&['hardStack','randomStack','hardFT','intentModel','intentMix'].includes(mode)){
+  r.margin=r.obs[mode];r.flag=r.obs[mode+'Rank']<=r.limit;continue
+ }
+ if(r.obs&&(mode==='context'||mode==='support')){
+  r.margin=mode==='support'?r.obs.score:r.obs.blend;
+  r.flag=(mode==='support'?r.obs.rank:r.obs.blendRank)<=r.limit;
+  continue
+ }
+ r.margin=!o||mode==='old'?r.old:mode==='hybrid'?o.wordMargin:mode==='tuned'||mode==='fusion'?o[mode]:o.margin;
+ r.flag=!o||mode==='old'||mode==='free'?r.margin>=0:(mode==='hybrid'?o.wordRank:mode==='tuned'||mode==='fusion'?o[mode+'Rank']:o.rank)<=study.limit
+ }
+ reviews.sort((a,b)=>b.margin-a.margin);updateQueue()
+}
+$('strategy').onchange=rerank;
+$('decisionStatus').onchange=()=>{queue[cursor].decision=$('decisionStatus').value};
+function review(){
+ const r=queue[cursor];$('reviewBox').hidden=!r;
+ renderMatches(r);
+ $('evidence').textContent=r?(r.obs?'Earlier six hours · '+r.obs.matches.length+' candidate matches · '+r.obs.excluded+' potential copies or shared sources excluded. ':'')+(r.packet?'Historical storm holdout. No automatic action.':evidenceText(r.evidence)):'';
+ $('decisionStatus').value=r?r.decision:'Pending';
+ $('reviewText').textContent=r?r.text:'';
+ $('reviewContext').innerHTML=r?r.context:'';
+ $('reviewLabel').textContent=r?'Label · '+r.label.replaceAll('_',' ')+' / '+(r.flag?'Flagged':'Outside review queue'):'';
+ $('position').textContent=r?(cursor+1)+' of '+queue.length:'';
+ $('prev').disabled=cursor<=0;$('advance').disabled=cursor>=queue.length-1
+}
+function updateQueue(){
+ const f=$('filter').value;
+ queue=reviews.filter(r=>{
+ const prior=r.obs&&($('strategy').value.startsWith('intent')?r.obs.hardStackRank:r.obs.blendRank)<=r.limit;
+ if(data.portableIntent.labels.includes(f))return r.intent===f;
+ return ({avoided:r.obs&&prior&&!r.flag&&!r.y,introduced:r.obs&&!prior&&r.flag&&!r.y,lost:r.obs&&prior&&!r.flag&&r.y,gained:r.obs&&!prior&&r.flag&&r.y,all:true,related:r.obs?.matches.length>0,flagged:r.flag,missed:!r.flag&&r.y,false:r.flag&&!r.y})[f]});
+ cursor=0;review();
+ $('batch').textContent=reviews.length?(reviews[0].obs?$('strategy').selectedOptions[0].text:'Text baseline only')+' · '+reviews.length+' tweets · '+reviews.filter(r=>r.flag).length+' flagged · '+queue.length+' matching this filter':''
+}
+function reset(){generation++;reviews=[];updateQueue();for(const opt of $('strategy').options)opt.disabled=false}
+$('clear').onclick=()=>{reset();$('file').value=''};
+$('filter').onchange=updateQueue;$('prev').onclick=()=>{cursor--;review()};$('advance').onclick=()=>{cursor++;review()};
+$('file').onchange=async()=>{
+ reset();const id=generation,file=$('file').files[0];if(!file)return;
+ try{
+ if(file.size>10000000)throw Error();
+ const bytes=await file.arrayBuffer();
+ const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
+ const evidence=study.files[hash],packet=data.packets[hash];
+ const rows=JSON.parse(new TextDecoder().decode(bytes));if(id!==generation)return;
+ if(!Array.isArray(rows)||!rows.length||rows.length>10000)throw Error();
+ reviews=rows.map((r,i)=>{
+ if(typeof r.tweet_text!=='string'||!Object.hasOwn(data.labels,r.class_label))throw Error();
+ const margin=score(r.tweet_text);if(margin===null)throw Error();
+ return {decision:"Pending",packet:!!packet,limit:packet?.limit||study.limit,obs:packet?.cases[i]||evidence?.[i]?.contextual,old:margin,evidence:evidence?.[i],intent:packet?.cases[i]?.intent||evidence?.[i]?.contextual?.intent||classify(r.tweet_text,"intent").label,context:context(r.tweet_text,packet?.cases[i]?.intent||evidence?.[i]?.contextual?.intent),text:r.tweet_text.replace(/https?:\/\/\S+|@[a-z0-9_]+|\d[\d ().-]{6,}\d/gi,'[hidden]'),label:r.class_label,y:r.class_label==='requests_or_urgent_needs',margin}
+ });
+ const source=reviews.map(r=>({text:r.text}));
+ for(const r of reviews)r.source=source;
+ if(!packet&&evidence)$('strategy').value='context';
+ if(packet){
+  for(const opt of $('strategy').options)opt.disabled=!['support','context','hardStack','randomStack','hardFT','cutPair','intentModel','intentMix'].includes(opt.value);
+  $('strategy').value='intentMix'
+ }
+ rerank()
+ }catch{if(id===generation)$('batch').textContent='Choose a valid HumAID event JSON file under 10 MB.'}
+};
+</script></html>
