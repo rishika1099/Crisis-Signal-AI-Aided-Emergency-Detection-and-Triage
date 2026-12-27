@@ -1,0 +1,14 @@
+__pycache__/
+.venv/
+*.jsonl
+imported.html
+data/
+index.html
+nepal/
+simulation/
+.env*
+*.npz
+*.npy
+*.safetensors
+*.log
+.DS_Store
