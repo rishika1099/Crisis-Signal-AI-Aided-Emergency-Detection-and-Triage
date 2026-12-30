@@ -1,6 +1,6 @@
 # CrisisSignal
 
-Offline research on identifying requests for help in historical US social media posts. The project also studies how related messages and account mentions can support human review. It has no live monitoring, messaging or dispatch.
+Offline detection of US emergencies from historical social media. CrisisSignal groups reports into incidents and shows how duplicated messages, account communities and shared sources affect human review. It has no live monitoring, messaging or dispatch.
 
 ## Start here
 
@@ -11,6 +11,14 @@ python3 crisis.py --help
 python3 crisis.py list
 python3 -m unittest tests.test_incident.BenchmarkTests tests.test_us_requests.DatasetTests
 ```
+
+### Incident detection and social networks
+
+Read the [incident benchmark and dashboard guide](docs/INCIDENT_NETWORK.md). The full review queue matched all 11 reference events in 253 cards. Requiring stronger network support matched nine in 209 cards. The dashboard keeps both tiers visible. These event-selected archives do not establish operational precision.
+
+After installing dependencies from requirements-study.txt, use `python crisis.py incidents --fetch` to cache historical inputs and models and `python crisis.py incidents` to build the local dashboard at `data/requests/incidents.html`. Use `python crisis.py cluster < posts.json` to analyze a separate archived batch without event IDs.
+
+### Earlier request classification
 
 For training, complete the [archive setup](docs/REPRODUCE.md#reproduce) through `evidence_benchmark`, then run `python crisis.py intent_dataset` and `python crisis.py intent_retrain`. Keep the local archives private.
 
@@ -23,7 +31,7 @@ For training, complete the [archive setup](docs/REPRODUCE.md#reproduce) through 
 
 Earlier scripts now run through the launcher. For example, use `python crisis.py predict_incident --rank-batch`. Script names with a .py suffix also work through the launcher.
 
-## Findings
+## Earlier request findings
 
 The latest [dispatch experiment](docs/TRANSFER.md#dispatch-experiment-and-stopping-rule) reduced shooting false alerts but lost three requests overall. We rejected that model. The results below describe the retained model.
 
