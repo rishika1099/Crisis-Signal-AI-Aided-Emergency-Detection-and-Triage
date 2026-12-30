@@ -121,3 +121,47 @@ class TransferTests(unittest.TestCase):
 
         for script, *_ in crisis.ALIASES.values():
             self.assertEqual(len(list(crisis.PACKAGE.glob("*/" + script + ".py"))), 1)
+
+
+class DispatchTests(unittest.TestCase):
+    def test_no_trade_for_lost_request(self):
+        from crisissignal.evaluation.dispatch import allowed, compare
+        import numpy as np
+
+        result = compare(
+            np.array([True, True, False]),
+            np.array([True, False, True]),
+            np.array([False, True, False]),
+        )
+        self.assertFalse(allowed(result))
+        self.assertEqual(result["lost"], 1)
+
+    def test_log_boundary(self):
+        from crisissignal.archives.fetch_calls import log_rows
+
+        log = """24-120   1230  911 - DISTURBANCE    Unfounded
+ Location/Address: secret
+ Narrative:
+              CALLER REPORTS A LOUD NOISE
+ Narrative:
+              LATER RESPONSE DETAILS
+24-121   1250  Phone - OTHER    Services Rendered
+ Narrative:
+              DO NOT INCLUDE THIS
+"""
+        self.assertEqual(list(log_rows(log)), [("caller reports a loud noise", True)])
+
+    def test_disagreement(self):
+        from tempfile import TemporaryDirectory
+        from crisissignal.archives.intent_dataset import reconcile, write_blank
+
+        with TemporaryDirectory() as tmp:
+            a, b, c = [Path(tmp) / n for n in "abc"]
+            rows = [("abc", "example", "event")]
+            write_blank(rows, a)
+            with self.assertRaises(FileExistsError):
+                write_blank(rows, a)
+            a.write_text("sha256,text,label\nabc,example,I\n")
+            b.write_text("sha256,text,label\nabc,example,R\n")
+            self.assertEqual(reconcile(rows, a, b, c), 0)
+            self.assertIn("abc,event,X,0", c.read_text())

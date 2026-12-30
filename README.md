@@ -25,6 +25,8 @@ Earlier scripts now run through the launcher. For example, use `python crisis.py
 
 ## Findings
 
+The latest [dispatch experiment](docs/TRANSFER.md#dispatch-experiment-and-stopping-rule) reduced shooting false alerts but lost three requests overall. We rejected that model. The results below describe the retained model.
+
 On seven event groups held out of training, request cues raised precision from 7.5% to 9.8% and recall from 28.8% to 31.8%. The model found only one of eight shooting requests. An optional advice filter reached 22.2% precision at 40% recall on a small, previously inspected replay. This is insufficient for operational use. Read the [evaluation and limitations](docs/TRANSFER.md).
 
 ## Project map
