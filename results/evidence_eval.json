@@ -1,0 +1,369 @@
+{
+  "development": {
+    "rows": 6041,
+    "linked": 319,
+    "known_sources": 0,
+    "groups": 5697,
+    "previous": {
+      "tp": 57,
+      "fp": 93,
+      "fn": 74,
+      "tn": 5817
+    },
+    "context": {
+      "tp": 62,
+      "fp": 88,
+      "fn": 69,
+      "tn": 5822
+    },
+    "forms": {
+      "tp": 63,
+      "fp": 87,
+      "fn": 68,
+      "tn": 5823
+    },
+    "combined": {
+      "tp": 63,
+      "fp": 87,
+      "fn": 68,
+      "tn": 5823
+    },
+    "screened": {
+      "tp": 63,
+      "fp": 77,
+      "fn": 68,
+      "tn": 5833
+    },
+    "support_trial": {
+      "tp": 62,
+      "fp": 88,
+      "fn": 69,
+      "tn": 5822
+    },
+    "support_changes": 0,
+    "cards": 148,
+    "positive_cards": 63
+  },
+  "weights": [
+    0.5,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "previous_holdout": {
+    "rows": 5789,
+    "linked": 76,
+    "known_sources": 0,
+    "groups": 5702,
+    "previous": {
+      "tp": 15,
+      "fp": 90,
+      "fn": 9,
+      "tn": 5675
+    },
+    "context": {
+      "tp": 15,
+      "fp": 90,
+      "fn": 9,
+      "tn": 5675
+    },
+    "forms": {
+      "tp": 15,
+      "fp": 90,
+      "fn": 9,
+      "tn": 5675
+    },
+    "combined": {
+      "tp": 15,
+      "fp": 90,
+      "fn": 9,
+      "tn": 5675
+    },
+    "screened": {
+      "tp": 15,
+      "fp": 82,
+      "fn": 9,
+      "tn": 5683
+    },
+    "support_trial": {
+      "tp": 15,
+      "fp": 90,
+      "fn": 9,
+      "tn": 5675
+    },
+    "support_changes": 0,
+    "cards": 104,
+    "positive_cards": 15
+  },
+  "additional_public": {
+    "rows": 5209,
+    "linked": 345,
+    "known_sources": 0,
+    "groups": 4838,
+    "previous": {
+      "tp": 0,
+      "fp": 94,
+      "fn": 0,
+      "tn": 5115
+    },
+    "context": {
+      "tp": 0,
+      "fp": 94,
+      "fn": 0,
+      "tn": 5115
+    },
+    "forms": {
+      "tp": 0,
+      "fp": 94,
+      "fn": 0,
+      "tn": 5115
+    },
+    "combined": {
+      "tp": 0,
+      "fp": 94,
+      "fn": 0,
+      "tn": 5115
+    },
+    "screened": {
+      "tp": 0,
+      "fp": 84,
+      "fn": 0,
+      "tn": 5125
+    },
+    "support_trial": {
+      "tp": 0,
+      "fp": 94,
+      "fn": 0,
+      "tn": 5115
+    },
+    "support_changes": 0,
+    "cards": 91,
+    "positive_cards": 0
+  },
+  "unseen": {
+    "rows": 3287,
+    "linked": 82,
+    "known_sources": 0,
+    "groups": 3198,
+    "previous": {
+      "tp": 2,
+      "fp": 18,
+      "fn": 3,
+      "tn": 3264
+    },
+    "context": {
+      "tp": 2,
+      "fp": 18,
+      "fn": 3,
+      "tn": 3264
+    },
+    "forms": {
+      "tp": 2,
+      "fp": 18,
+      "fn": 3,
+      "tn": 3264
+    },
+    "combined": {
+      "tp": 2,
+      "fp": 18,
+      "fn": 3,
+      "tn": 3264
+    },
+    "screened": {
+      "tp": 2,
+      "fp": 16,
+      "fn": 3,
+      "tn": 3266
+    },
+    "support_trial": {
+      "tp": 2,
+      "fp": 18,
+      "fn": 3,
+      "tn": 3264
+    },
+    "support_changes": 0,
+    "cards": 19,
+    "positive_cards": 2
+  },
+  "trecisSB2020tornadooutbreakofapril": {
+    "rows": 3010,
+    "linked": 81,
+    "known_sources": 0,
+    "groups": 2924,
+    "previous": {
+      "tp": 2,
+      "fp": 16,
+      "fn": 3,
+      "tn": 2989
+    },
+    "context": {
+      "tp": 2,
+      "fp": 16,
+      "fn": 3,
+      "tn": 2989
+    },
+    "forms": {
+      "tp": 2,
+      "fp": 16,
+      "fn": 3,
+      "tn": 2989
+    },
+    "combined": {
+      "tp": 2,
+      "fp": 16,
+      "fn": 3,
+      "tn": 2989
+    },
+    "screened": {
+      "tp": 2,
+      "fp": 14,
+      "fn": 3,
+      "tn": 2991
+    },
+    "support_trial": {
+      "tp": 2,
+      "fp": 16,
+      "fn": 3,
+      "tn": 2989
+    },
+    "support_changes": 0,
+    "cards": 17,
+    "positive_cards": 2
+  },
+  "fireColorado2012": {
+    "rows": 114,
+    "linked": 0,
+    "known_sources": 0,
+    "groups": 114,
+    "previous": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 114
+    },
+    "context": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 114
+    },
+    "forms": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 114
+    },
+    "combined": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 114
+    },
+    "screened": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 114
+    },
+    "support_trial": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 114
+    },
+    "support_changes": 0,
+    "cards": 0,
+    "positive_cards": 0
+  },
+  "floodColorado2013": {
+    "rows": 163,
+    "linked": 1,
+    "known_sources": 0,
+    "groups": 160,
+    "previous": {
+      "tp": 0,
+      "fp": 2,
+      "fn": 0,
+      "tn": 161
+    },
+    "context": {
+      "tp": 0,
+      "fp": 2,
+      "fn": 0,
+      "tn": 161
+    },
+    "forms": {
+      "tp": 0,
+      "fp": 2,
+      "fn": 0,
+      "tn": 161
+    },
+    "combined": {
+      "tp": 0,
+      "fp": 2,
+      "fn": 0,
+      "tn": 161
+    },
+    "screened": {
+      "tp": 0,
+      "fp": 2,
+      "fn": 0,
+      "tn": 161
+    },
+    "support_trial": {
+      "tp": 0,
+      "fp": 2,
+      "fn": 0,
+      "tn": 161
+    },
+    "support_changes": 0,
+    "cards": 2,
+    "positive_cards": 0
+  },
+  "public_diagnostic": {
+    "rows": 7662,
+    "linked": 1555,
+    "known_sources": 0,
+    "groups": 6065,
+    "previous": {
+      "tp": 1,
+      "fp": 83,
+      "fn": 6,
+      "tn": 7572
+    },
+    "context": {
+      "tp": 1,
+      "fp": 83,
+      "fn": 6,
+      "tn": 7572
+    },
+    "forms": {
+      "tp": 1,
+      "fp": 83,
+      "fn": 6,
+      "tn": 7572
+    },
+    "combined": {
+      "tp": 1,
+      "fp": 83,
+      "fn": 6,
+      "tn": 7572
+    },
+    "screened": {
+      "tp": 1,
+      "fp": 82,
+      "fn": 6,
+      "tn": 7573
+    },
+    "support_trial": {
+      "tp": 1,
+      "fp": 83,
+      "fn": 6,
+      "tn": 7572
+    },
+    "support_changes": 0,
+    "cards": 39,
+    "positive_cards": 1
+  }
+}

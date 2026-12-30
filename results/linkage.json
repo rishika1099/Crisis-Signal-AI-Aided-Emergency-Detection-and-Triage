@@ -1,0 +1,57 @@
+{
+  "development": {
+    "raw": 23529,
+    "entries": 22056,
+    "clusters": 21775,
+    "multiple": 259,
+    "reference": 940,
+    "linked": 695
+  },
+  "test": {
+    "raw": 17491,
+    "entries": 16178,
+    "clusters": 16081,
+    "multiple": 92,
+    "reference": 869,
+    "linked": 618
+  },
+  "assault_codes": {
+    "found": 532,
+    "reviews": 2483,
+    "unmatched": 1951,
+    "precision": 0.21425694724124045,
+    "recall": 0.6121979286536249
+  },
+  "first_only": {
+    "budget": {
+      "found": 532,
+      "reviews": 2483,
+      "unmatched": 1951,
+      "precision": 0.21425694724124045,
+      "recall": 0.6121979286536249
+    },
+    "threshold": {
+      "found": 532,
+      "reviews": 2481,
+      "unmatched": 1949,
+      "precision": 0.21442966545747683,
+      "recall": 0.6121979286536249
+    }
+  },
+  "corroborated": {
+    "budget": {
+      "found": 532,
+      "reviews": 2483,
+      "unmatched": 1951,
+      "precision": 0.21425694724124045,
+      "recall": 0.6121979286536249
+    },
+    "threshold": {
+      "found": 532,
+      "reviews": 2480,
+      "unmatched": 1948,
+      "precision": 0.21451612903225806,
+      "recall": 0.6121979286536249
+    }
+  }
+}

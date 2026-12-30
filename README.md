@@ -2,7 +2,11 @@
 
 Offline research on requests for help, available services, discussion and incident reports in historical US tweets. The project combines contextual text models with a separate co-mention network study. No live monitoring, outbound messages or dispatch.
 
-**Latest [context ranking benchmark](CONTEXT_RANKING.md)**
+**Latest [incident evidence benchmark](INCIDENT_EVIDENCE.md)**
+
+An experimental screen reduced 18 false alerts to 16 on three new US collections. Both methods detected two of five labeled requests. Related posts are grouped for human review. Independent authorship could not be verified. The default is unchanged.
+
+**Earlier [context ranking benchmark](CONTEXT_RANKING.md)**
 
 At 150 reviews, experimental ranking raised development precision from 38.0% to 41.3%. On four new events both systems found 15 of 24 requests at 105 reviews. The default remains unchanged. The optional `--context-rank` and `--screen-irrelevant` flags are for offline experiments.
 
@@ -148,6 +152,14 @@ python request_rank.py
 python rank_holdout.py
 python context_rank.py
 python rank_benchmark.py
+# Historical sources include sensitive personal details. Keep data/ local.
+python rescue_forms.py
+python city_index.py
+python unseen_requests.py
+python colorado.py
+python evidence_benchmark.py
+python fetch_calls.py
+python call_linkage.py
 python -m unittest -v
 ```
 
