@@ -25,7 +25,7 @@ table{width:100%;border-collapse:collapse;text-align:left;font-size:13px}td,th{b
 <details class="panel"><summary>Compare detection methods</summary><div id="compare"></div><p class="note">One match per reference in six hours. Repeats and unrelated alerts count as unmatched. The reference list is incomplete.</p></details>
 <div class="grid"><section class="panel"><h2>Review queue</h2>
 <input type="search" aria-label="Search places or topics" id="query" placeholder="Search place or topic">
-<select id="filter" aria-label="Evidence tier"><option value="queue">All review tiers</option><option value="direct">Direct danger cue</option><option value="network">Multiple source groups</option><option value="limited">Linked or repeated reports</option><option value="watch">Below review threshold</option></select>
+<select id="filter" aria-label="Evidence tier"><option value="queue">Merged review queue</option><option value="raw">All original alerts</option><option value="updates">Linked updates</option><option value="direct">Direct danger cue</option><option value="network">Multiple source groups</option><option value="limited">Linked or repeated reports</option><option value="watch">Below review threshold</option></select>
 <small id="total"></small><div id="queue"></div></section>
 <section class="panel" id="detail"></section></div>
 </main>
@@ -33,8 +33,8 @@ table{width:100%;border-collapse:collapse;text-align:left;font-size:13px}td,th{b
 const {cards,results}=/*ARCHIVE*/;
 const $=id=>document.getElementById(id),time=t=>new Date(t*1000).toISOString().slice(0,16).replace('T',' ')+' UTC',title=s=>(s||'Unknown place').replace(/\b\w/g,x=>x.toUpperCase()),colors=['#6be6cd','#ffbd77','#9aacff','#f287b4','#d9ea82'];
 const measures=items=>items.map(([a,b])=>'<div><small>'+a+'</small><b>'+b+'</b></div>').join('');
-$('stats').innerHTML=measures([['Archived posts',results.test.toLocaleString()],['Review cards',results.volume.alerts],['Reference matches',results.volume.matched+' / '+results.references],['Strict network matches',results.network.matched+' / '+results.references]]);
-$('compare').innerHTML='<table><tr><th>Policy</th><th>Alerts</th><th>Hits</th><th>Repeats</th><th>Misses</th></tr>'+Object.entries({individual:'Single post',text:'One per cluster',volume:'Three posts or danger',dedup:'Remove copies',network:'Separate network groups'}).map(([k,v])=>{let r=results[k];return '<tr><td>'+v+'</td><td>'+r.alerts+'</td><td>'+r.matched+'</td><td>'+r.repeat+'</td><td>'+r.missed+'</td></tr>'}).join('')+'</table>';
+$('stats').innerHTML=measures([['Archived posts',results.test.toLocaleString()],['Review cards',results.merged.alerts],['Reference matches',results.merged.matched+' / '+results.references],['Reviews saved',results.volume.alerts-results.merged.alerts]]);
+$('compare').innerHTML='<table><tr><th>Policy</th><th>Alerts</th><th>Hits</th><th>Repeats</th><th>Misses</th></tr>'+Object.entries({individual:'Single post',text:'One per cluster',volume:'Three posts or danger',merged:'Link likely updates',dedup:'Remove copies',network:'Separate network groups'}).map(([k,v])=>{let r=results[k];return '<tr><td>'+v+'</td><td>'+r.alerts+'</td><td>'+r.matched+'</td><td>'+r.repeat+'</td><td>'+r.missed+'</td></tr>'}).join('')+'</table>';
 let selected,view='posts';
 function draw(c){
 const n=c.network,posts=view==='posts',nodes=posts?c.timeline.slice(0,50).map(([id,t,role,s,rt])=>({id,label:'#'+id,community:c.firstSupport.includes(id)?0:1,rank:0,desc:role+' / '+time(t)+(rt?' / repost':'')})):n.nodes.slice().sort((a,b)=>a.community-b.community);
@@ -50,13 +50,20 @@ for(let id of ['posts','accounts'])$(id).setAttribute('aria-pressed',id===view)
 }
 function show(c){
 selected=c;let n=c.network;
-$('detail').innerHTML='<span class="tag '+c.tier+'">'+c.tier+'</span><h2>'+title(c.place)+' / '+title(c.kind)+'</h2><p>'+time(c.alerts.volume??c.start)+' · '+c.reason+'</p><div class="summary">'+measures([['Posts',c.posts],['Distinct reports',c.unique],['Peak groups',c.peak],['Known authors',n.authors]])+'</div><button id="posts">Post links</button> <button id="accounts">Co-mentions</button><svg id="graph" viewBox="0 0 540 305" aria-label="Evidence graph"></svg><div class="note" id="info"></div><p>'+n.mentions+' accounts · '+n.communities+' communities · '+c.broadcast+' mass tags · '+c.bursts+' rapid repeat pairs</p><p class="note">Graph summaries cover the full cluster. The initial decision uses only reports available at that point.</p><h2>Report history</h2><div class="scroll"><table><tr><th>Row</th><th>UTC time</th><th>Role cue</th><th>Report score</th></tr>'+c.timeline.map(([id,t,role,s,rt])=>'<tr><td>'+id+'</td><td>'+time(t).slice(5,16)+'</td><td>'+role+(rt?' / repost':'')+'</td><td>'+s.toFixed(2)+'</td></tr>').join('')+'</table></div>';
+$('detail').innerHTML='<span class="tag '+c.tier+'">'+c.tier+'</span><h2>'+title(c.place)+' / '+title(c.kind)+'</h2><p>'+time(c.reviewTime??c.alerts.volume??c.start)+' · '+c.reason+'</p><div class="summary">'+measures([['Posts',c.posts],['Distinct reports',c.unique],['Peak groups',c.peak],['Known authors',n.authors]])+'</div><button id="posts">Post links</button> <button id="accounts">Co-mentions</button><svg id="graph" viewBox="0 0 540 305" aria-label="Evidence graph"></svg><div class="note" id="info"></div><p>'+n.mentions+' accounts · '+n.communities+' communities · '+c.broadcast+' mass tags · '+c.bursts+' rapid repeat pairs</p><p class="note">Graph summaries cover the full cluster. The initial decision uses only reports available at that point.</p><h2>Report history</h2><div class="scroll"><table><tr><th>Row</th><th>UTC time</th><th>Role cue</th><th>Report score</th></tr>'+c.timeline.map(([id,t,role,s,rt])=>'<tr><td>'+id+'</td><td>'+time(t).slice(5,16)+'</td><td>'+role+(rt?' / repost':'')+'</td><td>'+s.toFixed(2)+'</td></tr>').join('')+'</table></div>';
+const links=document.createElement('div');
+for(const i of c.parent!=null?[c.parent]:c.updates){
+ const x=cards[i],button=document.createElement('button');
+ button.textContent=(c.parent!=null?'Original':'Update')+' · '+time(x.alerts.volume)+' · '+(x.mergeReason||c.mergeReason);
+ button.onclick=()=>show(x);links.append(button)
+}
+if(links.children.length)$('detail').querySelector('p').after(links);
 for(let id of ['posts','accounts'])$(id).onclick=()=>{view=id;draw(c)};draw(c)
 }
 function update(){
-const f=$('filter').value,q=$('query').value.toLowerCase(),list=cards.filter(c=>(f==='queue'?c.tier!=='watch':c.tier===f)&&((c.place||'unknown')+' '+c.kind).includes(q)).sort((a,b)=>b.posts-a.posts);
+const f=$('filter').value,q=$('query').value.toLowerCase(),list=cards.filter(c=>(f==='queue'?c.reviewTime!=null:f==='raw'?c.alerts.volume!=null:f==='updates'?c.parent!=null:c.tier===f)&&((c.place||'unknown')+' '+c.kind).includes(q)).sort((a,b)=>b.posts-a.posts);
 $('total').textContent=list.length+' clusters by volume';$('queue').replaceChildren();
-for(let c of list){const b=document.createElement('button');b.innerHTML='<span class="tag '+c.tier+'">'+c.tier+'</span><b>'+title(c.place)+'</b><br>'+title(c.kind)+' · '+c.posts+' posts<br><small>'+time(c.start)+'</small>';b.onclick=()=>{for(let item of $('queue').children)item.setAttribute('aria-pressed',item===b);show(c)};$('queue').append(b)}
+for(let c of list){const b=document.createElement('button');b.innerHTML='<span class="tag '+c.tier+'">'+c.tier+'</span><b>'+title(c.place)+'</b><br>'+title(c.kind)+' · '+c.posts+' posts'+(c.updates.length?' · '+c.updates.length+' updates':'')+'<br><small>'+time(c.reviewTime??c.alerts.volume??c.start)+'</small>';b.onclick=()=>{for(let item of $('queue').children)item.setAttribute('aria-pressed',item===b);show(c)};$('queue').append(b)}
 if(list.length)$('queue').firstChild.click();else $('detail').textContent='No matching clusters. Try a different place or tier.'
 }
 $('filter').onchange=$('query').oninput=update;update();

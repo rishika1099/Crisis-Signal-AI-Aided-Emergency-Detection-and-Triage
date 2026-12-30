@@ -9,7 +9,13 @@ import numpy as np
 from sklearn.linear_model import LogisticRegression
 from crisissignal.archives.trec_data import ROOT, load
 from crisissignal.archives.fetch_calls import DATA
-from crisissignal.network.incidents import detect, parse
+from crisissignal.network.incidents import (
+    detect,
+    parse,
+    consolidate,
+    review_time,
+    review_cards,
+)
 from crisissignal.network.evidence import time_ms
 from crisissignal.models.context_vectors import vectors
 
@@ -67,6 +73,7 @@ def prepare():
     from crisissignal.archives.trec_data import SOURCES
 
     city_holdout()
+    city_holdout(2021)
     if not (DATA / "cities.json").exists():
         city_index.build()
     for name in SOURCES:
@@ -75,7 +82,7 @@ def prepare():
         urban.topic_path(split)
     for model in fetch_context.MODELS:
         for name in fetch_context.FILES:
-            fetch_context.fetch((model,name))
+            fetch_context.fetch((model, name))
 
 
 def archive():
@@ -140,13 +147,6 @@ def embeds(texts):
     return np.array([lookup[t] for t in texts])
 
 
-from sklearn.preprocessing import normalize
-from threadpoolctl import threadpool_limits
-from crisissignal.network.call_linkage import city_incidents
-from crisissignal.archives.fetch_calls import city_holdout
-import sys
-
-
 def train_model(rows):
     posts = [(p["text"], r["label"]) for r in rows if (p := parse(r, set()))]
     x = embeds([t for t, _ in posts])
@@ -189,6 +189,102 @@ def match(alerts, reference=REFERENCE):
     )
 
 
+HOLDOUT = {
+    "marathon": ("2013-04-15T14:49-04:00", "explosion", {"boston"}),
+    "mit": ("2013-04-18T22:25-04:00", "shooting", {"cambridge"}),
+    "watertown": ("2013-04-19T00:44-04:00", "shooting", {"watertown"}),
+    "thomas": ("2017-12-04T18:28-08:00", "fire", {"santa paula", "ventura"}),
+    "woolsey": ("2018-11-08T14:24-08:00", "fire", {"simi valley", "thousand oaks"}),
+    "kincade": ("2019-10-23T21:27-07:00", "fire", {"geyserville", "healdsburg"}),
+}
+
+
+def holdout_rows():
+    ids = set()
+    r = []
+
+    def put(t, uid):
+        uid = str(uid)
+        if not t or not uid.isdecimal() or int(uid) < 10**15 or uid in ids:
+            return
+        ids.add(uid)
+        r.append(dict(text=t, idx=len(r), time=time_ms(dict(tweet_id=uid)) // 1000))
+
+    for e in load("test.gz"):
+        if e["eventid"] in {
+            "trecisSB20171204thomaswildfire2017",
+            "trecisSB20181107Woolseywildfire2018",
+            "trecisSB20191025kincadewildfire2019",
+        }:
+            for t in e["tweets"]:
+                put(t.get("postText"), t["postID"])
+    for part in ("train", "dev", "test"):
+        with (ROOT / (part + ".tsv")).open() as f:
+            for x in csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE):
+                if x["event"] in {
+                    "2013_boston_bombings",
+                    "2013_boston_bombings-ontopic",
+                }:
+                    put(x["text"], x["id"])
+    return r
+
+
+def compare(groups, reference):
+    updates = consolidate(groups)
+    raw = [
+        (c.alerts["volume"], c.place, c.kind) for c in groups if "volume" in c.alerts
+    ]
+    queue = [
+        (t, c.place, c.kind)
+        for i, c in enumerate(groups)
+        if (t := review_time(c, i in updates)) is not None
+    ]
+    before = match(raw, reference)
+    after = match(queue, reference)
+
+    def audit(alerts, scores):
+        late = unknown = 0
+        for t, place, kind in alerts:
+            if not place:
+                unknown += 1
+                continue
+            gaps = [
+                t - int(datetime.fromisoformat(start).timestamp())
+                for start, k, places in reference.values()
+                if k == kind and place in places
+            ]
+            if any(gap > 21600 for gap in gaps) and not any(
+                0 <= gap <= 21600 for gap in gaps
+            ):
+                late += 1
+        return dict(
+            repeats=scores["repeat"],
+            late=late,
+            unlocated=unknown,
+            other=scores["unmatched"] - scores["repeat"] - late - unknown,
+        )
+
+    lost = before["seconds"].keys() - after["seconds"].keys()
+    delayed = sum(
+        t > before["seconds"][key]
+        for key, t in after["seconds"].items()
+        if key in before["seconds"]
+    )
+    return (
+        dict(
+            volume=before,
+            merged=after,
+            audit=audit(raw, before),
+            remaining=audit(queue, after),
+            lost=len(lost),
+            delayed=delayed,
+            reasons=dict(Counter(reason for _, reason in updates.values())),
+            reopened=len(updates) + len(queue) - len(raw),
+        ),
+        updates,
+    )
+
+
 def run():
     train, test = archive()
     assert not DEV & TEST
@@ -218,7 +314,32 @@ def run():
         out[mode] = match(
             [(c.alerts[mode], c.place, c.kind) for c in groups if mode in c.alerts]
         )
-    cards = [c.describe() for c in groups]
+    comparison, updates = compare(groups, REFERENCE)
+    out.update(comparison)
+    cards = review_cards(groups, updates)
+    blocked = texts[0] | texts[1]
+    fresh = holdout_rows()
+    rows = [r for r in fresh if not (p := parse(r, set())) or p["text"] not in blocked]
+    fresh_groups = detect(rows, classify)
+    extra, _ = compare(fresh_groups, HOLDOUT)
+    coverage = {}
+    for name, (start, kind, places) in HOLDOUT.items():
+        t = int(datetime.fromisoformat(start).timestamp())
+        # Temporal coverage is an upper bound. Nearby events can share a window.
+        posts = [r for r in rows if 0 <= r["time"] - t <= 21600]
+        candidates = [
+            r
+            for c in fresh_groups
+            if c.kind == kind and c.place in places
+            for r in c.members
+            if 0 <= r["time"] - t <= 21600
+        ]
+        coverage[name] = dict(posts=len(posts), same_place_kind=len(candidates))
+    extra["coverage"] = coverage
+    extra.update(
+        test=len(rows), excluded=len(fresh) - len(rows), references=len(HOLDOUT)
+    )
+    out["holdout"] = extra
     out["tiers"] = dict(Counter(c["tier"] for c in cards))
     out["graph"] = dict(
         broadcasts=sum(c["broadcast"] for c in cards),
@@ -232,6 +353,8 @@ def run():
     )
     out["nyc_shootings"] = city_incidents()
     out["nyc_crashes"] = city_incidents(True)
+    out["nyc_shootings_2021"] = city_incidents(year=2021)
+    out["nyc_crashes_2021"] = city_incidents(True, year=2021)
     (DATA / "incidents.json").write_text(json.dumps(out, indent=2) + "\n")
     (DATA / "cards.json").write_text(json.dumps(cards))
     render(cards, out)
@@ -267,7 +390,8 @@ def analyze(items):
             raise ValueError("Expected unique Twitter snowflake IDs")
         seen.add(uid)
         rows.append(dict(r, idx=i, time=time_ms(r) // 1000))
-    return [c.describe() for c in detect(rows, classify)]
+    groups = detect(rows, classify)
+    return review_cards(groups, consolidate(groups))
 
 
 if __name__ == "__main__":

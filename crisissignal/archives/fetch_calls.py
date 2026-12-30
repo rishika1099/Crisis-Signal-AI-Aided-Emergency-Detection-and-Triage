@@ -136,25 +136,25 @@ def dispatch_rows():
             yield dict(text=s, tweet_id=digest(s), event=day, positive=y)
 
 
-def city_holdout():
+def city_holdout(year=2022):
     """Only historic IDs, dates, times, locations and general call categories."""
     for kind in ("shootings", "calls"):
-        fetch(2022, kind)
+        fetch(year, kind)
     for name, source, fields, where in (
         (
             "traffic",
             "d6zx-ckhd",
             "cad_evnt_id,add_ts,radio_code,latitude,longitude",
-            "create_date >= '2022-06-01' AND create_date < '2022-07-01' AND radio_code like '53%'",
+            f"create_date >= '{year}-06-01' AND create_date < '{year}-07-01' AND radio_code like '53%'",
         ),
         (
             "crashes",
             "h9gi-nx95",
             "collision_id,crash_date,crash_time,latitude,longitude",
-            "crash_date >= '2022-06-01' AND crash_date < '2022-07-01'",
+            f"crash_date >= '{year}-06-01' AND crash_date < '{year}-07-01'",
         ),
     ):
-        path = DATA / f"{name}202206.json"
+        path = DATA / f"{name}{year}06.json"
         if path.exists():
             continue
         params = {"$select": fields, "$where": where, "$limit": 100000}

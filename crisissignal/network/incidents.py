@@ -411,3 +411,122 @@ def detect(rows, model, gazetteer=None):
             active[k].append(c)
         c.add(r)
     return clusters
+
+
+# Compare snapshots at the original trigger. Later evidence must never erase a
+# previously visible danger report or extend an incident indefinitely.
+ALIASES = {
+    "sf": "san francisco",
+    "nyc": "new york",
+    "new york city": "new york",
+    "philly": "philadelphia",
+    "atl": "atlanta",
+}
+GENERIC = set(
+    "news update breaking reports reported shooting shooter shots fired shot police dead wounded injured killed people suspect live via latest crash explosion fire scene mass multiple says after more this that from with about there they their have been were into outside where near hospital".split()
+)
+VENUE = re.compile(
+    r"\b([a-z]+) (?:high school|elementary school|street|avenue|road|station|mall|theater|bridge|airport|plaza)\b"
+)
+
+
+def snapshot(cluster):
+    t = cluster.alerts["volume"]
+    first = []
+    for p in cluster.members:
+        if p["time"] > t:
+            break
+        if p["role"] == "danger" and not p["rt"]:
+            return None
+        if p["role"] in ("witness", "report", "danger") and p["score"] >= 0.5:
+            first.append(p)
+        if len(first) == 3:
+            break
+    if not cluster.place or len(first) < 3:
+        return None
+    area = ALIASES.get(cluster.place, cluster.place)
+    terms = (
+        set().union(*(r["words"] for r in first))
+        - GENERIC
+        - set(area.split())
+        - set(cluster.place.split())
+    )
+    sites = {
+        w for r in first for w in VENUE.findall(r["text"]) if w not in STOP | GENERIC
+    }
+    return dict(
+        time=t,
+        area=area,
+        kind=cluster.kind,
+        terms={s for s in terms if len(s) > 3},
+        sites=sites,
+        posts=first,
+    )
+
+
+def similarity(a, b):
+    if (a["area"], a["kind"]) != (b["area"], b["kind"]):
+        return None
+    gap = b["time"] - a["time"]
+    if not 0 <= gap <= 86400:
+        return None
+    if a["sites"] and b["sites"] and a["sites"].isdisjoint(b["sites"]):
+        return None
+    pairs = [(x, y) for x in a["posts"] for y in b["posts"]]
+    if any(x["text"] == y["text"] or x["urls"] & y["urls"] for x, y in pairs):
+        return 2.0, "repeated text or URL"
+    score = max(float(x["vector"] @ y["vector"]) for x, y in pairs)
+    common = len(a["terms"] & b["terms"])
+    linked = any(ties(x, y) in ("interaction", "mention", "author") for x, y in pairs)
+    if common >= 2 and score >= 0.84:
+        return score, "shared details"
+    if gap <= 21600 and common and score >= 0.80 and linked:
+        return score, "shared details and account"
+    if gap <= 21600 and score >= 0.91 and common:
+        return score, "similar report"
+    return None
+
+
+def consolidate(groups):
+    """Return parent index and reason for each update. Never chain through children."""
+    roots = []
+    updates = {}
+    order = sorted(
+        (c.alerts["volume"], i) for i, c in enumerate(groups) if "volume" in c.alerts
+    )
+    for t, i in order:
+        now = snapshot(groups[i])
+        if now is None:
+            continue
+        roots = [(j, r) for j, r in roots if t - r["time"] <= 86400]
+        options = [
+            (result[0], -r["time"], -j, result[1])
+            for j, r in roots
+            if (result := similarity(r, now))
+        ]
+        if options:
+            _, _, neg, reason = max(options)
+            updates[i] = (-neg, reason)
+        else:
+            roots.append((i, now))
+    return updates
+
+
+def review_time(cluster, is_update):
+    if not is_update:
+        return cluster.alerts.get("volume")
+    # A later direct cue reopens a linked report at the cue's own timestamp.
+    return next(
+        (r["time"] for r in cluster.members if r["role"] == "danger" and not r["rt"]),
+        None,
+    )
+
+
+def review_cards(groups, updates):
+    cards = [g.describe() for g in groups]
+    for i, card in enumerate(cards):
+        card.update(card=i, updates=[], reviewTime=review_time(groups[i], i in updates))
+    for i, (j, reason) in updates.items():
+        cards[i].update(parent=j, mergeReason=reason)
+        cards[j]["updates"].append(i)
+    return cards

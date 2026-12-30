@@ -144,12 +144,12 @@ if __name__ == "__main__":
     run()
 
 
-def city_incidents(traffic=False):
+def city_incidents(traffic=False, year=2022):
     """No social joins. Compare raw and grouped calls against a separate incident table."""
     calls, reference = (
-        ("traffic202206", "crashes202206")
+        (f"traffic{year}06", f"crashes{year}06")
         if traffic
-        else ("calls2022", "shootings2022")
+        else (f"calls{year}", f"shootings{year}")
     )
     raw = json.loads((DATA / (calls + ".json")).read_text())
     refs = json.loads((DATA / (reference + ".json")).read_text())
@@ -193,14 +193,28 @@ def city_incidents(traffic=False):
                 selected.add(i)
                 found.add(j)
                 delays.append(dt)
-        return dict(
-            alerts=len(alerts),
-            matched=len(found),
-            unmatched=len(alerts) - len(found),
-            missed=len(actual) - len(found),
-            median_signed_seconds=float(np.median(delays)) if delays else -1,
+        return (
+            dict(
+                alerts=len(alerts),
+                matched=len(found),
+                unmatched=len(alerts) - len(found),
+                missed=len(actual) - len(found),
+                median_signed_seconds=float(np.median(delays)) if delays else -1,
+            ),
+            found,
         )
 
-    return dict(
-        reference=len(actual), raw=match(list(unique.values())), grouped=match(anchors)
-    )
+    tight = []
+    last = {}
+    for t, point, code in unique.values():
+        key = point, code
+        if key not in last or t - last[key] > 60:
+            tight.append((t, point, code))
+            last[key] = t
+    raw_metrics, baseline = match(list(unique.values()))
+    result = dict(reference=len(actual), raw=raw_metrics)
+    for name, alerts in (("grouped", anchors), ("tight", tight)):
+        scores, found = match(alerts)
+        scores.update(lost=len(baseline - found), gained=len(found - baseline))
+        result[name] = scores
+    return result
