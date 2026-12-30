@@ -1,0 +1,506 @@
+{
+  "previous": {
+    "before": {
+      "tp": 57,
+      "fp": 93,
+      "fn": 74,
+      "tn": 5817
+    },
+    "after": {
+      "tp": 62,
+      "fp": 88,
+      "fn": 69,
+      "tn": 5822
+    },
+    "gained": 8,
+    "lost": 3,
+    "screened": {
+      "tp": 62,
+      "fp": 80,
+      "fn": 69,
+      "tn": 5830
+    },
+    "relevant": {
+      "tp": 62,
+      "fp": 87,
+      "fn": 69,
+      "tn": 5823
+    }
+  },
+  "new": {
+    "before": {
+      "tp": 15,
+      "fp": 90,
+      "fn": 9,
+      "tn": 5675
+    },
+    "after": {
+      "tp": 15,
+      "fp": 90,
+      "fn": 9,
+      "tn": 5675
+    },
+    "gained": 0,
+    "lost": 0,
+    "screened": {
+      "tp": 11,
+      "fp": 39,
+      "fn": 13,
+      "tn": 5726
+    },
+    "relevant": {
+      "tp": 15,
+      "fp": 89,
+      "fn": 9,
+      "tn": 5676
+    }
+  },
+  "extra_messages": {
+    "before": {
+      "tp": 0,
+      "fp": 94,
+      "fn": 0,
+      "tn": 5115
+    },
+    "after": {
+      "tp": 0,
+      "fp": 94,
+      "fn": 0,
+      "tn": 5115
+    },
+    "gained": 0,
+    "lost": 0,
+    "screened": {
+      "tp": 0,
+      "fp": 25,
+      "fn": 0,
+      "tn": 5184
+    },
+    "relevant": {
+      "tp": 0,
+      "fp": 93,
+      "fn": 0,
+      "tn": 5116
+    }
+  },
+  "earthquakeCalifornia2014": {
+    "before": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 124
+    },
+    "after": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 124
+    },
+    "gained": 0,
+    "lost": 0,
+    "screened": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 124
+    },
+    "relevant": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 124
+    }
+  },
+  "trecisCB20200127houstonexplosion2020": {
+    "before": {
+      "tp": 0,
+      "fp": 32,
+      "fn": 0,
+      "tn": 2091
+    },
+    "after": {
+      "tp": 0,
+      "fp": 32,
+      "fn": 0,
+      "tn": 2091
+    },
+    "gained": 0,
+    "lost": 0,
+    "screened": {
+      "tp": 0,
+      "fp": 7,
+      "fn": 0,
+      "tn": 2116
+    },
+    "relevant": {
+      "tp": 0,
+      "fp": 32,
+      "fn": 0,
+      "tn": 2091
+    }
+  },
+  "trecisCB20200506tnderecho2020": {
+    "before": {
+      "tp": 8,
+      "fp": 34,
+      "fn": 46,
+      "tn": 2305
+    },
+    "after": {
+      "tp": 14,
+      "fp": 28,
+      "fn": 40,
+      "tn": 2311
+    },
+    "gained": 8,
+    "lost": 2,
+    "screened": {
+      "tp": 14,
+      "fp": 26,
+      "fn": 40,
+      "tn": 2313
+    },
+    "relevant": {
+      "tp": 14,
+      "fp": 27,
+      "fn": 40,
+      "tn": 2312
+    }
+  },
+  "trecisCBbrooklynblockpartyshooting2019": {
+    "before": {
+      "tp": 0,
+      "fp": 62,
+      "fn": 0,
+      "tn": 3024
+    },
+    "after": {
+      "tp": 0,
+      "fp": 62,
+      "fn": 0,
+      "tn": 3024
+    },
+    "gained": 0,
+    "lost": 0,
+    "screened": {
+      "tp": 0,
+      "fp": 18,
+      "fn": 0,
+      "tn": 3068
+    },
+    "relevant": {
+      "tp": 0,
+      "fp": 61,
+      "fn": 0,
+      "tn": 3025
+    }
+  },
+  "trecisSB20171207lilacwildfire2017": {
+    "before": {
+      "tp": 46,
+      "fp": 45,
+      "fn": 31,
+      "tn": 1986
+    },
+    "after": {
+      "tp": 45,
+      "fp": 46,
+      "fn": 32,
+      "tn": 1985
+    },
+    "gained": 0,
+    "lost": 1,
+    "screened": {
+      "tp": 45,
+      "fp": 46,
+      "fn": 32,
+      "tn": 1985
+    },
+    "relevant": {
+      "tp": 45,
+      "fp": 46,
+      "fn": 32,
+      "tn": 1985
+    }
+  },
+  "trecisSB20180723klamathonwildfire2018": {
+    "before": {
+      "tp": 8,
+      "fp": 6,
+      "fn": 13,
+      "tn": 1357
+    },
+    "after": {
+      "tp": 8,
+      "fp": 6,
+      "fn": 13,
+      "tn": 1357
+    },
+    "gained": 0,
+    "lost": 0,
+    "screened": {
+      "tp": 8,
+      "fp": 6,
+      "fn": 13,
+      "tn": 1357
+    },
+    "relevant": {
+      "tp": 8,
+      "fp": 6,
+      "fn": 13,
+      "tn": 1357
+    }
+  },
+  "trecisSB20180805holywildfire2018": {
+    "before": {
+      "tp": 1,
+      "fp": 78,
+      "fn": 2,
+      "tn": 2978
+    },
+    "after": {
+      "tp": 1,
+      "fp": 78,
+      "fn": 2,
+      "tn": 2978
+    },
+    "gained": 0,
+    "lost": 0,
+    "screened": {
+      "tp": 0,
+      "fp": 27,
+      "fn": 3,
+      "tn": 3029
+    },
+    "relevant": {
+      "tp": 1,
+      "fp": 76,
+      "fn": 2,
+      "tn": 2980
+    }
+  },
+  "trecisSB2018pittsburghsynagogueshooting": {
+    "before": {
+      "tp": 0,
+      "fp": 17,
+      "fn": 0,
+      "tn": 1523
+    },
+    "after": {
+      "tp": 0,
+      "fp": 17,
+      "fn": 0,
+      "tn": 1523
+    },
+    "gained": 0,
+    "lost": 0,
+    "screened": {
+      "tp": 0,
+      "fp": 5,
+      "fn": 0,
+      "tn": 1535
+    },
+    "relevant": {
+      "tp": 0,
+      "fp": 17,
+      "fn": 0,
+      "tn": 1523
+    }
+  },
+  "trecisSBtornadooutbreakofnovember30december2018": {
+    "before": {
+      "tp": 0,
+      "fp": 12,
+      "fn": 0,
+      "tn": 1210
+    },
+    "after": {
+      "tp": 0,
+      "fp": 12,
+      "fn": 0,
+      "tn": 1210
+    },
+    "gained": 0,
+    "lost": 0,
+    "screened": {
+      "tp": 0,
+      "fp": 2,
+      "fn": 0,
+      "tn": 1220
+    },
+    "relevant": {
+      "tp": 0,
+      "fp": 12,
+      "fn": 0,
+      "tn": 1210
+    }
+  },
+  "public": {
+    "before": {
+      "tp": 1,
+      "fp": 83,
+      "fn": 6,
+      "tn": 7572
+    },
+    "after": {
+      "tp": 1,
+      "fp": 83,
+      "fn": 6,
+      "tn": 7572
+    },
+    "gained": 0,
+    "lost": 0,
+    "screened": {
+      "tp": 1,
+      "fp": 83,
+      "fn": 6,
+      "tn": 7572
+    },
+    "relevant": {
+      "tp": 1,
+      "fp": 83,
+      "fn": 6,
+      "tn": 7572
+    }
+  },
+  "brooklynBlockPartyShooting2020": {
+    "before": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 3,
+      "tn": 248
+    },
+    "after": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 3,
+      "tn": 248
+    },
+    "gained": 0,
+    "lost": 0,
+    "screened": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 3,
+      "tn": 248
+    },
+    "relevant": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 3,
+      "tn": 248
+    }
+  },
+  "elPasoWalmartShooting2020": {
+    "before": {
+      "tp": 0,
+      "fp": 2,
+      "fn": 0,
+      "tn": 334
+    },
+    "after": {
+      "tp": 0,
+      "fp": 2,
+      "fn": 0,
+      "tn": 334
+    },
+    "gained": 0,
+    "lost": 0,
+    "screened": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 336
+    },
+    "relevant": {
+      "tp": 0,
+      "fp": 2,
+      "fn": 0,
+      "tn": 334
+    }
+  },
+  "houstonExplosion2020": {
+    "before": {
+      "tp": 0,
+      "fp": 4,
+      "fn": 0,
+      "tn": 1038
+    },
+    "after": {
+      "tp": 0,
+      "fp": 4,
+      "fn": 0,
+      "tn": 1038
+    },
+    "gained": 0,
+    "lost": 0,
+    "screened": {
+      "tp": 0,
+      "fp": 4,
+      "fn": 0,
+      "tn": 1038
+    },
+    "relevant": {
+      "tp": 0,
+      "fp": 4,
+      "fn": 0,
+      "tn": 1038
+    }
+  },
+  "trecisSB2019durhamgasexplosion": {
+    "before": {
+      "tp": 0,
+      "fp": 26,
+      "fn": 0,
+      "tn": 2560
+    },
+    "after": {
+      "tp": 0,
+      "fp": 26,
+      "fn": 0,
+      "tn": 2560
+    },
+    "gained": 0,
+    "lost": 0,
+    "screened": {
+      "tp": 0,
+      "fp": 16,
+      "fn": 0,
+      "tn": 2570
+    },
+    "relevant": {
+      "tp": 0,
+      "fp": 26,
+      "fn": 0,
+      "tn": 2560
+    }
+  },
+  "trecisSB2019saugushighschoolshooting": {
+    "before": {
+      "tp": 0,
+      "fp": 35,
+      "fn": 4,
+      "tn": 1868
+    },
+    "after": {
+      "tp": 0,
+      "fp": 35,
+      "fn": 4,
+      "tn": 1868
+    },
+    "gained": 0,
+    "lost": 0,
+    "screened": {
+      "tp": 0,
+      "fp": 11,
+      "fn": 4,
+      "tn": 1892
+    },
+    "relevant": {
+      "tp": 0,
+      "fp": 35,
+      "fn": 4,
+      "tn": 1868
+    }
+  }
+}
