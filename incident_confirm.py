@@ -15,14 +15,12 @@ CONFIRM={'trecisSB2018pittsburghsynagogueshooting','trecisSB20171207lilacwildfir
          'trecisCB20200506tnderecho2020'}
 
 
-def confirm():
-    assert CONFIRM.isdisjoint(TRAIN|TEST)
-    existing=sum(batches(),[])+corpus()[0]
+def extract(existing,events,archive='test.gz'):
     ids={str(r['tweet_id']) for r in existing}
     seen={key(r['words']) for r in existing}
     rows=[]
-    for event in load('test.gz'):
-        if event['eventid'] not in CONFIRM:continue
+    for event in load(archive):
+        if event['eventid'] not in events:continue
         for r in event['tweets']:
             text=r.get('postText') or ''
             words=tokens(text)
@@ -32,6 +30,12 @@ def confirm():
             seen.add(key(words))
             rows.append(dict(words=words,text=re.sub(r'https?://\S+|@[a-zA-Z0-9_]+',' ',text).strip(),
                              tweet_id=uid,event=event['eventid'],role=role(r['postCategories'])))
+    return rows
+
+
+def confirm():
+    assert CONFIRM.isdisjoint(TRAIN|TEST)
+    rows=extract(sum(batches(),[])+corpus()[0],CONFIRM)
     enc=vectors(rows)
     parts=[]
     for k in MODELS:
