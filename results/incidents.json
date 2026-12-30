@@ -119,6 +119,127 @@
     },
     "missed": 2
   },
+  "merged": {
+    "within30": 5,
+    "within60": 7,
+    "median_seconds": 2126.0,
+    "alerts": 104,
+    "matched": 11,
+    "repeat": 21,
+    "unmatched": 93,
+    "shootings": 7,
+    "seconds": {
+      "west": 9706,
+      "lax": 1181,
+      "metro_north": 7265,
+      "durham": 414,
+      "stem": 2126,
+      "brooklyn": 1166,
+      "el_paso": 2785,
+      "dayton": 3766,
+      "saugus": 1087,
+      "commerce": 9369,
+      "pier": 1478
+    },
+    "missed": 0
+  },
+  "audit": {
+    "repeats": 56,
+    "late": 108,
+    "unlocated": 23,
+    "other": 55
+  },
+  "remaining": {
+    "repeats": 21,
+    "late": 28,
+    "unlocated": 23,
+    "other": 21
+  },
+  "lost": 0,
+  "delayed": 0,
+  "reasons": {
+    "shared details": 114,
+    "similar report": 15,
+    "repeated text or URL": 20
+  },
+  "reopened": 0,
+  "holdout": {
+    "volume": {
+      "within30": 1,
+      "within60": 1,
+      "median_seconds": 1799.0,
+      "alerts": 28,
+      "matched": 1,
+      "repeat": 2,
+      "unmatched": 27,
+      "shootings": 0,
+      "seconds": {
+        "marathon": 1799
+      },
+      "missed": 5
+    },
+    "merged": {
+      "within30": 1,
+      "within60": 1,
+      "median_seconds": 1799.0,
+      "alerts": 26,
+      "matched": 1,
+      "repeat": 1,
+      "unmatched": 25,
+      "shootings": 0,
+      "seconds": {
+        "marathon": 1799
+      },
+      "missed": 5
+    },
+    "audit": {
+      "repeats": 2,
+      "late": 3,
+      "unlocated": 15,
+      "other": 7
+    },
+    "remaining": {
+      "repeats": 1,
+      "late": 3,
+      "unlocated": 15,
+      "other": 6
+    },
+    "lost": 0,
+    "delayed": 0,
+    "reasons": {
+      "shared details": 2
+    },
+    "reopened": 0,
+    "coverage": {
+      "marathon": {
+        "posts": 583,
+        "same_place_kind": 53
+      },
+      "mit": {
+        "posts": 272,
+        "same_place_kind": 1
+      },
+      "watertown": {
+        "posts": 192,
+        "same_place_kind": 0
+      },
+      "thomas": {
+        "posts": 303,
+        "same_place_kind": 18
+      },
+      "woolsey": {
+        "posts": 57,
+        "same_place_kind": 1
+      },
+      "kincade": {
+        "posts": 0,
+        "same_place_kind": 0
+      }
+    },
+    "test": 12837,
+    "excluded": 1,
+    "references": 6
+  },
   "tiers": {
     "watch": 658,
     "network": 185,
@@ -153,7 +274,18 @@
       "matched": 894,
       "unmatched": 21463,
       "missed": 391,
-      "median_signed_seconds": 50.5
+      "median_signed_seconds": 50.5,
+      "lost": 1,
+      "gained": 0
+    },
+    "tight": {
+      "alerts": 22522,
+      "matched": 895,
+      "unmatched": 21627,
+      "missed": 390,
+      "median_signed_seconds": 51.0,
+      "lost": 0,
+      "gained": 0
     }
   },
   "nyc_crashes": {
@@ -170,7 +302,74 @@
       "matched": 5042,
       "unmatched": 16642,
       "missed": 3389,
-      "median_signed_seconds": 48.0
+      "median_signed_seconds": 48.0,
+      "lost": 0,
+      "gained": 0
+    },
+    "tight": {
+      "alerts": 21799,
+      "matched": 5042,
+      "unmatched": 16757,
+      "missed": 3389,
+      "median_signed_seconds": 48.0,
+      "lost": 0,
+      "gained": 0
+    }
+  },
+  "nyc_shootings_2021": {
+    "reference": 1562,
+    "raw": {
+      "alerts": 25787,
+      "matched": 1083,
+      "unmatched": 24704,
+      "missed": 479,
+      "median_signed_seconds": 59.0
+    },
+    "grouped": {
+      "alerts": 25511,
+      "matched": 1083,
+      "unmatched": 24428,
+      "missed": 479,
+      "median_signed_seconds": 59.0,
+      "lost": 0,
+      "gained": 0
+    },
+    "tight": {
+      "alerts": 25773,
+      "matched": 1083,
+      "unmatched": 24690,
+      "missed": 479,
+      "median_signed_seconds": 59.0,
+      "lost": 0,
+      "gained": 0
+    }
+  },
+  "nyc_crashes_2021": {
+    "reference": 9759,
+    "raw": {
+      "alerts": 22741,
+      "matched": 5839,
+      "unmatched": 16902,
+      "missed": 3920,
+      "median_signed_seconds": 49.0
+    },
+    "grouped": {
+      "alerts": 22641,
+      "matched": 5838,
+      "unmatched": 16803,
+      "missed": 3921,
+      "median_signed_seconds": 49.0,
+      "lost": 1,
+      "gained": 0
+    },
+    "tight": {
+      "alerts": 22736,
+      "matched": 5839,
+      "unmatched": 16897,
+      "missed": 3920,
+      "median_signed_seconds": 49.0,
+      "lost": 0,
+      "gained": 0
     }
   }
 }

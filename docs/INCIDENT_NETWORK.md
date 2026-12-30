@@ -25,12 +25,46 @@ The dashboard includes the full review queue, a watch filter, role estimates, re
 | Individual qualifying posts | 3,540 | 11 | 6 | 9 | 3,529 |
 | First qualifying post per cluster | 520 | 11 | 6 | 9 | 509 |
 | Three posts or direct danger | 253 | 11 | 5 | 7 | 242 |
+| Link likely updates | 104 | 11 | 5 | 7 | 93 |
 | Three distinct reports or direct danger | 210 | 9 | 4 | 6 | 201 |
 | Three separate network groups or direct danger | 209 | 9 | 4 | 6 | 200 |
 
-The main queue keeps all 253 cards, including 44 with limited support. Network filtering alone would miss the Metro-North derailment and West explosion. Most of the reduction from 253 to 209 came from duplicate filtering. Account connections removed one further card. All seven shooting references matched both policies. Keeping the limited tier after observing those misses is a review design decision. It needs a fresh evaluation.
+The original queue included 253 cards, including 44 with limited support. Network filtering alone would miss the Metro-North derailment and West explosion. Most of the reduction from 253 to 209 came from duplicate filtering. Account connections removed one further card. All seven shooting references matched both policies. Keeping the limited tier after observing those misses is a review design decision. It needs a fresh evaluation.
 
 Median first match for the full queue was 35.4 minutes after the approximate reference time. The archive is sampled and delays include missing posts. Reference matches per card were 4.35% for the full queue and 4.31% for the strict queue. These ratios cannot establish feed precision. A six-hour window, matching hazard and matching place are required. The earliest eligible card wins. Later matches count as extras, including 56 repeat cards in the full queue. Other unmatched cards may be real events outside the small reference list. We cannot infer a false alarm rate per day from event-selected streams.
+
+## Linking follow-ups
+
+The 253-card replay informed this change. The comparison uses the original trigger rules, fitted model and six-hour evaluation window. The merged queue retained all first match times, including seven shootings. Reference matches per review rose from 4.35% to 10.58%. There is no complete label set for either unrelated incidents or duplicate pairs. A wrong merge could conceal a separate incident.
+
+| Unmatched review category | Original | Merged |
+| --- | ---: | ---: |
+| Additional match inside six hours | 56 | 21 |
+| Same place and hazard after six hours | 108 | 28 |
+| No identified place | 23 | 23 |
+| Other | 55 | 21 |
+| Total | 242 | 93 |
+
+The detector compares the first three qualifying reports at trigger time against earlier original cards for the same place (including aliases) and hazard. Conflicting detected venue names block a link. Within 24 hours, matching text or URL linked 20 cards. Two shared details and embedding cosine of at least 0.84 linked 114. Within six hours, one shared detail and cosine of at least 0.91 linked 15. A shared account allows 0.80 in that shorter window, but contributed no additional links here. Updates cannot extend the original window. A direct danger trigger or missing location prevents folding. A later direct cue reopens an update at the cue time.
+
+The dashboard opens on the merged queue. Select linked updates to inspect their original graphs or use All original alerts. The batch command preserves every cluster. Filter on non-null `reviewTime` to get the queue. Each `card` has zero-based `updates` indices. Linked cards include `parent` and `mergeReason`.
+
+## Separate US replay
+
+We froze the linking criteria before scoring 12,837 additional posts from four event collections, excluding one normalized candidate duplicate. These cases were held out of incident fitting and the original replay. Earlier request experiments used some of these archives. Six reference incidents include three related Massachusetts events, so the cases are not independent. Both policies found the marathon bombing at 1,799 seconds and missed the other five. Reviews fell from 28 to 26 (3.57% to 3.85% matches per review). Fifteen lacked a place.
+
+| Reference | Posts in six hours | Candidates assigned the place and hazard |
+| --- | ---: | ---: |
+| Boston Marathon bombing | 583 | 53 |
+| MIT officer shooting | 272 | 1 |
+| Watertown firefight | 192 | 0 |
+| Thomas Fire | 303 | 18 |
+| Woolsey Fire | 57 | 1 |
+| Kincade Fire | 0 | 0 |
+
+Post counts include all topics and overlapping time windows. The Thomas Fire candidates split across seven clusters with at most one qualifying report in each. Kincade had no timely coverage. Neither shooting reached the initial review threshold. Preserving the baseline's recall here still leaves large gaps in detection.
+
+Times and places use the [Massachusetts response review](https://www.mass.gov/doc/after-action-report-for-the-response-to-the-2013-boston-marathon-bombings/download), [federal indictment](https://www.justice.gov/iso/opa/resources/378201362714364690711.pdf) and CAL FIRE records for [Thomas](https://www.fire.ca.gov/incidents/2017/12/4/thomas-fire), [Woolsey](https://www.fire.ca.gov/incidents/2018/11/8/woolsey-fire) and [Kincade](https://www.fire.ca.gov/incidents/2019/10/23/kincade-fire).
 
 ## What the network changes
 
@@ -49,6 +83,13 @@ We separately compared [historical 911 system entries](https://data.cityofnewyor
 | NYC crashes, June 2022 | 8,431 | 5,042 | 5,042 | 21,684 |
 
 Calls within 150 meters and five minutes of the first call are grouped. Greedy one-to-one evaluation permits 200 meters and 20 minutes in either direction, sorting by normalized distance plus time difference. These are approximate matches. Grouping lost one shooting match and preserved the total crash match count. There is no independent verification of caller identity or ground-truth linkage.
+
+For a separate 2021 holdout, the same broad grouping lost one crash match. A tighter rule groups identical coordinates and radio codes within 60 seconds of the first entry. It retained every previously matched ID in both years but saved few reviews. This comparison tests call grouping separately from social detection.
+
+| 2021 records | Reference | Raw reviews | Tight reviews | Matches in both |
+| --- | ---: | ---: | ---: | ---: |
+| NYC shootings | 1,562 | 25,787 | 25,773 | 1,083 |
+| NYC crashes in June | 9,759 | 22,741 | 22,736 | 5,839 |
 
 ## Social reference times
 

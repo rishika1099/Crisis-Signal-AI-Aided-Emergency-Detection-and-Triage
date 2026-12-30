@@ -154,3 +154,48 @@ class IncidentReplayTests(unittest.TestCase):
         for k in ['nyc_shootings','nyc_crashes']:
             for mode in ['raw','grouped']:
                 self.assertEqual(r[k][mode]['matched']+r[k][mode]['missed'],r[k]['reference'])
+
+    def test_anchor_and_update_history(self):
+        from crisissignal.network.incidents import consolidate, review_cards
+        groups = self.clusters([
+            dict(time=t+i, text="Boston shooting at Arlington station")
+            for t in (1, 50000, 90000) for i in range(3)
+        ])
+        updates = consolidate(groups)
+        self.assertEqual(set(updates), {1})
+        cards = review_cards(groups, updates)
+        self.assertEqual(cards[0]["updates"], [1])
+        self.assertEqual(cards[1]["parent"], 0)
+        self.assertEqual([c["reviewTime"] for c in cards], [3, None, 90002])
+
+    def test_different_venues_and_direct_cues(self):
+        from crisissignal.network.incidents import consolidate
+        rows = [
+            dict(time=t+i, text=f"Boston shooting outside downtown {site} station")
+            for t, site in [(1, "Arlington"), (8000, "Copley")] for i in range(3)
+        ]
+        rows.append(dict(time=16000, text="Boston shooting outside downtown Arlington station send help"))
+        groups = self.clusters(rows)
+        self.assertEqual(len(groups), 3)
+        self.assertEqual(consolidate(groups), {})
+
+    def test_late_danger_reopens_update(self):
+        from crisissignal.network.incidents import consolidate, review_cards
+        rows = [dict(time=t+i, text="Boston shooting at Arlington station")
+                for t in (1, 8000) for i in range(3)]
+        rows.append(dict(time=8100, text="Boston shooting at Arlington station send help"))
+        groups = self.clusters(rows)
+        cards = review_cards(groups, consolidate(groups))
+        self.assertEqual(cards[1]["parent"], 0)
+        self.assertEqual(cards[1]["reviewTime"], 8100)
+
+    def test_merge_replay(self):
+        report = json.loads((HERE / "results/incidents.json").read_text())
+        for split in (report, report["holdout"]):
+            self.assertEqual(split["volume"]["seconds"], split["merged"]["seconds"])
+            self.assertLess(split["merged"]["alerts"], split["volume"]["alerts"])
+            for mode, key in [("volume", "audit"), ("merged", "remaining")]:
+                self.assertEqual(sum(split[key].values()), split[mode]["unmatched"])
+        for kind in ["shootings", "crashes"]:
+            city = report[f"nyc_{kind}_2021"]
+            self.assertEqual(city["tight"]["lost"], 0)
