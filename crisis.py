@@ -1,0 +1,47 @@
+"""One launcher for the offline research workflows."""
+
+import runpy
+import sys
+from pathlib import Path
+
+PACKAGE = Path(__file__).resolve().parent / "crisissignal"
+ALIASES = {
+    "benchmark": ("intent_validate", "--transfer"),
+    "review": ("review_incidents", "--advice-screen"),
+    "score": ("predict_incident", "--transfer"),
+}
+USAGE = """Usage: python crisis.py COMMAND [options]
+
+  benchmark   Refit and evaluate on held-out US events
+  review      Review a local JSON batch with optional screening fields
+  score       Score a local JSON array of strings
+  list        Show all research scripts by directory
+
+After preparing the archives, use any script name as a command.
+Example: python crisis.py intent_retrain --high-recall
+"""
+
+
+def main():
+    if len(sys.argv) < 2 or sys.argv[1] in ("-h", "--help"):
+        print(USAGE)
+        return
+    files = sorted(p for p in PACKAGE.glob("*/*.py") if p.name != "__init__.py")
+    command = sys.argv[1]
+    if command == "list":
+        for group in sorted({p.parent.name for p in files}):
+            print(group, " ".join(p.stem for p in files if p.parent.name == group))
+        return
+    script, *flags = ALIASES.get(command, (command.removesuffix(".py"),))
+    matches = [p for p in files if p.stem == script]
+    if len(matches) != 1:
+        raise SystemExit(
+            f"Unknown or ambiguous script {script!r}. Try python crisis.py list"
+        )
+    path = matches[0]
+    sys.argv = [str(path), *flags, *sys.argv[2:]]
+    runpy.run_module(f"crisissignal.{path.parent.name}.{script}", run_name="__main__")
+
+
+if __name__ == "__main__":
+    main()
