@@ -61,5 +61,11 @@ def review(items):
 
 if __name__=='__main__':
     with redirect_stdout(sys.stderr):
-        output=review(json.load(sys.stdin))
+        items=json.load(sys.stdin)
+        output=review(items)
+        if "--intent-screen" in sys.argv:
+            from intent_retrain import predict
+            margins=predict([item["text"] for item in items])
+            for row,margin in zip(output,margins):
+                row["intentReview"]=row["screenedReview"] and (margin is None or margin>=0)
     print(json.dumps(output,allow_nan=False))

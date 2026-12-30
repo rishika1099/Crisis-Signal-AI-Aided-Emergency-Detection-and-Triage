@@ -1,0 +1,154 @@
+{
+  "training": 2474,
+  "requests": 237,
+  "standard": {
+    "development": {
+      "tp": 190,
+      "fp": 506,
+      "fn": 47,
+      "tn": 1731
+    },
+    "custom": {
+      "tp": 19,
+      "fp": 53,
+      "fn": 5,
+      "tn": 214
+    },
+    "custom_shootings": {
+      "tp": 1,
+      "fp": 12,
+      "fn": 1,
+      "tn": 73
+    },
+    "archive": {
+      "tp": 33,
+      "fp": 2413,
+      "fn": 8,
+      "tn": 11772
+    },
+    "archive_shootings": {
+      "tp": 1,
+      "fp": 601,
+      "fn": 3,
+      "tn": 4456
+    },
+    "replay": {
+      "tp": 3,
+      "fp": 637,
+      "fn": 2,
+      "tn": 2645
+    },
+    "screen": {
+      "tp": 2,
+      "fp": 14,
+      "fn": 3,
+      "tn": 3268
+    },
+    "same_budget": {
+      "tp": 1,
+      "fp": 17,
+      "fn": 4,
+      "tn": 3265
+    }
+  },
+  "high": {
+    "development": {
+      "tp": 226,
+      "fp": 1273,
+      "fn": 11,
+      "tn": 964
+    },
+    "custom": {
+      "tp": 23,
+      "fp": 156,
+      "fn": 1,
+      "tn": 111
+    },
+    "custom_shootings": {
+      "tp": 2,
+      "fp": 46,
+      "fn": 0,
+      "tn": 39
+    },
+    "archive": {
+      "tp": 35,
+      "fp": 6672,
+      "fn": 6,
+      "tn": 7513
+    },
+    "archive_shootings": {
+      "tp": 2,
+      "fp": 2205,
+      "fn": 2,
+      "tn": 2852
+    },
+    "replay": {
+      "tp": 4,
+      "fp": 1766,
+      "fn": 1,
+      "tn": 1516
+    },
+    "screen": {
+      "tp": 2,
+      "fp": 16,
+      "fn": 3,
+      "tn": 3266
+    },
+    "same_budget": {
+      "tp": 1,
+      "fp": 17,
+      "fn": 4,
+      "tn": 3265
+    }
+  },
+  "floor": {
+    "development": {
+      "tp": 237,
+      "fp": 2088,
+      "fn": 0,
+      "tn": 149
+    },
+    "custom": {
+      "tp": 24,
+      "fp": 254,
+      "fn": 0,
+      "tn": 13
+    },
+    "custom_shootings": {
+      "tp": 2,
+      "fp": 82,
+      "fn": 0,
+      "tn": 3
+    },
+    "archive": {
+      "tp": 41,
+      "fp": 12503,
+      "fn": 0,
+      "tn": 1682
+    },
+    "archive_shootings": {
+      "tp": 4,
+      "fp": 4456,
+      "fn": 0,
+      "tn": 601
+    },
+    "replay": {
+      "tp": 5,
+      "fp": 3014,
+      "fn": 0,
+      "tn": 268
+    },
+    "screen": {
+      "tp": 2,
+      "fp": 16,
+      "fn": 3,
+      "tn": 3266
+    },
+    "same_budget": {
+      "tp": 1,
+      "fp": 17,
+      "fn": 4,
+      "tn": 3265
+    }
+  }
+}

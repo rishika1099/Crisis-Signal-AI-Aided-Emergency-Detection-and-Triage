@@ -1,0 +1,669 @@
+{
+  "excluded": 51,
+  "training": 330,
+  "requests": 43,
+  "lexical": {
+    "development": {
+      "tp": 35,
+      "fp": 172,
+      "fn": 8,
+      "tn": 115
+    },
+    "cutoff": -0.9316547668728286,
+    "all": {
+      "tp": 22,
+      "fp": 140,
+      "fn": 2,
+      "tn": 127
+    },
+    "shootings": {
+      "tp": 1,
+      "fp": 40,
+      "fn": 1,
+      "tn": 45
+    },
+    "other_urban": {
+      "tp": 0,
+      "fp": 30,
+      "fn": 0,
+      "tn": 25
+    },
+    "external": {
+      "tp": 1,
+      "fp": 47,
+      "fn": 0,
+      "tn": 22
+    },
+    "baltimore": {
+      "tp": 0,
+      "fp": 7,
+      "fn": 0,
+      "tn": 7
+    },
+    "dayton": {
+      "tp": 0,
+      "fp": 5,
+      "fn": 0,
+      "tn": 10
+    },
+    "dc_rail": {
+      "tp": 0,
+      "fp": 12,
+      "fn": 0,
+      "tn": 9
+    },
+    "denver": {
+      "tp": 0,
+      "fp": 3,
+      "fn": 0,
+      "tn": 2
+    },
+    "el_paso": {
+      "tp": 0,
+      "fp": 5,
+      "fn": 0,
+      "tn": 10
+    },
+    "florence": {
+      "tp": 11,
+      "fp": 24,
+      "fn": 0,
+      "tn": 38
+    },
+    "houston": {
+      "tp": 0,
+      "fp": 7,
+      "fn": 0,
+      "tn": 7
+    },
+    "joplin": {
+      "tp": 0,
+      "fp": 1,
+      "fn": 0,
+      "tn": 0
+    },
+    "lilac": {
+      "tp": 9,
+      "fp": 15,
+      "fn": 1,
+      "tn": 5
+    },
+    "metro_north": {
+      "tp": 0,
+      "fp": 8,
+      "fn": 0,
+      "tn": 7
+    },
+    "oklahoma": {
+      "tp": 0,
+      "fp": 18,
+      "fn": 0,
+      "tn": 5
+    },
+    "pittsburgh": {
+      "tp": 1,
+      "fp": 8,
+      "fn": 0,
+      "tn": 5
+    },
+    "sandy": {
+      "tp": 1,
+      "fp": 5,
+      "fn": 0,
+      "tn": 2
+    },
+    "saugus": {
+      "tp": 0,
+      "fp": 10,
+      "fn": 0,
+      "tn": 6
+    },
+    "stem": {
+      "tp": 0,
+      "fp": 4,
+      "fn": 1,
+      "tn": 10
+    },
+    "theater": {
+      "tp": 0,
+      "fp": 8,
+      "fn": 0,
+      "tn": 4
+    },
+    "false_positive_labels": {
+      "I": 52,
+      "O": 12,
+      "D": 76
+    }
+  },
+  "context": {
+    "development": {
+      "tp": 35,
+      "fp": 55,
+      "fn": 8,
+      "tn": 232
+    },
+    "cutoff": -1.9123638927650912,
+    "all": {
+      "tp": 20,
+      "fp": 32,
+      "fn": 4,
+      "tn": 235
+    },
+    "shootings": {
+      "tp": 1,
+      "fp": 4,
+      "fn": 1,
+      "tn": 81
+    },
+    "other_urban": {
+      "tp": 0,
+      "fp": 5,
+      "fn": 0,
+      "tn": 50
+    },
+    "external": {
+      "tp": 1,
+      "fp": 5,
+      "fn": 0,
+      "tn": 64
+    },
+    "baltimore": {
+      "tp": 0,
+      "fp": 1,
+      "fn": 0,
+      "tn": 13
+    },
+    "dayton": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 15
+    },
+    "dc_rail": {
+      "tp": 0,
+      "fp": 3,
+      "fn": 0,
+      "tn": 18
+    },
+    "denver": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 5
+    },
+    "el_paso": {
+      "tp": 0,
+      "fp": 1,
+      "fn": 0,
+      "tn": 14
+    },
+    "florence": {
+      "tp": 9,
+      "fp": 11,
+      "fn": 2,
+      "tn": 51
+    },
+    "houston": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 14
+    },
+    "joplin": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 1
+    },
+    "lilac": {
+      "tp": 9,
+      "fp": 9,
+      "fn": 1,
+      "tn": 11
+    },
+    "metro_north": {
+      "tp": 0,
+      "fp": 2,
+      "fn": 0,
+      "tn": 13
+    },
+    "oklahoma": {
+      "tp": 0,
+      "fp": 1,
+      "fn": 0,
+      "tn": 22
+    },
+    "pittsburgh": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "tn": 13
+    },
+    "sandy": {
+      "tp": 1,
+      "fp": 1,
+      "fn": 0,
+      "tn": 6
+    },
+    "saugus": {
+      "tp": 0,
+      "fp": 2,
+      "fn": 0,
+      "tn": 14
+    },
+    "stem": {
+      "tp": 0,
+      "fp": 1,
+      "fn": 1,
+      "tn": 13
+    },
+    "theater": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 12
+    },
+    "false_positive_labels": {
+      "I": 10,
+      "O": 9,
+      "D": 13
+    }
+  },
+  "conservative": {
+    "all": {
+      "tp": 22,
+      "fp": 111,
+      "fn": 2,
+      "tn": 156
+    },
+    "shootings": {
+      "tp": 1,
+      "fp": 22,
+      "fn": 1,
+      "tn": 63
+    },
+    "other_urban": {
+      "tp": 0,
+      "fp": 40,
+      "fn": 0,
+      "tn": 15
+    },
+    "external": {
+      "tp": 1,
+      "fp": 30,
+      "fn": 0,
+      "tn": 39
+    },
+    "baltimore": {
+      "tp": 0,
+      "fp": 5,
+      "fn": 0,
+      "tn": 9
+    },
+    "dayton": {
+      "tp": 0,
+      "fp": 1,
+      "fn": 0,
+      "tn": 14
+    },
+    "dc_rail": {
+      "tp": 0,
+      "fp": 16,
+      "fn": 0,
+      "tn": 5
+    },
+    "denver": {
+      "tp": 0,
+      "fp": 5,
+      "fn": 0,
+      "tn": 0
+    },
+    "el_paso": {
+      "tp": 0,
+      "fp": 3,
+      "fn": 0,
+      "tn": 12
+    },
+    "florence": {
+      "tp": 10,
+      "fp": 24,
+      "fn": 1,
+      "tn": 38
+    },
+    "houston": {
+      "tp": 0,
+      "fp": 5,
+      "fn": 0,
+      "tn": 9
+    },
+    "joplin": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 1
+    },
+    "lilac": {
+      "tp": 10,
+      "fp": 11,
+      "fn": 0,
+      "tn": 9
+    },
+    "metro_north": {
+      "tp": 0,
+      "fp": 14,
+      "fn": 0,
+      "tn": 1
+    },
+    "oklahoma": {
+      "tp": 0,
+      "fp": 6,
+      "fn": 0,
+      "tn": 17
+    },
+    "pittsburgh": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "tn": 13
+    },
+    "sandy": {
+      "tp": 1,
+      "fp": 3,
+      "fn": 0,
+      "tn": 4
+    },
+    "saugus": {
+      "tp": 0,
+      "fp": 8,
+      "fn": 0,
+      "tn": 8
+    },
+    "stem": {
+      "tp": 0,
+      "fp": 10,
+      "fn": 1,
+      "tn": 4
+    },
+    "theater": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 12
+    },
+    "lost_lexical_hits": 1
+  },
+  "filtered_lexical": {
+    "all": {
+      "tp": 21,
+      "fp": 69,
+      "fn": 3,
+      "tn": 198
+    },
+    "shootings": {
+      "tp": 1,
+      "fp": 10,
+      "fn": 1,
+      "tn": 75
+    },
+    "other_urban": {
+      "tp": 0,
+      "fp": 25,
+      "fn": 0,
+      "tn": 30
+    },
+    "external": {
+      "tp": 1,
+      "fp": 23,
+      "fn": 0,
+      "tn": 46
+    },
+    "baltimore": {
+      "tp": 0,
+      "fp": 3,
+      "fn": 0,
+      "tn": 11
+    },
+    "dayton": {
+      "tp": 0,
+      "fp": 1,
+      "fn": 0,
+      "tn": 14
+    },
+    "dc_rail": {
+      "tp": 0,
+      "fp": 11,
+      "fn": 0,
+      "tn": 10
+    },
+    "denver": {
+      "tp": 0,
+      "fp": 3,
+      "fn": 0,
+      "tn": 2
+    },
+    "el_paso": {
+      "tp": 0,
+      "fp": 1,
+      "fn": 0,
+      "tn": 14
+    },
+    "florence": {
+      "tp": 10,
+      "fp": 11,
+      "fn": 1,
+      "tn": 51
+    },
+    "houston": {
+      "tp": 0,
+      "fp": 3,
+      "fn": 0,
+      "tn": 11
+    },
+    "joplin": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 1
+    },
+    "lilac": {
+      "tp": 9,
+      "fp": 11,
+      "fn": 1,
+      "tn": 9
+    },
+    "metro_north": {
+      "tp": 0,
+      "fp": 8,
+      "fn": 0,
+      "tn": 7
+    },
+    "oklahoma": {
+      "tp": 0,
+      "fp": 6,
+      "fn": 0,
+      "tn": 17
+    },
+    "pittsburgh": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "tn": 13
+    },
+    "sandy": {
+      "tp": 1,
+      "fp": 3,
+      "fn": 0,
+      "tn": 4
+    },
+    "saugus": {
+      "tp": 0,
+      "fp": 6,
+      "fn": 0,
+      "tn": 10
+    },
+    "stem": {
+      "tp": 0,
+      "fp": 2,
+      "fn": 1,
+      "tn": 12
+    },
+    "theater": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 12
+    },
+    "lost_lexical_hits": 1
+  },
+  "high_recall": {
+    "all": {
+      "tp": 22,
+      "fp": 73,
+      "fn": 2,
+      "tn": 194
+    },
+    "shootings": {
+      "tp": 1,
+      "fp": 8,
+      "fn": 1,
+      "tn": 77
+    },
+    "other_urban": {
+      "tp": 0,
+      "fp": 29,
+      "fn": 0,
+      "tn": 26
+    },
+    "external": {
+      "tp": 1,
+      "fp": 21,
+      "fn": 0,
+      "tn": 48
+    },
+    "baltimore": {
+      "tp": 0,
+      "fp": 2,
+      "fn": 0,
+      "tn": 12
+    },
+    "dayton": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 15
+    },
+    "dc_rail": {
+      "tp": 0,
+      "fp": 9,
+      "fn": 0,
+      "tn": 12
+    },
+    "denver": {
+      "tp": 0,
+      "fp": 5,
+      "fn": 0,
+      "tn": 0
+    },
+    "el_paso": {
+      "tp": 0,
+      "fp": 2,
+      "fn": 0,
+      "tn": 13
+    },
+    "florence": {
+      "tp": 10,
+      "fp": 18,
+      "fn": 1,
+      "tn": 44
+    },
+    "houston": {
+      "tp": 0,
+      "fp": 3,
+      "fn": 0,
+      "tn": 11
+    },
+    "joplin": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 1
+    },
+    "lilac": {
+      "tp": 10,
+      "fp": 9,
+      "fn": 0,
+      "tn": 11
+    },
+    "metro_north": {
+      "tp": 0,
+      "fp": 12,
+      "fn": 0,
+      "tn": 3
+    },
+    "oklahoma": {
+      "tp": 0,
+      "fp": 4,
+      "fn": 0,
+      "tn": 19
+    },
+    "pittsburgh": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "tn": 13
+    },
+    "sandy": {
+      "tp": 1,
+      "fp": 3,
+      "fn": 0,
+      "tn": 4
+    },
+    "saugus": {
+      "tp": 0,
+      "fp": 4,
+      "fn": 0,
+      "tn": 12
+    },
+    "stem": {
+      "tp": 0,
+      "fp": 2,
+      "fn": 1,
+      "tn": 12
+    },
+    "theater": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 12
+    },
+    "lost_lexical_hits": 1
+  },
+  "floor": -3.8627097921579243,
+  "replay": {
+    "previous": {
+      "tp": 2,
+      "fp": 16,
+      "fn": 3,
+      "tn": 3266
+    },
+    "same_budget": {
+      "tp": 1,
+      "fp": 17,
+      "fn": 4,
+      "tn": 3265
+    },
+    "screen": {
+      "tp": 1,
+      "fp": 10,
+      "fn": 4,
+      "tn": 3272
+    },
+    "conservative": {
+      "tp": 2,
+      "fp": 14,
+      "fn": 3,
+      "tn": 3268
+    }
+  }
+}

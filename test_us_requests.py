@@ -1,0 +1,79 @@
+import csv
+import json
+import unittest
+from pathlib import Path
+from collections import Counter
+
+HERE = Path(__file__).parent
+
+
+class DatasetTests(unittest.TestCase):
+    def setUp(self):
+        with (HERE / "annotations/us_requests.csv").open() as f:
+            self.rows = list(csv.DictReader(f))
+        self.metrics = json.loads((HERE / "results/us_requests.json").read_text())
+
+    def test_manifest(self):
+        self.assertEqual(len(self.rows), 672)
+        self.assertEqual(len({r["sha256"] for r in self.rows}), len(self.rows))
+        split = {}
+        for r in self.rows:
+            self.assertRegex(r["sha256"], r"^[a-f0-9]{64}$")
+            self.assertEqual(r["split"], split.setdefault(r["event"], r["split"]))
+            self.assertEqual(r["annotator"], "assistant")
+        self.assertEqual(
+            Counter(r["label"] for r in self.rows), dict(R=67, D=282, I=234, O=38, X=51)
+        )
+
+    def test_holdout(self):
+        hold = [r for r in self.rows if r["split"] != "train" and r["label"] != "X"]
+        for mode in (
+            "lexical",
+            "context",
+            "high_recall",
+            "conservative",
+            "filtered_lexical",
+        ):
+            stats = self.metrics[mode]
+            for event in {r["event"] for r in hold}:
+                labels = [r["label"] for r in hold if r["event"] == event]
+                self.assertEqual(len(labels), sum(stats[event].values()))
+                self.assertEqual(
+                    labels.count("R"), stats[event]["tp"] + stats[event]["fn"]
+                )
+            self.assertEqual(sum(stats["all"].values()), len(hold))
+
+    def test_replay(self):
+        old = json.loads((HERE / "results/evidence_eval.json").read_text())["unseen"][
+            "screened"
+        ]
+        replay = self.metrics["replay"]
+        self.assertEqual(old, replay["previous"])
+        for counts in replay.values():
+            self.assertEqual(sum(counts.values()), 3287)
+            self.assertEqual(counts["tp"] + counts["fn"], 5)
+
+
+@unittest.skipUnless(
+    (HERE / "data/intent_us/packet.json").exists(), "Build the archive locally"
+)
+class LocalIntentTests(unittest.TestCase):
+    def test_fingerprint(self):
+        from intent_dataset import ROOT, labeled
+
+        rows = json.loads((ROOT / "packet.json").read_text())
+        labeled(rows)
+        rows[0]["text"] += " changed"
+        with self.assertRaises(ValueError):
+            labeled(rows)
+
+    def test_recall_floor(self):
+        from intent_retrain import cutoff
+        import numpy as np
+
+        y = np.array([True, False, True, True])
+        s = np.array([0.6, 0.9, -0.1, 0.6])
+        self.assertEqual(cutoff(y, s, 1), -0.1)
+        self.assertEqual(cutoff(y, s, 0.5), 0.6)
+        with self.assertRaises(ValueError):
+            cutoff(y & False, s, 1)

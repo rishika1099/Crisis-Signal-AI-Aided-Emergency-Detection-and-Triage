@@ -2,7 +2,11 @@
 
 Offline research on requests for help, available services, discussion and incident reports in historical US tweets. The project combines contextual text models with a separate co-mention network study. No live monitoring, outbound messages or dispatch.
 
-**Latest [incident evidence benchmark](INCIDENT_EVIDENCE.md)**
+**Latest [US request dataset and benchmark](US_REQUESTS.md)**
+
+A conservative filter increased precision from 11.1% to 12.5% on the previous replay, retaining two of five requests. The new 672-post dataset has provisional AI labels. On a separate 14,226-post human-labeled check the standalone high-recall model reached only 1.28% precision. The filter is optional and offline.
+
+**Earlier [incident evidence benchmark](INCIDENT_EVIDENCE.md)**
 
 An experimental screen reduced 18 false alerts to 16 on three new US collections. Both methods detected two of five labeled requests. Related posts are grouped for human review. Independent authorship could not be verified. The default is unchanged.
 
