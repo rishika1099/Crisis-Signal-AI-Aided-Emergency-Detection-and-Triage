@@ -2,7 +2,11 @@
 
 Offline research on requests for help, available services, discussion and incident reports in historical US tweets. The project combines contextual text models with a separate co-mention network study. No live monitoring, outbound messages or dispatch.
 
-**Start with the [request error analysis](REQUEST_ERRORS.md).** Fixed-budget ranking found 57 of 131 requests in 150 reviews, up from 44. Across shootings and explosions it still missed six of seven. See the [previous multi-incident benchmark](INCIDENTS.md) for data sources and labels. Keep this offline.
+**Latest [context ranking benchmark](CONTEXT_RANKING.md)**
+
+At 150 reviews, experimental ranking raised development precision from 38.0% to 41.3%. On four new events both systems found 15 of 24 requests at 105 reviews. The default remains unchanged. The optional `--context-rank` and `--screen-irrelevant` flags are for offline experiments.
+
+**Previous [request error analysis](REQUEST_ERRORS.md)** Fixed-budget ranking found 57 of 131 requests in 150 reviews, up from 44. Across shootings and explosions it still missed six of seven. See the [previous multi-incident benchmark](INCIDENTS.md) for data sources and labels. Keep this offline.
 
 ### Quick check without research data
 
@@ -141,6 +145,9 @@ python incident_reports.py
 python incident_confirm.py
 python audit_data.py
 python request_rank.py
+python rank_holdout.py
+python context_rank.py
+python rank_benchmark.py
 python -m unittest -v
 ```
 
