@@ -11,7 +11,7 @@ from incident_train import features,apply
 from trec_data import ROOT,NAMES
 
 
-def predict(items):
+def predict(items,rank_batch=False):
     if not isinstance(items,list) or not all(isinstance(t,str) for t in items):
         raise ValueError('Expected a JSON array of strings')
     if not items:return []
@@ -25,12 +25,29 @@ def predict(items):
         margin=np.column_stack((old,scores))@model['weight']-model['cutoff']
     with np.load(ROOT/'reports.npz') as model:
         reports=apply(z,x,np.zeros((len(rows),1)),model).ravel()-model['cutoff']
-    return [dict(intent=NAMES[int(i)],requestReview=bool(m>=0),requestMargin=float(m),
+    out=[dict(intent=NAMES[int(i)],requestReview=bool(m>=0),requestMargin=float(m),
                  incidentReview=bool(v>=0),incidentMargin=float(v)) if r['words'] else None
             for r,i,m,v in zip(rows,scores.argmax(1),margin,reports)]
 
+    if rank_batch:
+        from request_rank import inputs,rank_batch as select_batch,ranked
+        for row,text in zip(rows,texts):
+            row['text']=text
+        with np.load(ROOT/'rerank.npz') as p:
+            v=inputs(rows,margin,z,scores)@p['weight']+p['bias']
+        valid=np.array([i for i,a in enumerate(out) if a is not None],dtype=int)
+        selected=select_batch(margin[valid],v[valid])
+        for i,rank,flag in zip(valid,ranked(v[valid]),selected):
+            out[i].update(batchRank=int(rank),batchReview=bool(flag))
+    return out
+
 
 if __name__=='__main__':
+    import argparse
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--rank-batch',action='store_true',
+                        help='Add ranks for a fixed offline review batch')
+    args=parser.parse_args()
     with redirect_stdout(sys.stderr):
-        out=predict(json.load(sys.stdin))
+        out=predict(json.load(sys.stdin),args.rank_batch)
     print(json.dumps(out,allow_nan=False))

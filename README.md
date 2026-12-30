@@ -2,7 +2,7 @@
 
 Offline research on requests for help, available services, discussion and incident reports in historical US tweets. The project combines contextual text models with a separate co-mention network study. No live monitoring, outbound messages or dispatch.
 
-**Start with [the multi-incident benchmark](INCIDENTS.md).** The frozen model found 44 of 131 requests on three additional events. It missed all seven requests in the earlier shooting and explosion collections. Keep it offline.
+**Start with the [request error analysis](REQUEST_ERRORS.md).** Fixed-budget ranking found 57 of 131 requests in 150 reviews, up from 44. Across shootings and explosions it still missed six of seven. See the [previous multi-incident benchmark](INCIDENTS.md) for data sources and labels. Keep this offline.
 
 ### Quick check without research data
 
@@ -11,10 +11,10 @@ Run `python3 -m unittest test_incident.BenchmarkTests` with the Python standard 
 ### Score local text after training
 
 ```sh
-printf '%s' '["Is anyone able to bring water?", "We have spare water.", "Reports say the platform has closed."]' | python predict_incident.py
+printf '%s' '["Is anyone able to bring water?", "We have spare water.", "Reports say the platform has closed."]' | python predict_incident.py --rank-batch
 ```
 
-The JSON output separates intent, request review and incident report review. Margins are decision scores. Empty text returns null. Raw data, generated dashboards and weights stay local. Follow [Reproduce](#reproduce) to build them. The browser dashboard covers the earlier HumAID experiments. The new TREC models run through the Python CLI.
+Use batchRank and batchReview to prioritize an offline batch at the previous workload. The JSON output separates intent, request review and incident report review. Margins are decision scores. Empty text returns null. Raw data, generated dashboards and weights stay local. Follow [Reproduce](#reproduce) to build them. The browser dashboard covers the earlier HumAID experiments. The new TREC models run through the Python CLI.
 
 ## Earlier dashboard
 
@@ -139,6 +139,8 @@ python urban.py
 python incident_train.py
 python incident_reports.py
 python incident_confirm.py
+python audit_data.py
+python request_rank.py
 python -m unittest -v
 ```
 
