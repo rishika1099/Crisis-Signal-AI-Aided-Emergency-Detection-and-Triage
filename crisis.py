@@ -6,12 +6,16 @@ from pathlib import Path
 
 PACKAGE = Path(__file__).resolve().parent / "crisissignal"
 ALIASES = {
+    "incidents": ("incidents_eval",),
+    "cluster": ("incidents_eval", "--batch"),
     "benchmark": ("intent_validate", "--transfer"),
     "review": ("review_incidents", "--advice-screen"),
     "score": ("predict_incident", "--transfer"),
 }
 USAGE = """Usage: python crisis.py COMMAND [options]
 
+  incidents   Benchmark historical incidents and build the offline review dashboard
+  cluster     Group an archived JSON array without event labels
   benchmark   Refit and evaluate on held-out US events
   review      Review a local JSON batch with optional screening fields
   score       Score a local JSON array of strings

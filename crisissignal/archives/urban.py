@@ -13,6 +13,15 @@ TOPICS={'2013_ny_train-crash','2013_la_airport-shootings','2013_boston_bombings'
         '2013_west-texas_explosion'}
 
 
+def topic_path(part):
+    ROOT.mkdir(parents=True,exist_ok=True)
+    path=ROOT/(part+'.tsv')
+    if not path.exists():
+        url=f'https://huggingface.co/datasets/timhigins/crisisbench/resolve/{REV}/data/all_data_en/crisis_consolidated_humanitarian_filtered_lang_en_{part}.tsv'
+        subprocess.run(['curl','-fsSL','--retry','2',url,'-o',str(path)],check=True)
+    return path
+
+
 def topics(existing):
     from crisissignal.models.tune import corpus
     used=existing+corpus()[0]
@@ -20,10 +29,7 @@ def topics(existing):
     ids={str(r['tweet_id']) for r in used}
     rows=[]
     for part in ('train','dev','test'):
-        path=ROOT/(part+'.tsv')
-        if not path.exists():
-            url=f'https://huggingface.co/datasets/timhigins/crisisbench/resolve/{REV}/data/all_data_en/crisis_consolidated_humanitarian_filtered_lang_en_{part}.tsv'
-            subprocess.run(['curl','-fsSL','--retry','2',url,'-o',str(path)],check=True)
+        path=topic_path(part)
         with path.open() as f:
             for r in csv.DictReader(f,delimiter='\t',quoting=csv.QUOTE_NONE):
                 if r['event'] not in TOPICS:continue

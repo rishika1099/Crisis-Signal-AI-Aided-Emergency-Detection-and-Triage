@@ -76,3 +76,81 @@ class GroupTests(unittest.TestCase):
         self.assertEqual(out[0]['rank'],1)
         self.assertEqual(out[0]['earlierRows'],[])
         self.assertNotIn('text',out[0])
+
+
+class IncidentReplayTests(unittest.TestCase):
+    def clusters(self, rows, score=1):
+        from crisissignal.network.incidents import detect
+        import numpy as np
+
+        def classifier(texts):
+            return [score]*len(texts), np.ones((len(texts),1))
+
+        return detect([dict(idx=i,time=i+1,**r) if 'time' not in r else dict(idx=i,**r)
+                       for i,r in enumerate(rows)],classifier,{'denver','boston'})
+
+    def test_danger_without_explicit_request(self):
+        c=self.clusters([dict(text="I'm hiding in the bathroom. Someone has a gun.")],0)[0]
+        self.assertEqual(c.alerts['network'],1)
+        self.assertIsNone(c.place)
+        self.assertEqual(c.describe()['tier'],'direct')
+
+    def test_copy_and_retweet(self):
+        r=dict(text='Boston shooting outside the station @source')
+        c=self.clusters([r,r,dict(text='RT @source Boston shooting outside the station')])[0]
+        self.assertIn('volume',c.alerts)
+        self.assertNotIn('network',c.alerts)
+        self.assertEqual(len(c.unique),1)
+
+    def test_shared_accounts_and_bridge(self):
+        rows=[dict(text='Boston gunfire at the mall @red'),
+              dict(text='Police respond to Boston shooting @blue'),
+              dict(text='Boston shots fired outside campus @red @blue')]
+        c=self.clusters(rows)[0]
+        self.assertIn('dedup',c.alerts)
+        self.assertNotIn('network',c.alerts)
+        self.assertEqual(len(c.sources),1)
+        graph=c.describe()['network']
+        self.assertEqual(graph['coMentions'],1)
+        self.assertNotIn('@red',json.dumps(c.describe()))
+
+    def test_late_bridge_preserves_prior_decision(self):
+        rows=[dict(text='Boston gunfire @red'),
+              dict(text='Boston shooting police responding @blue'),
+              dict(text='Gunman outside Boston central station @green')]
+        bridge=dict(text='Boston shooter escaped @blue @red @green')
+        c=self.clusters(rows+[bridge])[0]
+        self.assertEqual(c.alerts['network'],3)
+        self.assertEqual(c.first_support,[0,1,2])
+        self.assertEqual(len(c.sources),1)
+
+    def test_offer_and_reply(self):
+        c=self.clusters([dict(text='Boston fire at station',author_id='alpha'),
+                         dict(text='I can provide shelter',reply_to='alpha',author_id='beta')])[0]
+        self.assertEqual(c.count,1)
+        self.assertEqual(c.roles['offer'],1)
+        self.assertEqual(c.describe()['network']['directed'],1)
+
+    def test_bounds(self):
+        rows=[dict(time=t,text=s) for t,s in [(7300,'Boston fire'),(1,'Boston fire'),
+              (9,'Denver fire'),(5,'Boston gunshots')]]
+        self.assertEqual(len(self.clusters(rows)),4)
+
+    def test_reference_matching(self):
+        from crisissignal.evaluation.incidents_eval import match,TEST,DEV
+        self.assertTrue(TEST.isdisjoint(DEV))
+        ref={'case':('1970-01-01T00:00+00:00','fire',{'boston'})}
+        alerts=[(t,'boston','fire') for t in (-1,2,3,21601)]+[(1,'denver','fire')]
+        m=match(alerts,ref)
+        self.assertEqual((m['matched'],m['unmatched'],m['repeat']),(1,4,1))
+        self.assertEqual(m['seconds']['case'],2)
+
+    def test_benchmark_accounting(self):
+        r=json.loads((HERE/'results/incidents.json').read_text())
+        for k in ['individual','text','volume','dedup','network']:
+            self.assertEqual(r[k]['matched']+r[k]['missed'],r['references'])
+            self.assertEqual(r[k]['matched']+r[k]['unmatched'],r[k]['alerts'])
+        self.assertEqual(r['tiers']['limited']+r['network']['alerts'],r['volume']['alerts'])
+        for k in ['nyc_shootings','nyc_crashes']:
+            for mode in ['raw','grouped']:
+                self.assertEqual(r[k][mode]['matched']+r[k][mode]['missed'],r[k]['reference'])

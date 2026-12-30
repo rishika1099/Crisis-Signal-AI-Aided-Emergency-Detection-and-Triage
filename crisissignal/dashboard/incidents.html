@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>CrisisSignal | Incident review</title>
+<style>
+*{box-sizing:border-box}body{background:#eef2f4;color:#192f3c;font:15px/1.5 system-ui;margin:0}
+header{background:#102c39;color:white;padding:20px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px}
+header b{font-size:21px}header span{color:#acf1da;letter-spacing:2px;font:12px monospace}
+main{max-width:1300px;margin:auto;padding:24px}h1,h2,p{margin:0 0 10px}h1{font-size:27px}h2{font-size:18px}
+small,.note{color:#456070;font-size:13px}.summary,.panel{background:white;border:1px solid #d5dfe3;border-radius:14px;padding:18px}
+.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:16px 0}.summary b{font-size:23px;display:block}
+.grid{display:grid;grid-template-columns:minmax(270px,32%) 1fr;gap:16px}.panel{min-width:0}
+input,select,button{background:white;color:inherit;font:inherit;border:1px solid #bacbd2;border-radius:7px;padding:8px;max-width:100%;cursor:pointer}
+input,select{width:100%;margin-bottom:8px}button:hover,button[aria-pressed=true]{background:#ddf5ed;border-color:#16816c}
+#queue{overflow:auto;height:670px}#queue button{text-align:left;width:100%;margin:4px 0;padding:11px}
+.tag{display:inline-block;border-radius:6px;padding:2px 6px;font-size:12px;background:#e3ebf1;color:#164661;float:right}
+.direct{background:#ffe6da;color:#9e3618}.limited{background:#fff2ca;color:#794d00}.network{background:#d3f3eb;color:#09604d}
+svg{background:#112f40;display:block;width:100%;height:320px;margin:12px 0;border-radius:10px}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:13px}td,th{border-bottom:1px solid #d6e0e4;padding:6px}
+.scroll{max-height:200px;overflow:auto}details{margin:12px 0}summary{cursor:pointer;font-weight:bold}#info{min-height:24px}
+@media(max-width:760px){.grid,.summary{grid-template-columns:1fr}.summary{grid-template-columns:1fr 1fr}#queue{height:210px}main{padding:12px}header span{letter-spacing:0}svg{height:235px}}
+</style>
+<header><b>CrisisSignal</b><span>US ARCHIVE / OFFLINE ONLY</span></header>
+<main><h1>Incident review</h1><p class="note">Historical reports grouped by place, time and topic. Network groups can share an unknown source. No alerts are sent.</p>
+<div class="summary" id="stats"></div>
+<details class="panel"><summary>Compare detection methods</summary><div id="compare"></div><p class="note">One match per reference in six hours. Repeats and unrelated alerts count as unmatched. The reference list is incomplete.</p></details>
+<div class="grid"><section class="panel"><h2>Review queue</h2>
+<input type="search" aria-label="Search places or topics" id="query" placeholder="Search place or topic">
+<select id="filter" aria-label="Evidence tier"><option value="queue">All review tiers</option><option value="direct">Direct danger cue</option><option value="network">Multiple source groups</option><option value="limited">Linked or repeated reports</option><option value="watch">Below review threshold</option></select>
+<small id="total"></small><div id="queue"></div></section>
+<section class="panel" id="detail"></section></div>
+</main>
+<script>
+const {cards,results}=/*ARCHIVE*/;
+const $=id=>document.getElementById(id),time=t=>new Date(t*1000).toISOString().slice(0,16).replace('T',' ')+' UTC',title=s=>(s||'Unknown place').replace(/\b\w/g,x=>x.toUpperCase()),colors=['#6be6cd','#ffbd77','#9aacff','#f287b4','#d9ea82'];
+const measures=items=>items.map(([a,b])=>'<div><small>'+a+'</small><b>'+b+'</b></div>').join('');
+$('stats').innerHTML=measures([['Archived posts',results.test.toLocaleString()],['Review cards',results.volume.alerts],['Reference matches',results.volume.matched+' / '+results.references],['Strict network matches',results.network.matched+' / '+results.references]]);
+$('compare').innerHTML='<table><tr><th>Policy</th><th>Alerts</th><th>Hits</th><th>Repeats</th><th>Misses</th></tr>'+Object.entries({individual:'Single post',text:'One per cluster',volume:'Three posts or danger',dedup:'Remove copies',network:'Separate network groups'}).map(([k,v])=>{let r=results[k];return '<tr><td>'+v+'</td><td>'+r.alerts+'</td><td>'+r.matched+'</td><td>'+r.repeat+'</td><td>'+r.missed+'</td></tr>'}).join('')+'</table>';
+let selected,view='posts';
+function draw(c){
+const n=c.network,posts=view==='posts',nodes=posts?c.timeline.slice(0,50).map(([id,t,role,s,rt])=>({id,label:'#'+id,community:c.firstSupport.includes(id)?0:1,rank:0,desc:role+' / '+time(t)+(rt?' / repost':'')})):n.nodes.slice().sort((a,b)=>a.community-b.community);
+const edges=posts?c.edges:n.edges,points=new Map();
+let svg='';
+nodes.forEach((p,i)=>{let a=2*Math.PI*i/nodes.length,r=nodes.length===1?0:125;points.set(p.id,[270+1.55*r*Math.cos(a),152+r*Math.sin(a)])});
+for(const [a,b,k] of edges){if(!points.has(a)||!points.has(b))continue;let [x,y]=points.get(a),[u,v]=points.get(b);svg+='<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+(k==='copy'?'#ffbd77':'#81b9d9')+'" opacity=".55" stroke-width="'+(posts?1.5:Math.min(5,.7+3*k))+'"><title>'+k+'</title></line>'}
+nodes.forEach((p,i)=>{let [x,y]=points.get(p.id);svg+='<circle tabindex="0" data-i="'+i+'" cx="'+x+'" cy="'+y+'" r="'+(posts?6:5+25*p.rank)+'" fill="'+colors[p.community%colors.length]+'"><title>'+(p.label||p.id.slice(0,6))+'</title></circle>'});
+$('graph').innerHTML=svg||'<text fill="white" x="270" y="150" text-anchor="middle">No account mentions in this cluster</text>';
+$('graph').querySelectorAll('circle').forEach(el=>{el.onfocus=el.onmouseenter=el.onclick=()=>{let p=nodes[+el.dataset.i];$('info').textContent=posts?p.label+' / '+p.desc:'Account '+p.id.slice(0,6)+' / PageRank '+p.rank+' / Betweenness '+p.bridge+' / Weighted degree '+p.degree.toFixed(2)}});
+$('info').textContent=posts?'First 50 posts and up to 120 links. Green marks initial support. Amber links indicate text copies.':'Up to 30 mentioned accounts. Size shows PageRank. Color shows community. Select a node for details.';
+for(let id of ['posts','accounts'])$(id).setAttribute('aria-pressed',id===view)
+}
+function show(c){
+selected=c;let n=c.network;
+$('detail').innerHTML='<span class="tag '+c.tier+'">'+c.tier+'</span><h2>'+title(c.place)+' / '+title(c.kind)+'</h2><p>'+time(c.alerts.volume??c.start)+' · '+c.reason+'</p><div class="summary">'+measures([['Posts',c.posts],['Distinct reports',c.unique],['Peak groups',c.peak],['Known authors',n.authors]])+'</div><button id="posts">Post links</button> <button id="accounts">Co-mentions</button><svg id="graph" viewBox="0 0 540 305" aria-label="Evidence graph"></svg><div class="note" id="info"></div><p>'+n.mentions+' accounts · '+n.communities+' communities · '+c.broadcast+' mass tags · '+c.bursts+' rapid repeat pairs</p><p class="note">Graph summaries cover the full cluster. The initial decision uses only reports available at that point.</p><h2>Report history</h2><div class="scroll"><table><tr><th>Row</th><th>UTC time</th><th>Role cue</th><th>Report score</th></tr>'+c.timeline.map(([id,t,role,s,rt])=>'<tr><td>'+id+'</td><td>'+time(t).slice(5,16)+'</td><td>'+role+(rt?' / repost':'')+'</td><td>'+s.toFixed(2)+'</td></tr>').join('')+'</table></div>';
+for(let id of ['posts','accounts'])$(id).onclick=()=>{view=id;draw(c)};draw(c)
+}
+function update(){
+const f=$('filter').value,q=$('query').value.toLowerCase(),list=cards.filter(c=>(f==='queue'?c.tier!=='watch':c.tier===f)&&((c.place||'unknown')+' '+c.kind).includes(q)).sort((a,b)=>b.posts-a.posts);
+$('total').textContent=list.length+' clusters by volume';$('queue').replaceChildren();
+for(let c of list){const b=document.createElement('button');b.innerHTML='<span class="tag '+c.tier+'">'+c.tier+'</span><b>'+title(c.place)+'</b><br>'+title(c.kind)+' · '+c.posts+' posts<br><small>'+time(c.start)+'</small>';b.onclick=()=>{for(let item of $('queue').children)item.setAttribute('aria-pressed',item===b);show(c)};$('queue').append(b)}
+if(list.length)$('queue').firstChild.click();else $('detail').textContent='No matching clusters. Try a different place or tier.'
+}
+$('filter').onchange=$('query').oninput=update;update();
+</script></html>

@@ -136,6 +136,39 @@ def dispatch_rows():
             yield dict(text=s, tweet_id=digest(s), event=day, positive=y)
 
 
+def city_holdout():
+    """Only historic IDs, dates, times, locations and general call categories."""
+    for kind in ("shootings", "calls"):
+        fetch(2022, kind)
+    for name, source, fields, where in (
+        (
+            "traffic",
+            "d6zx-ckhd",
+            "cad_evnt_id,add_ts,radio_code,latitude,longitude",
+            "create_date >= '2022-06-01' AND create_date < '2022-07-01' AND radio_code like '53%'",
+        ),
+        (
+            "crashes",
+            "h9gi-nx95",
+            "collision_id,crash_date,crash_time,latitude,longitude",
+            "crash_date >= '2022-06-01' AND crash_date < '2022-07-01'",
+        ),
+    ):
+        path = DATA / f"{name}202206.json"
+        if path.exists():
+            continue
+        params = {"$select": fields, "$where": where, "$limit": 100000}
+        url = f"https://data.cityofnewyork.us/resource/{source}.json?" + urlencode(
+            params
+        )
+        buf = subprocess.check_output(["curl", "-fsSL", "--max-time", "160", url])
+        n = len(json.loads(buf))
+        if not 0 < n < 100000:
+            raise ValueError("Incomplete city sample")
+        path.write_bytes(buf)
+        print(name, n)
+
+
 if __name__ == "__main__":
     if "--logs" in sys.argv:
         fetch_logs()

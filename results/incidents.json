@@ -1,0 +1,176 @@
+{
+  "train": 9246,
+  "test": 15225,
+  "references": 11,
+  "clusters": 911,
+  "individual": {
+    "within30": 6,
+    "within60": 9,
+    "median_seconds": 1383.0,
+    "alerts": 3540,
+    "matched": 11,
+    "repeat": 1634,
+    "unmatched": 3529,
+    "shootings": 7,
+    "seconds": {
+      "west": 8142,
+      "lax": 1010,
+      "metro_north": 3376,
+      "durham": 181,
+      "stem": 1383,
+      "brooklyn": 168,
+      "el_paso": 2544,
+      "dayton": 3349,
+      "saugus": 892,
+      "commerce": 8719,
+      "pier": 390
+    },
+    "missed": 0
+  },
+  "text": {
+    "within30": 6,
+    "within60": 9,
+    "median_seconds": 1383.0,
+    "alerts": 520,
+    "matched": 11,
+    "repeat": 73,
+    "unmatched": 509,
+    "shootings": 7,
+    "seconds": {
+      "west": 8142,
+      "lax": 1010,
+      "metro_north": 3376,
+      "durham": 181,
+      "stem": 1383,
+      "brooklyn": 1209,
+      "el_paso": 2544,
+      "dayton": 3349,
+      "saugus": 892,
+      "commerce": 8719,
+      "pier": 390
+    },
+    "missed": 0
+  },
+  "volume": {
+    "within30": 5,
+    "within60": 7,
+    "median_seconds": 2126.0,
+    "alerts": 253,
+    "matched": 11,
+    "repeat": 56,
+    "unmatched": 242,
+    "shootings": 7,
+    "seconds": {
+      "west": 9706,
+      "lax": 1181,
+      "metro_north": 7265,
+      "durham": 414,
+      "stem": 2126,
+      "brooklyn": 1166,
+      "el_paso": 2785,
+      "dayton": 3766,
+      "saugus": 1087,
+      "commerce": 9369,
+      "pier": 1478
+    },
+    "missed": 0
+  },
+  "dedup": {
+    "within30": 4,
+    "within60": 6,
+    "median_seconds": 1851.0,
+    "alerts": 210,
+    "matched": 9,
+    "repeat": 45,
+    "unmatched": 201,
+    "shootings": 7,
+    "seconds": {
+      "lax": 1851,
+      "durham": 414,
+      "stem": 3827,
+      "brooklyn": 1166,
+      "el_paso": 3271,
+      "dayton": 3766,
+      "saugus": 1087,
+      "commerce": 9369,
+      "pier": 1478
+    },
+    "missed": 2
+  },
+  "network": {
+    "within30": 4,
+    "within60": 6,
+    "median_seconds": 1851.0,
+    "alerts": 209,
+    "matched": 9,
+    "repeat": 45,
+    "unmatched": 200,
+    "shootings": 7,
+    "seconds": {
+      "lax": 1851,
+      "durham": 414,
+      "stem": 3827,
+      "brooklyn": 1166,
+      "el_paso": 3271,
+      "dayton": 3766,
+      "saugus": 1087,
+      "commerce": 9369,
+      "pier": 1478
+    },
+    "missed": 2
+  },
+  "tiers": {
+    "watch": 658,
+    "network": 185,
+    "limited": 44,
+    "direct": 24
+  },
+  "graph": {
+    "broadcasts": 10,
+    "rapid_pairs": 94,
+    "posts": 5204,
+    "linked": 230,
+    "accounts": 1709,
+    "co_mentions": 9277,
+    "directed": 0,
+    "edges": {
+      "mention": 146,
+      "link": 19,
+      "copy": 8104
+    }
+  },
+  "nyc_shootings": {
+    "reference": 1285,
+    "raw": {
+      "alerts": 22535,
+      "matched": 895,
+      "unmatched": 21640,
+      "missed": 390,
+      "median_signed_seconds": 51.0
+    },
+    "grouped": {
+      "alerts": 22357,
+      "matched": 894,
+      "unmatched": 21463,
+      "missed": 391,
+      "median_signed_seconds": 50.5
+    }
+  },
+  "nyc_crashes": {
+    "reference": 8431,
+    "raw": {
+      "alerts": 21804,
+      "matched": 5042,
+      "unmatched": 16762,
+      "missed": 3389,
+      "median_signed_seconds": 48.0
+    },
+    "grouped": {
+      "alerts": 21684,
+      "matched": 5042,
+      "unmatched": 16642,
+      "missed": 3389,
+      "median_signed_seconds": 48.0
+    }
+  }
+}
