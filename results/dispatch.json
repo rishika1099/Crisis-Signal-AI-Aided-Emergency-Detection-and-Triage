@@ -1,0 +1,169 @@
+{
+  "dispatch": {
+    "train": 445,
+    "train_positive": 192,
+    "train_firearm": 12,
+    "future": {
+      "tp": 93,
+      "fp": 15,
+      "fn": 22,
+      "tn": 53
+    },
+    "future_firearm": {
+      "tp": 11,
+      "fp": 1,
+      "fn": 0,
+      "tn": 0
+    },
+    "probe": 4,
+    "probe_flags": 4
+  },
+  "train": 21947,
+  "extra_urban_positives": 8,
+  "extra_urban_rows": 10660,
+  "brooklyn": {
+    "previous": {
+      "tp": 1,
+      "fp": 24,
+      "fn": 2,
+      "tn": 3326
+    },
+    "candidate": {
+      "tp": 1,
+      "fp": 12,
+      "fn": 2,
+      "tn": 3338
+    },
+    "lost": 0,
+    "gained": 0
+  },
+  "dallas": {
+    "previous": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "tn": 2224
+    },
+    "candidate": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "tn": 2224
+    },
+    "lost": 0,
+    "gained": 0
+  },
+  "houston": {
+    "previous": {
+      "tp": 0,
+      "fp": 17,
+      "fn": 0,
+      "tn": 3155
+    },
+    "candidate": {
+      "tp": 0,
+      "fp": 7,
+      "fn": 0,
+      "tn": 3165
+    },
+    "lost": 0,
+    "gained": 0
+  },
+  "saugus": {
+    "previous": {
+      "tp": 0,
+      "fp": 15,
+      "fn": 4,
+      "tn": 1891
+    },
+    "candidate": {
+      "tp": 0,
+      "fp": 9,
+      "fn": 4,
+      "tn": 1897
+    },
+    "lost": 0,
+    "gained": 0
+  },
+  "other": {
+    "previous": {
+      "tp": 20,
+      "fp": 137,
+      "fn": 38,
+      "tn": 6812
+    },
+    "candidate": {
+      "tp": 17,
+      "fp": 88,
+      "fn": 41,
+      "tn": 6861
+    },
+    "lost": 3,
+    "gained": 0
+  },
+  "calibration": {
+    "previous": {
+      "tp": 16,
+      "fp": 43,
+      "fn": 7,
+      "tn": 4890
+    },
+    "candidate": {
+      "tp": 16,
+      "fp": 23,
+      "fn": 7,
+      "tn": 4910
+    },
+    "lost": 0,
+    "gained": 0
+  },
+  "dorian": {
+    "previous": {
+      "tp": 0,
+      "fp": 4,
+      "fn": 7,
+      "tn": 746
+    },
+    "candidate": {
+      "tp": 0,
+      "fp": 4,
+      "fn": 7,
+      "tn": 746
+    },
+    "lost": 0,
+    "gained": 0
+  },
+  "shootings": {
+    "previous": {
+      "tp": 1,
+      "fp": 39,
+      "fn": 7,
+      "tn": 7441
+    },
+    "candidate": {
+      "tp": 1,
+      "fp": 21,
+      "fn": 7,
+      "tn": 7459
+    },
+    "lost": 0,
+    "gained": 0
+  },
+  "all": {
+    "previous": {
+      "tp": 21,
+      "fp": 193,
+      "fn": 45,
+      "tn": 17408
+    },
+    "candidate": {
+      "tp": 18,
+      "fp": 116,
+      "fn": 48,
+      "tn": 17485
+    },
+    "lost": 3,
+    "gained": 0
+  },
+  "pass": 0
+}

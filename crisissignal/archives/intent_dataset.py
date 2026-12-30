@@ -173,12 +173,6 @@ def packet():
     return out
 
 
-if __name__ == "__main__":
-    rows = packet()
-    (ROOT / "packet.json").write_text(json.dumps(rows))
-    print(len(rows), Counter(r["event"] for r in rows))
-
-
 def archive():
     rows = []
     for name in ["april", "colorado"]:
@@ -254,3 +248,85 @@ def labeled(rows, path=ANNOTATIONS):
             raise ValueError("Invalid text, split or label")
         result.append(dict(r, label=a["label"], split=split))
     return result
+
+
+def review_sample():
+    """Sample new-to-manifest examples without exposing model scores to reviewers."""
+    with ANNOTATIONS.open() as f:
+        seen = {r["sha256"] for r in csv.DictReader(f)}
+    groups = {}
+    for event, text in sources():
+        if event not in URBAN:
+            continue
+        text = " ".join(key(tokens(text)))
+        h = digest(text)
+        if len(text.split()) < 4 or h in seen:
+            continue
+        seen.add(h)
+        tier = 0 if STRONG.search(text) else 1 if WEAK.search(text) else 2
+        groups.setdefault((event, tier), []).append((h, text, event))
+    sample = []
+    for (_, tier), values in groups.items():
+        sample.extend(sorted(values)[: (12, 5, 4)[tier]])
+    return sorted(sample, key=lambda row: digest("blind:" + row[0]))
+
+
+def write_blank(rows, path):
+    with path.open("x", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["sha256", "text", "label"])
+        for h, text, _ in rows:
+            w.writerow([h, text, ""])
+
+
+def reviewed(rows, path):
+    expected = {h: text for h, text, _ in rows}
+    labels = {}
+    with path.open(encoding="utf-8-sig", newline="") as f:
+        for r in csv.DictReader(f):
+            h = r["sha256"]
+            if (
+                h in labels
+                or expected.get(h) != r["text"]
+                or r["label"] not in set("RIOXD")
+            ):
+                raise ValueError("Unknown, modified, duplicate or unlabeled row")
+            labels[h] = r["label"]
+    if set(labels) != set(expected):
+        raise ValueError("Incomplete review")
+    return labels
+
+
+def reconcile(rows, first, second, destination):
+    if first.samefile(second):
+        raise ValueError("Use two separate reviews")
+    a, b = reviewed(rows, first), reviewed(rows, second)
+    with destination.open("x", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["sha256", "event", "label", "agreement"])
+        for h, _, event in rows:
+            w.writerow([h, event, a[h] if a[h] == b[h] else "X", int(a[h] == b[h])])
+    return sum(a[h] == b[h] for h in a)
+
+
+if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    options = parser.add_mutually_exclusive_group()
+    options.add_argument("--blank", type=Path)
+    options.add_argument(
+        "--compare", nargs=3, type=Path, metavar=("FIRST", "SECOND", "OUTPUT")
+    )
+    args = parser.parse_args()
+    if args.blank:
+        rows = review_sample()
+        write_blank(rows, args.blank)
+        print(len(rows), "items for independent review")
+    elif args.compare:
+        rows = review_sample()
+        print(reconcile(rows, *args.compare), "agreements among", len(rows))
+    else:
+        rows = packet()
+        (ROOT / "packet.json").write_text(json.dumps(rows))
+        print(len(rows), Counter(r["event"] for r in rows))
