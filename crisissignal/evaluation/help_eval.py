@@ -215,7 +215,7 @@ def score(rows, labels):
     )
 
 
-def run():
+def packets():
     if "--fetch" not in sys.argv and any(
         not (CACHE / name).exists() for name in SOURCES
     ):
@@ -248,6 +248,11 @@ def run():
     narrow_labels = {p["key"]: r["label"] for p, r in zip(narrow, entries)}
     if len(narrow_labels) != len(narrow):
         raise ValueError("Incomplete holdout packet")
+    return rows, labels, held, narrow_labels
+
+
+def run():
+    rows, labels, held, narrow_labels = packets()
     results = dict(
         heldout_review=score(held, narrow_labels),
         provisional=score(rows, labels),

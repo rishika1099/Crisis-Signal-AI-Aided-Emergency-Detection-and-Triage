@@ -1,0 +1,1148 @@
+{
+  "training": {
+    "human": 1452,
+    "human_positive": 484,
+    "narrow": 296,
+    "narrow_positive": 10,
+    "calibration": 3,
+    "threshold": -1.095198154449463
+  },
+  "repeat": {
+    "posts": 16638,
+    "overall": {
+      "scored": 284,
+      "rules": {
+        "found": 8,
+        "missed": 5,
+        "false_alerts": 66,
+        "reviews": 74,
+        "precision": 0.10810810810810811,
+        "recall": 0.6153846153846154
+      },
+      "transformer": {
+        "found": 7,
+        "missed": 6,
+        "false_alerts": 54,
+        "reviews": 61,
+        "precision": 0.11475409836065574,
+        "recall": 0.5384615384615384
+      },
+      "guarded_rules": {
+        "found": 8,
+        "missed": 5,
+        "false_alerts": 32,
+        "reviews": 40,
+        "precision": 0.2,
+        "recall": 0.6153846153846154
+      },
+      "hybrid": {
+        "found": 9,
+        "missed": 4,
+        "false_alerts": 43,
+        "reviews": 52,
+        "precision": 0.17307692307692307,
+        "recall": 0.6923076923076923
+      },
+      "lost": 0,
+      "gained": 1
+    },
+    "events": {
+      "durham": {
+        "scored": 14,
+        "rules": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 2,
+          "reviews": 2,
+          "precision": 0.0,
+          "recall": -1
+        },
+        "transformer": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 1,
+          "reviews": 1,
+          "precision": 0.0,
+          "recall": -1
+        },
+        "guarded_rules": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 2,
+          "reviews": 2,
+          "precision": 0.0,
+          "recall": -1
+        },
+        "hybrid": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 2,
+          "reviews": 2,
+          "precision": 0.0,
+          "recall": -1
+        },
+        "lost": 0,
+        "gained": 0
+      },
+      "easter20": {
+        "scored": 11,
+        "rules": {
+          "found": 1,
+          "missed": 1,
+          "false_alerts": 2,
+          "reviews": 3,
+          "precision": 0.3333333333333333,
+          "recall": 0.5
+        },
+        "transformer": {
+          "found": 0,
+          "missed": 2,
+          "false_alerts": 2,
+          "reviews": 2,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "guarded_rules": {
+          "found": 1,
+          "missed": 1,
+          "false_alerts": 1,
+          "reviews": 2,
+          "precision": 0.5,
+          "recall": 0.5
+        },
+        "hybrid": {
+          "found": 1,
+          "missed": 1,
+          "false_alerts": 1,
+          "reviews": 2,
+          "precision": 0.5,
+          "recall": 0.5
+        },
+        "lost": 0,
+        "gained": 0
+      },
+      "houston": {
+        "scored": 28,
+        "rules": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 2,
+          "reviews": 2,
+          "precision": 0.0,
+          "recall": -1
+        },
+        "transformer": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 3,
+          "reviews": 3,
+          "precision": 0.0,
+          "recall": -1
+        },
+        "guarded_rules": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 2,
+          "reviews": 2,
+          "precision": 0.0,
+          "recall": -1
+        },
+        "hybrid": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 2,
+          "reviews": 2,
+          "precision": 0.0,
+          "recall": -1
+        },
+        "lost": 0,
+        "gained": 0
+      },
+      "lilac": {
+        "scored": 102,
+        "rules": {
+          "found": 1,
+          "missed": 2,
+          "false_alerts": 28,
+          "reviews": 29,
+          "precision": 0.034482758620689655,
+          "recall": 0.3333333333333333
+        },
+        "transformer": {
+          "found": 1,
+          "missed": 2,
+          "false_alerts": 19,
+          "reviews": 20,
+          "precision": 0.05,
+          "recall": 0.3333333333333333
+        },
+        "guarded_rules": {
+          "found": 1,
+          "missed": 2,
+          "false_alerts": 10,
+          "reviews": 11,
+          "precision": 0.09090909090909091,
+          "recall": 0.3333333333333333
+        },
+        "hybrid": {
+          "found": 1,
+          "missed": 2,
+          "false_alerts": 11,
+          "reviews": 12,
+          "precision": 0.08333333333333333,
+          "recall": 0.3333333333333333
+        },
+        "lost": 0,
+        "gained": 0
+      },
+      "november18": {
+        "scored": 2,
+        "rules": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1
+        },
+        "transformer": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 1,
+          "reviews": 1,
+          "precision": 0.0,
+          "recall": -1
+        },
+        "guarded_rules": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1
+        },
+        "hybrid": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1
+        },
+        "lost": 0,
+        "gained": 0
+      },
+      "pittsburgh": {
+        "scored": 3,
+        "rules": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 1,
+          "reviews": 1,
+          "precision": 0.0,
+          "recall": -1
+        },
+        "transformer": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1
+        },
+        "guarded_rules": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 1,
+          "reviews": 1,
+          "precision": 0.0,
+          "recall": -1
+        },
+        "hybrid": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 1,
+          "reviews": 1,
+          "precision": 0.0,
+          "recall": -1
+        },
+        "lost": 0,
+        "gained": 0
+      },
+      "saddle": {
+        "scored": 28,
+        "rules": {
+          "found": 1,
+          "missed": 0,
+          "false_alerts": 9,
+          "reviews": 10,
+          "precision": 0.1,
+          "recall": 1.0
+        },
+        "transformer": {
+          "found": 1,
+          "missed": 0,
+          "false_alerts": 8,
+          "reviews": 9,
+          "precision": 0.1111111111111111,
+          "recall": 1.0
+        },
+        "guarded_rules": {
+          "found": 1,
+          "missed": 0,
+          "false_alerts": 5,
+          "reviews": 6,
+          "precision": 0.16666666666666666,
+          "recall": 1.0
+        },
+        "hybrid": {
+          "found": 1,
+          "missed": 0,
+          "false_alerts": 8,
+          "reviews": 9,
+          "precision": 0.1111111111111111,
+          "recall": 1.0
+        },
+        "lost": 0,
+        "gained": 0
+      },
+      "thomas": {
+        "scored": 96,
+        "rules": {
+          "found": 5,
+          "missed": 2,
+          "false_alerts": 22,
+          "reviews": 27,
+          "precision": 0.18518518518518517,
+          "recall": 0.7142857142857143
+        },
+        "transformer": {
+          "found": 5,
+          "missed": 2,
+          "false_alerts": 20,
+          "reviews": 25,
+          "precision": 0.2,
+          "recall": 0.7142857142857143
+        },
+        "guarded_rules": {
+          "found": 5,
+          "missed": 2,
+          "false_alerts": 11,
+          "reviews": 16,
+          "precision": 0.3125,
+          "recall": 0.7142857142857143
+        },
+        "hybrid": {
+          "found": 6,
+          "missed": 1,
+          "false_alerts": 18,
+          "reviews": 24,
+          "precision": 0.25,
+          "recall": 0.8571428571428571
+        },
+        "lost": 0,
+        "gained": 1
+      }
+    }
+  },
+  "rescue_proxy": {
+    "posts": 10988,
+    "overall": {
+      "scored": 10988,
+      "rules": {
+        "found": 0,
+        "missed": 37,
+        "false_alerts": 40,
+        "reviews": 40,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "transformer": {
+        "found": 1,
+        "missed": 36,
+        "false_alerts": 28,
+        "reviews": 29,
+        "precision": 0.034482758620689655,
+        "recall": 0.02702702702702703
+      },
+      "guarded_rules": {
+        "found": 0,
+        "missed": 37,
+        "false_alerts": 23,
+        "reviews": 23,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "hybrid": {
+        "found": 1,
+        "missed": 36,
+        "false_alerts": 27,
+        "reviews": 28,
+        "precision": 0.03571428571428571,
+        "recall": 0.02702702702702703
+      },
+      "lost": 0,
+      "gained": 1
+    },
+    "events": {
+      "baltimoreFlashFlood2020": {
+        "scored": 350,
+        "rules": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1
+        },
+        "transformer": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1
+        },
+        "guarded_rules": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1
+        },
+        "hybrid": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1
+        },
+        "lost": 0,
+        "gained": 0
+      },
+      "gilroygarlicShooting2020": {
+        "scored": 371,
+        "rules": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1
+        },
+        "transformer": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1
+        },
+        "guarded_rules": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1
+        },
+        "hybrid": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1
+        },
+        "lost": 0,
+        "gained": 0
+      },
+      "sanFranciscoPierFire2020": {
+        "scored": 822,
+        "rules": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 1,
+          "reviews": 1,
+          "precision": 0.0,
+          "recall": -1
+        },
+        "transformer": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1
+        },
+        "guarded_rules": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 1,
+          "reviews": 1,
+          "precision": 0.0,
+          "recall": -1
+        },
+        "hybrid": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 1,
+          "reviews": 1,
+          "precision": 0.0,
+          "recall": -1
+        },
+        "lost": 0,
+        "gained": 0
+      },
+      "sandiegoSynagogueShooting2019": {
+        "scored": 324,
+        "rules": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1
+        },
+        "transformer": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1
+        },
+        "guarded_rules": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1
+        },
+        "hybrid": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1
+        },
+        "lost": 0,
+        "gained": 0
+      },
+      "tennesseeTornadoOutbreak2020": {
+        "scored": 1042,
+        "rules": {
+          "found": 0,
+          "missed": 21,
+          "false_alerts": 2,
+          "reviews": 2,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "transformer": {
+          "found": 0,
+          "missed": 21,
+          "false_alerts": 2,
+          "reviews": 2,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "guarded_rules": {
+          "found": 0,
+          "missed": 21,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": 0.0
+        },
+        "hybrid": {
+          "found": 0,
+          "missed": 21,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": 0.0
+        },
+        "lost": 0,
+        "gained": 0
+      },
+      "texasAMCommerceShooting2020": {
+        "scored": 839,
+        "rules": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1
+        },
+        "transformer": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1
+        },
+        "guarded_rules": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1
+        },
+        "hybrid": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1
+        },
+        "lost": 0,
+        "gained": 0
+      },
+      "trecisSB20181107Woolseywildfire2018": {
+        "scored": 1490,
+        "rules": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 15,
+          "reviews": 15,
+          "precision": 0.0,
+          "recall": -1
+        },
+        "transformer": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 6,
+          "reviews": 6,
+          "precision": 0.0,
+          "recall": -1
+        },
+        "guarded_rules": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 6,
+          "reviews": 6,
+          "precision": 0.0,
+          "recall": -1
+        },
+        "hybrid": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 7,
+          "reviews": 7,
+          "precision": 0.0,
+          "recall": -1
+        },
+        "lost": 0,
+        "gained": 0
+      },
+      "trecisSB2018marylandflood": {
+        "scored": 2422,
+        "rules": {
+          "found": 0,
+          "missed": 14,
+          "false_alerts": 7,
+          "reviews": 7,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "transformer": {
+          "found": 1,
+          "missed": 13,
+          "false_alerts": 7,
+          "reviews": 8,
+          "precision": 0.125,
+          "recall": 0.07142857142857142
+        },
+        "guarded_rules": {
+          "found": 0,
+          "missed": 14,
+          "false_alerts": 6,
+          "reviews": 6,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "hybrid": {
+          "found": 1,
+          "missed": 13,
+          "false_alerts": 9,
+          "reviews": 10,
+          "precision": 0.1,
+          "recall": 0.07142857142857142
+        },
+        "lost": 0,
+        "gained": 1
+      },
+      "trecisSB20191025kincadewildfire2019": {
+        "scored": 3328,
+        "rules": {
+          "found": 0,
+          "missed": 2,
+          "false_alerts": 15,
+          "reviews": 15,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "transformer": {
+          "found": 0,
+          "missed": 2,
+          "false_alerts": 13,
+          "reviews": 13,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "guarded_rules": {
+          "found": 0,
+          "missed": 2,
+          "false_alerts": 10,
+          "reviews": 10,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "hybrid": {
+          "found": 0,
+          "missed": 2,
+          "false_alerts": 10,
+          "reviews": 10,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "lost": 0,
+        "gained": 0
+      }
+    }
+  },
+  "additional_review": {
+    "posts": 32496,
+    "overall": {
+      "scored": 216,
+      "rules": {
+        "found": 2,
+        "missed": 7,
+        "false_alerts": 65,
+        "reviews": 67,
+        "precision": 0.029850746268656716,
+        "recall": 0.2222222222222222
+      },
+      "transformer": {
+        "found": 1,
+        "missed": 8,
+        "false_alerts": 28,
+        "reviews": 29,
+        "precision": 0.034482758620689655,
+        "recall": 0.1111111111111111
+      },
+      "guarded_rules": {
+        "found": 2,
+        "missed": 7,
+        "false_alerts": 49,
+        "reviews": 51,
+        "precision": 0.0392156862745098,
+        "recall": 0.2222222222222222
+      },
+      "hybrid": {
+        "found": 2,
+        "missed": 7,
+        "false_alerts": 54,
+        "reviews": 56,
+        "precision": 0.03571428571428571,
+        "recall": 0.2222222222222222
+      },
+      "lost": 0,
+      "gained": 0
+    },
+    "events": {
+      "baltimoreFlashFlood2020": {
+        "scored": 0,
+        "rules": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1
+        },
+        "transformer": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1
+        },
+        "guarded_rules": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1
+        },
+        "hybrid": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1
+        },
+        "lost": 0,
+        "gained": 0
+      },
+      "ferguson": {
+        "scored": 115,
+        "rules": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 35,
+          "reviews": 35,
+          "precision": 0.0,
+          "recall": -1
+        },
+        "transformer": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 6,
+          "reviews": 6,
+          "precision": 0.0,
+          "recall": -1
+        },
+        "guarded_rules": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 35,
+          "reviews": 35,
+          "precision": 0.0,
+          "recall": -1
+        },
+        "hybrid": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 35,
+          "reviews": 35,
+          "precision": 0.0,
+          "recall": -1
+        },
+        "lost": 0,
+        "gained": 0
+      },
+      "gilroygarlicShooting2020": {
+        "scored": 0,
+        "rules": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1
+        },
+        "transformer": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1
+        },
+        "guarded_rules": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1
+        },
+        "hybrid": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1
+        },
+        "lost": 0,
+        "gained": 0
+      },
+      "sanFranciscoPierFire2020": {
+        "scored": 1,
+        "rules": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 1,
+          "reviews": 1,
+          "precision": 0.0,
+          "recall": -1
+        },
+        "transformer": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1
+        },
+        "guarded_rules": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 1,
+          "reviews": 1,
+          "precision": 0.0,
+          "recall": -1
+        },
+        "hybrid": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 1,
+          "reviews": 1,
+          "precision": 0.0,
+          "recall": -1
+        },
+        "lost": 0,
+        "gained": 0
+      },
+      "sandiegoSynagogueShooting2019": {
+        "scored": 0,
+        "rules": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1
+        },
+        "transformer": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1
+        },
+        "guarded_rules": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1
+        },
+        "hybrid": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1
+        },
+        "lost": 0,
+        "gained": 0
+      },
+      "tennesseeTornadoOutbreak2020": {
+        "scored": 27,
+        "rules": {
+          "found": 0,
+          "missed": 3,
+          "false_alerts": 2,
+          "reviews": 2,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "transformer": {
+          "found": 0,
+          "missed": 3,
+          "false_alerts": 2,
+          "reviews": 2,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "guarded_rules": {
+          "found": 0,
+          "missed": 3,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": 0.0
+        },
+        "hybrid": {
+          "found": 0,
+          "missed": 3,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": 0.0
+        },
+        "lost": 0,
+        "gained": 0
+      },
+      "texasAMCommerceShooting2020": {
+        "scored": 5,
+        "rules": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1
+        },
+        "transformer": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1
+        },
+        "guarded_rules": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1
+        },
+        "hybrid": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1
+        },
+        "lost": 0,
+        "gained": 0
+      },
+      "trecisSB20181107Woolseywildfire2018": {
+        "scored": 19,
+        "rules": {
+          "found": 1,
+          "missed": 0,
+          "false_alerts": 13,
+          "reviews": 14,
+          "precision": 0.07142857142857142,
+          "recall": 1.0
+        },
+        "transformer": {
+          "found": 0,
+          "missed": 1,
+          "false_alerts": 6,
+          "reviews": 6,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "guarded_rules": {
+          "found": 1,
+          "missed": 0,
+          "false_alerts": 4,
+          "reviews": 5,
+          "precision": 0.2,
+          "recall": 1.0
+        },
+        "hybrid": {
+          "found": 1,
+          "missed": 0,
+          "false_alerts": 5,
+          "reviews": 6,
+          "precision": 0.16666666666666666,
+          "recall": 1.0
+        },
+        "lost": 0,
+        "gained": 0
+      },
+      "trecisSB2018marylandflood": {
+        "scored": 29,
+        "rules": {
+          "found": 1,
+          "missed": 4,
+          "false_alerts": 3,
+          "reviews": 4,
+          "precision": 0.25,
+          "recall": 0.2
+        },
+        "transformer": {
+          "found": 1,
+          "missed": 4,
+          "false_alerts": 5,
+          "reviews": 6,
+          "precision": 0.16666666666666666,
+          "recall": 0.2
+        },
+        "guarded_rules": {
+          "found": 1,
+          "missed": 4,
+          "false_alerts": 2,
+          "reviews": 3,
+          "precision": 0.3333333333333333,
+          "recall": 0.2
+        },
+        "hybrid": {
+          "found": 1,
+          "missed": 4,
+          "false_alerts": 6,
+          "reviews": 7,
+          "precision": 0.14285714285714285,
+          "recall": 0.2
+        },
+        "lost": 0,
+        "gained": 0
+      },
+      "trecisSB20191025kincadewildfire2019": {
+        "scored": 20,
+        "rules": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 11,
+          "reviews": 11,
+          "precision": 0.0,
+          "recall": -1
+        },
+        "transformer": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 9,
+          "reviews": 9,
+          "precision": 0.0,
+          "recall": -1
+        },
+        "guarded_rules": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 7,
+          "reviews": 7,
+          "precision": 0.0,
+          "recall": -1
+        },
+        "hybrid": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 7,
+          "reviews": 7,
+          "precision": 0.0,
+          "recall": -1
+        },
+        "lost": 0,
+        "gained": 0
+      }
+    }
+  },
+  "ferguson": {
+    "posts": 23403,
+    "authors": 10834,
+    "roots": 1143,
+    "rumour_roots": 284,
+    "resolved_replies": 21743,
+    "author_edges": 15441,
+    "threads": 1113,
+    "flags": 35,
+    "flags_with_parent": 33,
+    "flags_with_later_reply": 12,
+    "eligible": 21508
+  }
+}
