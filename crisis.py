@@ -17,6 +17,8 @@ ALIASES = {
 USAGE = """Usage: python crisis.py COMMAND [options]
 
   help        Find immediate requests in an archived JSON array
+  help_tune    Fine-tune BGE on cached US archives
+  help_transfer  Compare rules and tuned triage on held-out events
   help-benchmark  Replay historical US posts and score request detection
   incidents   Benchmark historical incidents and build the offline review dashboard
   cluster     Group an archived JSON array without event labels

@@ -115,6 +115,36 @@ def intent(raw):
     return "unclear" if ask else "discussion"
 
 
+# Retain explicit pleas in the absence of a clear counter-signal. A
+# transformer can also promote an implicit emergency missed by the rules.
+NONPERSONAL = re.compile(
+    r"\b(?:dogs?|cats?|horses?|puppies|pets?|animals?|livestock|shelter animals|fundrais\w*|gofundme|donat\w*|volunteers?|prayers?|pray|lord|hotline|thank you|thanks|if you|if u|please share|help me share|we urge|please retweet|recovery|lost everything|help us raise|how can i help)\b"
+)
+PERSONAL = re.compile(
+    r"\b(?:i m|we re|i am|we are|my|our|kids|child\w*|baby|elderly|mother|father|dad|mom|grandma|grandpa|family|families|woman|man|people|person|victim\w*)\b"
+)
+
+
+def hybrid(r, hit):
+    s = " ".join(tokens(r["text"]))
+    risk = bool(RISK.search(s) and PERSONAL.search(s))
+    if intent(r["text"]) in ("direct", "relay"):
+        return risk or not NONPERSONAL.search(s) or (hit and bool(PERSONAL.search(s)))
+    return hit and (
+        risk
+        or bool(
+            re.search(
+                r"\b(?:need\w* (?:an? |to be )?(?:rescue\w*|ambulance|boat)|rescue needed|send police|evacuation needed)\b",
+                s,
+            )
+        )
+    )
+
+
+def guarded(r):
+    return hybrid(r, False)
+
+
 def prepare(items):
     """Use post time, never archive order, and preserve the original row number."""
     seen = set()
@@ -146,7 +176,8 @@ def summarize(card, anchor, sources, now):
         graph.add_node(a["idx"])
         for b in records[:k]:
             if (
-                a["author"] == b["author"]
+                a["thread"] == b["thread"]
+                or a["author"] == b["author"]
                 or a["links"] & b["links"]
                 or len(a["terms"] & b["terms"]) / max(1, len(a["terms"] | b["terms"]))
                 >= 0.65
@@ -184,11 +215,17 @@ def context_sites(text):
     return {"named:" + m[0] for m in SITE.finditer(text) if m[1] not in GENERIC}
 
 
-def triage(items):
+def triage(items, priority=None):
     """Build a bounded graph of reports that share concrete case details."""
     if not isinstance(items, list):
         raise ValueError("Expected a JSON array")
     rows = sorted(prepare(items), key=lambda r: (r["time"], r["idx"]))
+    from crisissignal.archives.ferguson import replies
+
+    graph = replies(items)
+    threads_by_row = {
+        i: min(group) for group in nx.weakly_connected_components(graph) for i in group
+    }
     recent = defaultdict(deque)
     out = []
     waiting = {}
@@ -197,7 +234,9 @@ def triage(items):
         i = r["idx"]
         t = r["time"]
         label = intent(raw)
-        request = label in {"direct", "relay", "distress"}
+        if priority is not None and i in priority and label not in {"direct", "relay"}:
+            label = "possible request"
+        request = label in {"direct", "relay", "distress", "possible request"}
         relevant = (
             request
             or RISK.search(" ".join(tokens(raw)))
@@ -235,6 +274,7 @@ def triage(items):
             time=t,
             terms=terms,
             author=author,
+            thread=threads_by_row[i],
             mentions=mentions,
             reply=reply,
             links=links,
@@ -286,6 +326,7 @@ def triage(items):
                 or record["repost"]
                 or p["repost"]
                 or addressed
+                or threads_by_row[i] == threads_by_row[j]
             ):
                 continue
             if not hazards & p["hazards"]:
@@ -339,9 +380,24 @@ def triage(items):
         card["contextGroup"] = groups[card["row"]]
         # An adjacency list with local row references only. Preserve the
         # distinction between a credible lead and confirmed identity.
+        i = card["row"]
+        card["parentRows"] = sorted(graph.successors(i))
+        card["replyRows"] = sorted(graph.predecessors(i))
+        if priority is not None:
+            card["priorityReview"] = i in priority
         card["review"] = True
     return out
 
 
 if __name__ == "__main__":
-    print(json.dumps(triage(json.load(sys.stdin))))
+    items = json.load(sys.stdin)
+    priority = None
+    if "--guarded" in sys.argv:
+        priority = {i for i, r in enumerate(items) if guarded(r)}
+    elif "--tuned" in sys.argv:
+        from crisissignal.models.help_tune import restore, classify
+
+        list(prepare(items))
+        hits = classify(*restore(), items)
+        priority = {i for i, r in enumerate(items) if hybrid(r, i in hits)}
+    print(json.dumps(triage(items, priority)))

@@ -105,3 +105,50 @@ class HelpTests(unittest.TestCase):
         self.assertEqual(
             saved["all"]["text"]["found"] + saved["all"]["text"]["missed"], 13
         )
+
+
+class TransferTests(unittest.TestCase):
+    def test_reply_chain_cannot_corroborate_itself(self):
+        first = post(0, PLEA, "a", "x")
+        middle = post(1, "Please clarify", "b", parent_id=first["tweet_id"])
+        end = post(2, REPORT, "c", "x", parent_id=middle["tweet_id"])
+        (card,) = triage([end, middle, first])
+        self.assertEqual(card["replyRows"], [1])
+        self.assertEqual(card["laterRows"], [0])
+        self.assertEqual(card["additionalSourceGroups"], 0)
+
+    def test_reject_future_or_conflicting_parent(self):
+        first = post(0, PLEA, "a")
+        later = post(1, PLEA, "b", parent_id=first["tweet_id"], reply_to="c")
+        first["parent_id"] = later["tweet_id"]
+        a, b = triage([first, later])
+        self.assertEqual(a["parentRows"] + b["parentRows"], [])
+
+    def test_priority_does_not_drop_isolated_requests(self):
+        from crisissignal.triage.help_requests import guarded, hybrid
+
+        self.assertTrue(guarded(post(0, PLEA)))
+        self.assertFalse(guarded(post(1, "Please send help for horses")))
+        self.assertTrue(hybrid(post(2, "My family is trapped"), True))
+        (card,) = triage([post(0, PLEA)], set())
+        self.assertTrue(card["review"])
+        self.assertFalse(card["priorityReview"])
+
+    def test_transfer_report(self):
+        saved = json.loads(
+            (
+                Path(__file__).resolve().parents[1] / "results/help_transfer.json"
+            ).read_text()
+        )
+        for group in ("repeat", "additional_review", "rescue_proxy"):
+            result = saved[group]
+            self.assertEqual(
+                result["overall"]["scored"],
+                sum(e["scored"] for e in result["events"].values()),
+            )
+            for method in ("rules", "guarded_rules", "transformer", "hybrid"):
+                stats = result["overall"][method]
+                self.assertEqual(
+                    stats["reviews"], stats["found"] + stats["false_alerts"]
+                )
+        self.assertGreater(saved["ferguson"]["resolved_replies"], 0)

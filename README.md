@@ -7,12 +7,12 @@ CrisisSignal looks for people asking for immediate help in archived US emergency
 Install the dependencies in `requirements.txt`. See the [request review guide](docs/IMMEDIATE_HELP.md) for the input format and limits of the evidence.
 
 ```sh
-python3 crisis.py help < posts.json
+python3 crisis.py help --guarded < posts.json
 python3 crisis.py help-benchmark --fetch
 python3 crisis.py help-benchmark
 ```
 
-Across eight held-out US events, the rule-based detector found 8 of 13 provisionally labeled requests in the scored sample. It flagged 66 other posts. The archives lack author IDs, so independent corroboration remains untested on real requests. This is an offline research prototype.
+The [transformer and reply network study](docs/HELP_TRANSFER.md) compares the original rules, revised priority flags and fine-tuned BGE. On the additional event sample, revised rules reduced false priority flags from 65 to 49 while finding the same two of nine provisionally labeled requests. Precision remains low. The Ferguson archive has real reply links but no human request labels. This is an offline research prototype.
 
 ### Earlier incident detection experiments
 
