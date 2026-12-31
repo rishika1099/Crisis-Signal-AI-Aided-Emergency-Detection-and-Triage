@@ -530,3 +530,296 @@ def review_cards(groups, updates):
         cards[i].update(parent=j, mergeReason=reason)
         cards[j]["updates"].append(i)
     return cards
+
+
+# Sparse evidence is intentionally separate from the trained three-report policy.
+CAMPUS = {
+    "mit": "cambridge",
+    "ucla": "los angeles",
+    "nyu": "new york",
+    "usc": "los angeles",
+    "ucsd": "san diego",
+    "ucla hospital": "los angeles",
+}
+AMBIGUOUS = (
+    STOP
+    | NOISE
+    | GENERIC
+    | set(
+        "will can my us me at all union center spring surprise college station town independence paradise enterprise society park washington point home while may now way many man woman young chase vehicle city driver car people traffic street road north south hill red alert county new first school water river area major mountain view green valley mission shelter sun day clear air burns wild west central beach lake".split()
+    )
+)
+SPARSE_RX = {
+    "shooting": r"shots fired|gun ?shots?|gunfire|gun ?fight|shootout|firefight|active shooter|shootings?|opened fire|gunned down|(?:person|man|woman|officer|child|people) shot",
+    "crash": r"crash(?:es|ed)?|collision|accident|derailment|pedestrian struck|hit by a car|pileup",
+    "medical": r"overdose|unconscious|not breathing|cardiac arrest|heart attack|collapsed",
+    "violence": r"stabbing|stabbed|assault|hostage",
+    "fire": r"wildfires?|brush fire|structure fire|house fire|fires?|flames|ablaze",
+    "explosion": r"explosion|gas leak|bombing",
+}
+HAZARD = re.compile(
+    "|".join(r"\b(?P<" + k + ">" + v + r")\b" for k, v in SPARSE_RX.items())
+)
+SPECIFIC = re.compile(
+    r"\b(?:shots fired|gunshots?|active shooter|gunfire|gunfight|shootout|opened fire|gunned down|officer shot|shooting at|(?:person|man|woman|child) shot|pedestrian struck|not breathing|cardiac arrest|unconscious|stabbed|structure fire|house fire|evacuat\w*|leave now|acres|spreading|trapped|injur\w*|overturned|blocking|lanes? (?:closed|blocked)|derailment|gas leak|send help|call 911)\b"
+)
+STALE = re.compile(
+    r"\b(?:yesterday|last (?:night|week|year)|years? ago|anniversary|memorial|movie|game|photo|practice|drill|hoax|rumou?r|unconfirmed|no (?:reports? of |active )?(?:shots|shooting|gunfire|shooter|fire|crash)|not (?:a |an )?(?:shooting|fire|active shooter)|cleared|all clear|contained|reopened|suspect arrested|investigation into|video games?|fire department|fire station)\b"
+)
+
+
+def locality_index():
+    import json
+    from crisissignal.archives.fetch_calls import DATA
+
+    names = set(json.loads((DATA / "localities.json").read_text())) | cities() | EXTRA
+    names -= set(
+        "california arizona oregon texas virginia florida georgia colorado nevada kansas indiana ohio illinois kentucky maryland pennsylvania michigan minnesota montana mississippi louisiana arkansas utah nebraska alaska hawaii wyoming iowa delaware wisconsin tennessee alabama missouri idaho vermont maine massachusetts oklahoma grill strong canyon".split()
+    )
+    names = {n for n in names if len(n) >= 4 and n not in AMBIGUOUS}
+    return {
+        **{n: n for n in names},
+        **{
+            n.replace(" ", ""): n
+            for n in sorted(names)
+            if " " in n and n.replace(" ", "") not in names
+        },
+        **ALIASES,
+        **CAMPUS,
+        "the bronx": "bronx",
+    }
+
+
+def local_report(row, index):
+    raw = row["text"]
+    if re.match(r"^\s*(?:rt|via)\s+@", raw, re.I):
+        return
+    clean = URL.sub(" ", re.sub(r"@\w+", " ", raw))
+    clean = re.sub(r"#([a-z]{3,})(fire|shooting|crash)\b", r"\1 \2", clean, flags=re.I)
+    clean = re.sub(r"(?<=\d),(?=\d)", "", clean)
+    words = tokens(clean)
+    text = " ".join(words)
+    if CHAT.search(text) or OFFER.search(text) or STALE.search(text):
+        return
+    # A named fire tag alone does not establish a locality.
+    fire_names = {m.lower() for m in re.findall(r"#([a-z]+)fire\b", raw, re.I)}
+    options = []
+    # Prefer a place attached to the hazard over a city in a list of news stories.
+    for clause in re.split(r"[,;!\n]|\band (?=now\b)", clean, flags=re.I):
+        parts = tokens(clause)
+        line = " ".join(parts)
+        hazards = list(HAZARD.finditer(line))
+        if not hazards:
+            continue
+        for i in range(len(parts)):
+            for size in (4, 3, 2, 1):
+                if i + size > len(parts):
+                    continue
+                key = " ".join(parts[i : i + size])
+                if key not in index:
+                    continue
+                if key in fire_names and parts[i + size : i + size + 1] == ["fire"]:
+                    continue
+                if parts[i + size : i + size + 1] and parts[i + size] in {
+                    "road",
+                    "street",
+                    "avenue",
+                    "rd",
+                    "st",
+                    "canyon",
+                    "hwy",
+                    "highway",
+                }:
+                    continue
+                prep = i > 0 and parts[i - 1] in {
+                    "in",
+                    "at",
+                    "near",
+                    "outside",
+                    "into",
+                    "from",
+                    "entering",
+                    "through",
+                }
+                if (
+                    key not in cities()
+                    and key not in EXTRA
+                    and not (
+                        prep
+                        or key in CAMPUS
+                        or re.search(
+                            r"\b"
+                            + re.escape(key.title())
+                            + r"\b|#"
+                            + re.escape(key)
+                            + r"\b",
+                            clause,
+                        )
+                        or key.upper() in clause.split()
+                    )
+                ):
+                    continue
+                for h in hazards:
+                    j = len(line[: h.start()].split())
+                    end = j + len(h[0].split())
+                    if j < i + size and end > i:
+                        continue
+                    gap = max(i - end, j - i - size)
+                    if gap > 6:
+                        continue
+                    rank = (int("now" in parts), int(prep), int(i >= end), -gap, size)
+                    options.append(
+                        (
+                            rank,
+                            index[key],
+                            h.lastgroup,
+                            line,
+                            prep or key in CAMPUS,
+                            "?" in clause.split(".")[0],
+                        )
+                    )
+                break
+    if not options:
+        return
+    options.sort(reverse=True)
+    rank, area, kind, line, attached, question = options[0]
+    if any(x[0] == rank and x[1] != area for x in options):
+        return
+    witness = bool(OBSERVE.search(text))
+    strong = bool(SPECIFIC.search(text) or witness)
+    if re.search(
+        r"\b(pray\w*|yesterday|last night|victims|funeral|coverage|remember|recap|resume|resumes|tomorrow|donate|death toll|investigat\w*|shelter|recovery|condolences|suspect in custody)\b",
+        text,
+    ):
+        return
+    if kind == "fire":
+        strong = bool(
+            re.search(
+                r"\b(evacuate now|leave now|trapped|structure fire|house fire|triggering evacuations|mandatory evacuations?|evacuations underway|spreading rapidly)\b",
+                text,
+            )
+            or witness
+        )
+    if kind == "explosion":
+        strong = witness or "gas leak" in line
+    if kind == "shooting":
+        strong = witness or bool(
+            re.search(
+                r"\b(shots fired|gunshots?|active shooter|gunfire|gunfight|shootout|opened fire|gunned down|officer shot|shooting at|(?:person|man|woman|child) shot)\b",
+                line,
+            )
+        )
+    if question and not witness and re.search(r"\w\?(?:\s|$)", clean):
+        return
+    if (
+        not attached
+        and not witness
+        and not re.search(
+            r"\b(scanner|breaking|alert|evacuat\w*|blocked|blocking|injur\w*|leave now|acres)\b",
+            text,
+        )
+    ):
+        strong = False
+    if not strong and not (
+        attached
+        and re.search(
+            r"\b(now|just|currently|breaking|reports?|reported|responding|scene|lockdown|blocked|injuries|police)\b",
+            line,
+        )
+    ):
+        return
+    return dict(
+        idx=row["idx"],
+        time=row["time"],
+        text=text,
+        words=set(words) - STOP,
+        role="witness" if witness else "report",
+        kind=kind,
+        place=area,
+        author=str(row.get("author_id") or "").lower().lstrip("@"),
+        reply=str(row.get("reply_to") or "").lower().lstrip("@"),
+        accounts=set(handles(raw)),
+        urls=set(URL.findall(raw)),
+        rt=False,
+        strong=strong,
+        score=0.0,
+    )
+
+
+def sparse_reviews(rows, baseline, index=None):
+    """Additional provisional reviews. Only previously visible alerts can block one."""
+    index = locality_index() if index is None else index
+    pending = defaultdict(list)
+    visible = {}
+    existing = iter(sorted(baseline, key=lambda x: x[0]))
+    prior = next(existing, None)
+    for row in sorted(rows, key=lambda x: (x["time"], x["idx"])):
+        r = local_report(row, index)
+        if not r:
+            continue
+        t = r["time"]
+        while prior and prior[0] <= t:
+            when, area, kind = prior
+            visible[ALIASES.get(area, area), kind] = when
+            prior = next(existing, None)
+        key = r["place"], r["kind"]
+        if key in visible and t - visible[key] <= 86400:
+            continue
+        recent = [p for p in pending[key] if t - p["time"] <= 1800]
+        support = next(
+            (
+                p
+                for p in recent
+                if not ties(p, r)
+                and (p["words"] & r["words"])
+                - GENERIC
+                - AMBIGUOUS
+                - set(r["place"].split())
+                - {
+                    "shootings",
+                    "crash",
+                    "accident",
+                    "wildfire",
+                    "collision",
+                    "explosion",
+                    "stabbing",
+                    "overdose",
+                }
+            ),
+            None,
+        )
+        if not r["strong"] and not support:
+            pending[key] = recent[-49:] + [r]
+            continue
+        visible[key] = t
+        evidence = [support, r] if support else [r]
+        cluster = Cluster(evidence[0])
+        for p in evidence:
+            cluster.add(p)
+        cluster.first_support = [p["idx"] for p in evidence]
+        yield cluster
+
+
+def append_sparse(cards, clusters):
+    for c in clusters:
+        item = c.describe()
+        item.update(
+            tier="sparse",
+            reviewTime=c.members[-1]["time"],
+            card=len(cards),
+            updates=[],
+            reason=(
+                "specific single report"
+                if len(c.members) == 1
+                else "two reports without observed ties"
+            ),
+            unique=len(c.members),
+            peak=len(c.members),
+            reports=len(c.members),
+            distinct=len(c.members),
+        )
+        # The provisional rule has no calibrated model score.
+        for entry in item["timeline"]:
+            entry[3] = None
+        cards.append(item)
+    return cards
