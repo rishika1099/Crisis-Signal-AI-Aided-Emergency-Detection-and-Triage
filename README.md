@@ -1,18 +1,20 @@
 # CrisisSignal
 
-Offline detection of US emergencies from historical social media. CrisisSignal groups reports into incidents and shows how duplicated messages, account communities and shared sources affect human review. It has no live monitoring, messaging or dispatch.
+CrisisSignal looks for people asking for immediate help in archived US emergency posts. It connects each plea to related reports, groups repeated sources and keeps isolated pleas visible for human review. There is no live monitoring, messaging or dispatch.
 
 ## Start here
 
-Run commands from the repository root. The launcher and saved benchmark checks work without downloading research data.
+Install the dependencies in `requirements.txt`. See the [request review guide](docs/IMMEDIATE_HELP.md) for the input format and limits of the evidence.
 
 ```sh
-python3 crisis.py --help
-python3 crisis.py list
-python3 -m unittest tests.test_incident.BenchmarkTests tests.test_us_requests.DatasetTests
+python3 crisis.py help < posts.json
+python3 crisis.py help-benchmark --fetch
+python3 crisis.py help-benchmark
 ```
 
-### Incident detection and social networks
+Across eight held-out US events, the rule-based detector found 8 of 13 provisionally labeled requests in the scored sample. It flagged 66 other posts. The archives lack author IDs, so independent corroboration remains untested on real requests. This is an offline research prototype.
+
+### Earlier incident detection experiments
 
 Read the [incident benchmark and dashboard guide](docs/INCIDENT_NETWORK.md). On the original six congressional shooting days, unmatched reviews fell from 68 to 25 with all six matches preserved. On 11 additional US incidents, six-hour matches rose from 5 to 8 and unlocated cards fell from 102 to 49. No new incident matched in the first hour. Congressional posts include reactions and news. Reference matches cannot establish operational precision or a need for dispatch.
 
