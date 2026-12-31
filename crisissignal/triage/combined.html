@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'"
+    />
+    <title>CrisisSignal | Archive lab</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        background: #edf2f4;
+        color: #163041;
+        margin: 0;
+        font:
+          14px/1.5 system-ui,
+          sans-serif;
+      }
+      main,
+      header > div {
+        width: min(1340px, 95%);
+        margin: auto;
+      }
+      header {
+        background: #102d3e;
+        color: white;
+        padding: 15px 0;
+      }
+      header > div,
+      .bar {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      header b {
+        font-size: 21px;
+        letter-spacing: -0.5px;
+      }
+      header span {
+        color: #91e2d6;
+        font: 12px monospace;
+        letter-spacing: 1px;
+      }
+      .push {
+        margin-left: auto;
+      }
+      h1 {
+        font-size: 27px;
+        letter-spacing: -1px;
+        margin: 0;
+      }
+      h2 {
+        font-size: 17px;
+        margin: 0 0 12px;
+      }
+      .bar {
+        margin: 20px 0;
+      }
+      button,
+      select {
+        font: inherit;
+        background: white;
+        color: inherit;
+        border: 1px solid #c7d4da;
+        border-radius: 7px;
+        padding: 9px 12px;
+        cursor: pointer;
+      }
+      button:hover,
+      button.on {
+        background: #e4f5ef;
+        border-color: #159680;
+      }
+      .stats,
+      .layout {
+        display: grid;
+        gap: 14px;
+      }
+      .stats {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .stats button {
+        text-align: left;
+        padding: 16px;
+      }
+      .stats b {
+        font-size: 23px;
+        display: block;
+      }
+      small,
+      .muted {
+        color: #516979;
+        font-size: 12px;
+      }
+      .layout {
+        grid-template-columns: 28% 38% 1fr;
+        margin-top: 16px;
+        align-items: start;
+      }
+      .panel {
+        background: white;
+        border: 1px solid #d2dfe4;
+        border-radius: 12px;
+        padding: 17px;
+        min-width: 0;
+      }
+      .scroll {
+        overflow: auto;
+        max-height: 610px;
+      }
+      .scroll button {
+        display: block;
+        width: 100%;
+        text-align: left;
+        border-radius: 5px;
+        margin-bottom: 6px;
+      }
+      .badge {
+        background: #e4f5ef;
+        color: #116451;
+        border-radius: 5px;
+        padding: 3px 6px;
+        font-size: 12px;
+      }
+      .hot {
+        background: #fff0da;
+        color: #8e4306;
+      }
+      svg {
+        width: 100%;
+        background: #102d3e;
+        border-radius: 8px;
+      }
+      svg text {
+        fill: #d8eef5;
+        font: 11px monospace;
+      }
+      svg circle[data-i] {
+        cursor: pointer;
+      }
+      hr {
+        border: none;
+        border-top: 1px solid #dce5e9;
+        margin: 16px 0;
+      }
+      strong {
+        color: #116b61;
+      }
+      .action {
+        background: #12675d;
+        color: white;
+        margin-top: 12px;
+      }
+      .action:hover {
+        background: #164742;
+      }
+      .notice {
+        padding: 12px;
+        background: #fff5df;
+        border-radius: 6px;
+        margin-top: 10px;
+      }
+      footer {
+        padding: 20px 0 36px;
+      }
+      select {
+        max-width: 100%;
+      }
+      .panel p {
+        margin: 8px 0;
+      }
+      .label {
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        font: 11px monospace;
+        color: #527180;
+      }
+      .panel button {
+        max-width: 100%;
+      }
+      button:focus-visible,
+      select:focus-visible {
+        outline: 3px solid #ed9349;
+      }
+      @media (max-width: 850px) {
+        .layout,
+        .stats {
+          grid-template-columns: 1fr 1fr;
+        }
+        .layout > div:last-child {
+          grid-column: 1/-1;
+        }
+        .scroll {
+          max-height: 380px;
+        }
+      }
+      @media (max-width: 560px) {
+        .layout {
+          display: block;
+        }
+        .panel {
+          margin-bottom: 10px;
+        }
+        .stats {
+          gap: 6px;
+        }
+        .stats button {
+          padding: 8px;
+        }
+        .push {
+          margin-left: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <b>CrisisSignal</b><span> / ARCHIVE LAB</span
+        ><span class="push">OFFLINE ONLY · NO DISPATCH</span>
+      </div>
+    </header>
+    <main>
+      <div class="bar">
+        <h1>Emergency request review</h1>
+        <select class="push" id="batch" aria-label="Archive"></select>
+      </div>
+      <div class="stats" id="stats"></div>
+      <p class="muted" id="caption"></p>
+      <div class="layout">
+        <div class="panel">
+          <h2 id="count"></h2>
+          <select id="filter" aria-label="Review filter">
+            <option value="all">All review cards</option>
+            <option value="flag">Selected model flags</option>
+            <option value="links">With network links</option>
+            <option value="urgent">Urgency cues</option>
+            <option value="clusters">Grouped reports</option>
+            <option value="city">City mentioned</option>
+          </select>
+          <hr />
+          <div class="scroll" id="list"></div>
+        </div>
+        <div class="panel">
+          <h2>US city mentions</h2>
+          <svg
+            id="map"
+            viewBox="0 0 440 225"
+            aria-label="Map of city mentions"
+          ></svg
+          ><small
+            >Dots show US city centers. A mention cannot verify a location.
+            GeoNames via GeoNamesCache.</small
+          >
+          <hr />
+          <h2>Report network</h2>
+          <svg id="graph" viewBox="0 0 440 215"></svg>
+          <p id="summary" class="muted"></p>
+          <div id="edges" class="scroll" style="max-height: 130px"></div>
+        </div>
+        <div class="panel" id="details"></div>
+      </div>
+      <footer class="muted">
+        Historical replay · All times UTC · Classification and routing are
+        experimental. No account identifiers or message text displayed. No
+        messages leave this page.
+      </footer>
+    </main>
+    <script>
+      const data = ARCHIVE_DATA;
+      const el = (id) => document.getElementById(id),
+        names = {
+          v1: "V1 · Recurrent",
+          v2: "V2 · BGE",
+          v3: "V3 · BGE + graph",
+          rules: "Revised rules",
+        },
+        titles = {
+          new: "New US collections",
+          repeat: "Previous eight events",
+          additional: "Additional US events",
+          ferguson: "Ferguson conversations",
+          local: "Local archive",
+        };
+      let model = "v3",
+        b,
+        selected,
+        visible,
+        approved = new Set();
+      const pct = (n) => (n < 0 ? "N/A" : (n * 100).toFixed(1) + "%"),
+        stamp = (r) =>
+          new Date(r.time).toISOString().slice(0, 16).replace("T", " ");
+      function point([x, y]) {
+        if (x < -130 && y > 50)
+          return [22 + (x + 170) * 2, 211 - (y - 50) * 1.6];
+        if (x < -145) return [109 + (x + 161) * 4, 206 - (y - 18) * 4];
+        return [20 + (x + 125) * 6.8, 195 - (y - 24) * 7.2];
+      }
+      const base = data.points
+        .map((p) => {
+          let [x, y] = point(p);
+          return (
+            '<circle cx="' +
+            x.toFixed(1) +
+            '" cy="' +
+            y.toFixed(1) +
+            '" r="1" fill="#477386"/>'
+          );
+        })
+        .join("");
+      function refresh() {
+        b = data.batches[el("batch").value];
+        let m = b.metrics;
+        el("stats").innerHTML = Object.entries(names)
+          .map(
+            ([k, name]) =>
+              '<button data-v="' +
+              k +
+              '" class="' +
+              (k === model ? "on" : "") +
+              '">' +
+              name +
+              "<b>" +
+              (m
+                ? pct(m[k].precision)
+                : b.cards.filter((r) => r.versions.includes(k)).length) +
+              "</b><small>" +
+              (m
+                ? "Precision · " +
+                  pct(m[k].recall) +
+                  " recall<br>" +
+                  m[k].found +
+                  " " +
+                  (m[k].found === 1 ? "hit" : "hits") +
+                  " / " +
+                  m[k].false_alerts +
+                  " false flags"
+                : "Priority flags") +
+              "</small></button>",
+          )
+          .join("");
+        el("caption").textContent =
+          (m
+            ? m.scored +
+              " provisionally scored posts. Metrics exclude uncertain and unreviewed posts. "
+            : "") + "The queue includes secondary reviews and all model flags.";
+        let f = el("filter").value;
+        visible = b.cards
+          .filter(
+            (r) =>
+              ({
+                all: true,
+                flag: r.versions.includes(model),
+                links: r.links.length,
+                urgent: r.urgent,
+                clusters: r.incidentSize > 1,
+                city: r.city,
+              })[f],
+          )
+          .sort(
+            (a, c) =>
+              Number(c.versions.includes(model)) -
+                Number(a.versions.includes(model)) ||
+              c.links.length - a.links.length ||
+              Number(a.kind === "unknown") - Number(c.kind === "unknown") ||
+              c.incidentSize - a.incidentSize,
+          );
+        selected = visible[0]?.row;
+        draw();
+        el("list").scrollTop = 0;
+      }
+      function draw() {
+        el("count").textContent = visible.length + " review cards";
+        el("list").innerHTML = visible
+          .map(
+            (r) =>
+              '<button data-i="' +
+              r.row +
+              '" class="' +
+              (r.row === selected ? "on" : "") +
+              '"><small>#' +
+              r.row +
+              " · " +
+              stamp(r) +
+              "</small><br><b>" +
+              r.kind.toUpperCase() +
+              "</b> · " +
+              r.role +
+              "<br><small>" +
+              (r.city ? r.city.slice(0, 2).join(", ") : "City unknown") +
+              " · " +
+              r.links.length +
+              " links</small> " +
+              (r.versions.includes(model)
+                ? '<span class="badge">Flag</span>'
+                : "") +
+              "</button>",
+          )
+          .join("");
+        el("map").innerHTML =
+          base +
+          visible
+            .filter((r) => r.city)
+            .sort((a, c) => (a.row === selected) - (c.row === selected))
+            .map((r) => {
+              let [x, y] = point(r.city.slice(2));
+              return (
+                '<circle data-i="' +
+                r.row +
+                '" cx="' +
+                x +
+                '" cy="' +
+                y +
+                '" r="' +
+                (selected === r.row ? 6 : 4) +
+                '" fill="' +
+                (selected === r.row ? "#ffbb63" : "#57e0c7") +
+                '"><title>' +
+                r.city[0] +
+                " #" +
+                r.row +
+                "</title></circle>"
+              );
+            })
+            .join("");
+        let r = visible.find((p) => p.row === selected),
+          n = b.network;
+        el("summary").textContent =
+          n.knownAuthors +
+          " known authors · " +
+          n.replies +
+          " resolved replies · " +
+          n.communities +
+          " interaction communities · " +
+          n.crossCommunity +
+          " links across communities. " +
+          (n.knownAuthors
+            ? ""
+            : "Missing authors represented by individual posts.");
+        el("details").innerHTML = "No matching cards.";
+        el("graph").innerHTML = "";
+        el("edges").innerHTML = "";
+        if (!r) return;
+        let g = "",
+          links = r.links.slice(0, 12);
+        links.forEach(([id, t, d], i) => {
+          let a = (2 * Math.PI * i) / links.length,
+            x = 220 + 152 * Math.cos(a),
+            y = 103 + 72 * Math.sin(a);
+          g +=
+            '<line x1="220" x2="' +
+            x +
+            '" y1="103" y2="' +
+            y +
+            '" stroke="#6a91a0"/><circle cx="' +
+            x +
+            '" cy="' +
+            y +
+            '" r="6" fill="' +
+            (d > 0 ? "#ffbb63" : "#57e0c7") +
+            '"/><text x="' +
+            x +
+            '" y="' +
+            (y + 17) +
+            '" text-anchor="middle">#' +
+            id +
+            "</text>";
+        });
+        el("graph").innerHTML =
+          g +
+          '<circle cx="220" cy="103" r="13" fill="#fff"/><text x="220" y="133" text-anchor="middle">#' +
+          r.row +
+          "</text>" +
+          (links.length
+            ? ""
+            : '<text x="220" y="162" text-anchor="middle">No linked posts</text>');
+        el("edges").innerHTML = r.links
+          .map(([id, t, d]) =>
+            visible.some((x) => x.row === id)
+              ? '<button data-i="' +
+                id +
+                '">#' +
+                id +
+                " · " +
+                t +
+                " · " +
+                d +
+                " min</button>"
+              : "<div>#" + id + " · " + t + " · " + d + " min</div>",
+          )
+          .join("");
+        let key = el("batch").value + "/" + r.row;
+        el("details").innerHTML =
+          '<div class="label">Review #' +
+          r.row +
+          " · " +
+          stamp(r) +
+          "</div><h1>" +
+          r.kind +
+          '</h1><span class="badge ' +
+          (r.urgent ? "hot" : "") +
+          '">' +
+          (r.urgent ? "Urgency cue" : "No urgency cue") +
+          "</span> " +
+          r.role +
+          "<p>City mention · " +
+          (r.city ? r.city.slice(0, 2).join(", ") : "Unknown") +
+          "</p><p>Tone · " +
+          r.tone +
+          "</p><p>Flagged by · " +
+          (r.versions.join(", ") || "None") +
+          "</p><hr><h2>Social evidence</h2><p>V3 decision · " +
+          r.reason +
+          "</p><p>Final evidence · " +
+          r.support +
+          "</p><p>" +
+          r.sources +
+          " extra source groups across " +
+          r.diversity +
+          " known communities</p><p>Reply depth " +
+          r.depth +
+          " · PageRank " +
+          r.rank +
+          "</p><p>Context group " +
+          r.group +
+          " · " +
+          r.groupSize +
+          " " +
+          (r.groupSize === 1 ? "card" : "cards") +
+          "</p><p>Incident candidate #" +
+          r.incident +
+          " · " +
+          r.incidentSize +
+          " in group</p><small>Structure includes later replies. Popularity does not verify a report. Showing up to 12 neighbors.</small><hr><h2>Response simulation</h2><p>Suggested review desk · <strong>" +
+          r.team +
+          "</strong></p><small>Requires human approval. This exercise sends nothing.</small><br>" +
+          (approved.has(key)
+            ? '<div class="notice"><b>Simulation only</b><p>Desk preview · Review archived ' +
+              r.kind +
+              " report #" +
+              r.row +
+              '. Confirm location and need.</p><p>Requester preview · Your report is in simulated review. No team has been dispatched.</p></div><button id="reset">Reset preview</button>'
+            : '<button class="action" id="approve">Approve local simulation</button>');
+        if (el("approve"))
+          el("approve").onclick = () => {
+            approved.add(key);
+            draw();
+          };
+        else
+          el("reset").onclick = () => {
+            approved.delete(key);
+            draw();
+          };
+      }
+      el("batch").innerHTML = Object.keys(data.batches)
+        .map((k) => '<option value="' + k + '">' + titles[k] + "</option>")
+        .join("");
+      el("batch").onchange = el("filter").onchange = refresh;
+      document.onclick = (e) => {
+        let t = e.target.closest("[data-v],[data-i]");
+        if (!t) return;
+        if (t.dataset.v) {
+          model = t.dataset.v;
+          refresh();
+        } else {
+          selected = +t.dataset.i;
+          draw();
+        }
+      };
+      refresh();
+    </script>
+  </body>
+</html>

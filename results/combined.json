@@ -1,0 +1,1896 @@
+{
+  "new": {
+    "stream": 15198,
+    "network": {
+      "knownAuthors": 0,
+      "links": 6454,
+      "communities": 2397,
+      "replies": 0,
+      "maxDepth": 0,
+      "crossCommunity": 38,
+      "promoted": 0,
+      "deferred": 0,
+      "linked": 1,
+      "supported": 0
+    },
+    "overall": {
+      "scored": 114,
+      "v1": {
+        "found": 1,
+        "missed": 1,
+        "false_alerts": 76,
+        "reviews": 77,
+        "precision": 0.012987012987012988,
+        "recall": 0.5,
+        "f1": 0.02531645569620253,
+        "positive_collections": 2,
+        "matched_collections": 1,
+        "first_hit_ms": [
+          0
+        ]
+      },
+      "v2": {
+        "found": 1,
+        "missed": 1,
+        "false_alerts": 23,
+        "reviews": 24,
+        "precision": 0.041666666666666664,
+        "recall": 0.5,
+        "f1": 0.07692307692307693,
+        "positive_collections": 2,
+        "matched_collections": 1,
+        "first_hit_ms": [
+          0
+        ]
+      },
+      "v3": {
+        "found": 1,
+        "missed": 1,
+        "false_alerts": 23,
+        "reviews": 24,
+        "precision": 0.041666666666666664,
+        "recall": 0.5,
+        "f1": 0.07692307692307693,
+        "positive_collections": 2,
+        "matched_collections": 1,
+        "first_hit_ms": [
+          0
+        ]
+      },
+      "rules": {
+        "found": 1,
+        "missed": 1,
+        "false_alerts": 59,
+        "reviews": 60,
+        "precision": 0.016666666666666666,
+        "recall": 0.5,
+        "f1": 0.03225806451612903,
+        "positive_collections": 2,
+        "matched_collections": 1,
+        "first_hit_ms": [
+          0
+        ]
+      }
+    },
+    "events": {
+      "earthquakeCalifornia2014": {
+        "scored": 0,
+        "v1": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1,
+          "f1": -1,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        },
+        "v2": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1,
+          "f1": -1,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        },
+        "v3": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1,
+          "f1": -1,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        },
+        "rules": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1,
+          "f1": -1,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        }
+      },
+      "edenvilleDamFailure2020": {
+        "scored": 58,
+        "v1": {
+          "found": 0,
+          "missed": 1,
+          "false_alerts": 41,
+          "reviews": 41,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "positive_collections": 1,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        },
+        "v2": {
+          "found": 0,
+          "missed": 1,
+          "false_alerts": 9,
+          "reviews": 9,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "positive_collections": 1,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        },
+        "v3": {
+          "found": 0,
+          "missed": 1,
+          "false_alerts": 9,
+          "reviews": 9,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "positive_collections": 1,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        },
+        "rules": {
+          "found": 1,
+          "missed": 0,
+          "false_alerts": 44,
+          "reviews": 45,
+          "precision": 0.022222222222222223,
+          "recall": 1.0,
+          "f1": 0.043478260869565216,
+          "positive_collections": 1,
+          "matched_collections": 1,
+          "first_hit_ms": [
+            0
+          ]
+        }
+      },
+      "hurricaneBarry2020": {
+        "scored": 1,
+        "v1": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1,
+          "f1": -1,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        },
+        "v2": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1,
+          "f1": -1,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        },
+        "v3": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1,
+          "f1": -1,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        },
+        "rules": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1,
+          "f1": -1,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        }
+      },
+      "trecisCB20200210mideasttornadoesday1mississipi2020": {
+        "scored": 2,
+        "v1": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 2,
+          "reviews": 2,
+          "precision": 0.0,
+          "recall": -1,
+          "f1": 0.0,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        },
+        "v2": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1,
+          "f1": -1,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        },
+        "v3": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1,
+          "f1": -1,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        },
+        "rules": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1,
+          "f1": -1,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        }
+      },
+      "trecisCB20200210mideasttornadoesday2al2020": {
+        "scored": 4,
+        "v1": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 1,
+          "reviews": 1,
+          "precision": 0.0,
+          "recall": -1,
+          "f1": 0.0,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        },
+        "v2": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1,
+          "f1": -1,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        },
+        "v3": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1,
+          "f1": -1,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        },
+        "rules": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1,
+          "f1": -1,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        }
+      },
+      "trecisCB20200210mideasttornadoesday3md2019": {
+        "scored": 2,
+        "v1": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 2,
+          "reviews": 2,
+          "precision": 0.0,
+          "recall": -1,
+          "f1": 0.0,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        },
+        "v2": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 1,
+          "reviews": 1,
+          "precision": 0.0,
+          "recall": -1,
+          "f1": 0.0,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        },
+        "v3": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 1,
+          "reviews": 1,
+          "precision": 0.0,
+          "recall": -1,
+          "f1": 0.0,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        },
+        "rules": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 1,
+          "reviews": 1,
+          "precision": 0.0,
+          "recall": -1,
+          "f1": 0.0,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        }
+      },
+      "trecisCB20200506tnderecho2020": {
+        "scored": 14,
+        "v1": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 7,
+          "reviews": 7,
+          "precision": 0.0,
+          "recall": -1,
+          "f1": 0.0,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        },
+        "v2": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 2,
+          "reviews": 2,
+          "precision": 0.0,
+          "recall": -1,
+          "f1": 0.0,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        },
+        "v3": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 2,
+          "reviews": 2,
+          "precision": 0.0,
+          "recall": -1,
+          "f1": 0.0,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        },
+        "rules": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 2,
+          "reviews": 2,
+          "precision": 0.0,
+          "recall": -1,
+          "f1": 0.0,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        }
+      },
+      "trecisSB20180723klamathonwildfire2018": {
+        "scored": 2,
+        "v1": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 2,
+          "reviews": 2,
+          "precision": 0.0,
+          "recall": -1,
+          "f1": 0.0,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        },
+        "v2": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1,
+          "f1": -1,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        },
+        "v3": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1,
+          "f1": -1,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        },
+        "rules": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1,
+          "f1": -1,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        }
+      },
+      "trecisSB20180805holywildfire2018": {
+        "scored": 20,
+        "v1": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 16,
+          "reviews": 16,
+          "precision": 0.0,
+          "recall": -1,
+          "f1": 0.0,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        },
+        "v2": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 8,
+          "reviews": 8,
+          "precision": 0.0,
+          "recall": -1,
+          "f1": 0.0,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        },
+        "v3": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 8,
+          "reviews": 8,
+          "precision": 0.0,
+          "recall": -1,
+          "f1": 0.0,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        },
+        "rules": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 10,
+          "reviews": 10,
+          "precision": 0.0,
+          "recall": -1,
+          "f1": 0.0,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        }
+      },
+      "trecisSB2020tornadooutbreakofapril": {
+        "scored": 11,
+        "v1": {
+          "found": 1,
+          "missed": 0,
+          "false_alerts": 5,
+          "reviews": 6,
+          "precision": 0.16666666666666666,
+          "recall": 1.0,
+          "f1": 0.2857142857142857,
+          "positive_collections": 1,
+          "matched_collections": 1,
+          "first_hit_ms": [
+            0
+          ]
+        },
+        "v2": {
+          "found": 1,
+          "missed": 0,
+          "false_alerts": 3,
+          "reviews": 4,
+          "precision": 0.25,
+          "recall": 1.0,
+          "f1": 0.4,
+          "positive_collections": 1,
+          "matched_collections": 1,
+          "first_hit_ms": [
+            0
+          ]
+        },
+        "v3": {
+          "found": 1,
+          "missed": 0,
+          "false_alerts": 3,
+          "reviews": 4,
+          "precision": 0.25,
+          "recall": 1.0,
+          "f1": 0.4,
+          "positive_collections": 1,
+          "matched_collections": 1,
+          "first_hit_ms": [
+            0
+          ]
+        },
+        "rules": {
+          "found": 0,
+          "missed": 1,
+          "false_alerts": 2,
+          "reviews": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "positive_collections": 1,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        }
+      }
+    },
+    "search_rescue_proxy": {
+      "v1": {
+        "found": 2,
+        "missed": 6,
+        "false_alerts": 79,
+        "reviews": 81,
+        "precision": 0.024691358024691357,
+        "recall": 0.25,
+        "f1": 0.0449438202247191,
+        "positive_collections": 5,
+        "matched_collections": 1,
+        "first_hit_ms": [
+          0
+        ]
+      },
+      "v2": {
+        "found": 0,
+        "missed": 8,
+        "false_alerts": 27,
+        "reviews": 27,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "positive_collections": 5,
+        "matched_collections": 0,
+        "first_hit_ms": []
+      },
+      "v3": {
+        "found": 0,
+        "missed": 8,
+        "false_alerts": 27,
+        "reviews": 27,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "positive_collections": 5,
+        "matched_collections": 0,
+        "first_hit_ms": []
+      },
+      "rules": {
+        "found": 2,
+        "missed": 6,
+        "false_alerts": 61,
+        "reviews": 63,
+        "precision": 0.031746031746031744,
+        "recall": 0.25,
+        "f1": 0.056338028169014086,
+        "positive_collections": 5,
+        "matched_collections": 1,
+        "first_hit_ms": [
+          0
+        ]
+      }
+    }
+  },
+  "repeat": {
+    "stream": 16638,
+    "network": {
+      "knownAuthors": 0,
+      "links": 5937,
+      "communities": 2482,
+      "replies": 0,
+      "maxDepth": 0,
+      "crossCommunity": 40,
+      "promoted": 0,
+      "deferred": 0,
+      "linked": 3,
+      "supported": 0
+    },
+    "overall": {
+      "scored": 284,
+      "v1": {
+        "found": 9,
+        "missed": 4,
+        "false_alerts": 92,
+        "reviews": 101,
+        "precision": 0.0891089108910891,
+        "recall": 0.6923076923076923,
+        "f1": 0.15789473684210525,
+        "positive_collections": 4,
+        "matched_collections": 4,
+        "first_hit_ms": [
+          0,
+          0,
+          0,
+          1503495
+        ]
+      },
+      "v2": {
+        "found": 7,
+        "missed": 6,
+        "false_alerts": 54,
+        "reviews": 61,
+        "precision": 0.11475409836065574,
+        "recall": 0.5384615384615384,
+        "f1": 0.1891891891891892,
+        "positive_collections": 4,
+        "matched_collections": 3,
+        "first_hit_ms": [
+          0,
+          1503495,
+          5172129
+        ]
+      },
+      "v3": {
+        "found": 7,
+        "missed": 6,
+        "false_alerts": 54,
+        "reviews": 61,
+        "precision": 0.11475409836065574,
+        "recall": 0.5384615384615384,
+        "f1": 0.1891891891891892,
+        "positive_collections": 4,
+        "matched_collections": 3,
+        "first_hit_ms": [
+          0,
+          1503495,
+          5172129
+        ]
+      },
+      "rules": {
+        "found": 8,
+        "missed": 5,
+        "false_alerts": 32,
+        "reviews": 40,
+        "precision": 0.2,
+        "recall": 0.6153846153846154,
+        "f1": 0.3018867924528302,
+        "positive_collections": 4,
+        "matched_collections": 4,
+        "first_hit_ms": [
+          0,
+          0,
+          0,
+          1503495
+        ]
+      }
+    },
+    "events": {
+      "durham": {
+        "scored": 14,
+        "v1": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 9,
+          "reviews": 9,
+          "precision": 0.0,
+          "recall": -1,
+          "f1": 0.0,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        },
+        "v2": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 1,
+          "reviews": 1,
+          "precision": 0.0,
+          "recall": -1,
+          "f1": 0.0,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        },
+        "v3": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 1,
+          "reviews": 1,
+          "precision": 0.0,
+          "recall": -1,
+          "f1": 0.0,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        },
+        "rules": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 2,
+          "reviews": 2,
+          "precision": 0.0,
+          "recall": -1,
+          "f1": 0.0,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        }
+      },
+      "easter20": {
+        "scored": 11,
+        "v1": {
+          "found": 1,
+          "missed": 1,
+          "false_alerts": 2,
+          "reviews": 3,
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "f1": 0.4,
+          "positive_collections": 1,
+          "matched_collections": 1,
+          "first_hit_ms": [
+            0
+          ]
+        },
+        "v2": {
+          "found": 0,
+          "missed": 2,
+          "false_alerts": 2,
+          "reviews": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "positive_collections": 1,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        },
+        "v3": {
+          "found": 0,
+          "missed": 2,
+          "false_alerts": 2,
+          "reviews": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "positive_collections": 1,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        },
+        "rules": {
+          "found": 1,
+          "missed": 1,
+          "false_alerts": 1,
+          "reviews": 2,
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5,
+          "positive_collections": 1,
+          "matched_collections": 1,
+          "first_hit_ms": [
+            0
+          ]
+        }
+      },
+      "houston": {
+        "scored": 28,
+        "v1": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 7,
+          "reviews": 7,
+          "precision": 0.0,
+          "recall": -1,
+          "f1": 0.0,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        },
+        "v2": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 3,
+          "reviews": 3,
+          "precision": 0.0,
+          "recall": -1,
+          "f1": 0.0,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        },
+        "v3": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 3,
+          "reviews": 3,
+          "precision": 0.0,
+          "recall": -1,
+          "f1": 0.0,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        },
+        "rules": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 2,
+          "reviews": 2,
+          "precision": 0.0,
+          "recall": -1,
+          "f1": 0.0,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        }
+      },
+      "lilac": {
+        "scored": 102,
+        "v1": {
+          "found": 1,
+          "missed": 2,
+          "false_alerts": 32,
+          "reviews": 33,
+          "precision": 0.030303030303030304,
+          "recall": 0.3333333333333333,
+          "f1": 0.05555555555555555,
+          "positive_collections": 1,
+          "matched_collections": 1,
+          "first_hit_ms": [
+            1503495
+          ]
+        },
+        "v2": {
+          "found": 1,
+          "missed": 2,
+          "false_alerts": 19,
+          "reviews": 20,
+          "precision": 0.05,
+          "recall": 0.3333333333333333,
+          "f1": 0.08695652173913043,
+          "positive_collections": 1,
+          "matched_collections": 1,
+          "first_hit_ms": [
+            1503495
+          ]
+        },
+        "v3": {
+          "found": 1,
+          "missed": 2,
+          "false_alerts": 19,
+          "reviews": 20,
+          "precision": 0.05,
+          "recall": 0.3333333333333333,
+          "f1": 0.08695652173913043,
+          "positive_collections": 1,
+          "matched_collections": 1,
+          "first_hit_ms": [
+            1503495
+          ]
+        },
+        "rules": {
+          "found": 1,
+          "missed": 2,
+          "false_alerts": 10,
+          "reviews": 11,
+          "precision": 0.09090909090909091,
+          "recall": 0.3333333333333333,
+          "f1": 0.14285714285714285,
+          "positive_collections": 1,
+          "matched_collections": 1,
+          "first_hit_ms": [
+            1503495
+          ]
+        }
+      },
+      "november18": {
+        "scored": 2,
+        "v1": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 2,
+          "reviews": 2,
+          "precision": 0.0,
+          "recall": -1,
+          "f1": 0.0,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        },
+        "v2": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 1,
+          "reviews": 1,
+          "precision": 0.0,
+          "recall": -1,
+          "f1": 0.0,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        },
+        "v3": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 1,
+          "reviews": 1,
+          "precision": 0.0,
+          "recall": -1,
+          "f1": 0.0,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        },
+        "rules": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1,
+          "f1": -1,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        }
+      },
+      "pittsburgh": {
+        "scored": 3,
+        "v1": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 1,
+          "reviews": 1,
+          "precision": 0.0,
+          "recall": -1,
+          "f1": 0.0,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        },
+        "v2": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1,
+          "f1": -1,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        },
+        "v3": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1,
+          "f1": -1,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        },
+        "rules": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 1,
+          "reviews": 1,
+          "precision": 0.0,
+          "recall": -1,
+          "f1": 0.0,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        }
+      },
+      "saddle": {
+        "scored": 28,
+        "v1": {
+          "found": 1,
+          "missed": 0,
+          "false_alerts": 9,
+          "reviews": 10,
+          "precision": 0.1,
+          "recall": 1.0,
+          "f1": 0.18181818181818182,
+          "positive_collections": 1,
+          "matched_collections": 1,
+          "first_hit_ms": [
+            0
+          ]
+        },
+        "v2": {
+          "found": 1,
+          "missed": 0,
+          "false_alerts": 8,
+          "reviews": 9,
+          "precision": 0.1111111111111111,
+          "recall": 1.0,
+          "f1": 0.2,
+          "positive_collections": 1,
+          "matched_collections": 1,
+          "first_hit_ms": [
+            0
+          ]
+        },
+        "v3": {
+          "found": 1,
+          "missed": 0,
+          "false_alerts": 8,
+          "reviews": 9,
+          "precision": 0.1111111111111111,
+          "recall": 1.0,
+          "f1": 0.2,
+          "positive_collections": 1,
+          "matched_collections": 1,
+          "first_hit_ms": [
+            0
+          ]
+        },
+        "rules": {
+          "found": 1,
+          "missed": 0,
+          "false_alerts": 5,
+          "reviews": 6,
+          "precision": 0.16666666666666666,
+          "recall": 1.0,
+          "f1": 0.2857142857142857,
+          "positive_collections": 1,
+          "matched_collections": 1,
+          "first_hit_ms": [
+            0
+          ]
+        }
+      },
+      "thomas": {
+        "scored": 96,
+        "v1": {
+          "found": 6,
+          "missed": 1,
+          "false_alerts": 30,
+          "reviews": 36,
+          "precision": 0.16666666666666666,
+          "recall": 0.8571428571428571,
+          "f1": 0.27906976744186046,
+          "positive_collections": 1,
+          "matched_collections": 1,
+          "first_hit_ms": [
+            0
+          ]
+        },
+        "v2": {
+          "found": 5,
+          "missed": 2,
+          "false_alerts": 20,
+          "reviews": 25,
+          "precision": 0.2,
+          "recall": 0.7142857142857143,
+          "f1": 0.3125,
+          "positive_collections": 1,
+          "matched_collections": 1,
+          "first_hit_ms": [
+            5172129
+          ]
+        },
+        "v3": {
+          "found": 5,
+          "missed": 2,
+          "false_alerts": 20,
+          "reviews": 25,
+          "precision": 0.2,
+          "recall": 0.7142857142857143,
+          "f1": 0.3125,
+          "positive_collections": 1,
+          "matched_collections": 1,
+          "first_hit_ms": [
+            5172129
+          ]
+        },
+        "rules": {
+          "found": 5,
+          "missed": 2,
+          "false_alerts": 11,
+          "reviews": 16,
+          "precision": 0.3125,
+          "recall": 0.7142857142857143,
+          "f1": 0.43478260869565216,
+          "positive_collections": 1,
+          "matched_collections": 1,
+          "first_hit_ms": [
+            0
+          ]
+        }
+      }
+    }
+  },
+  "additional": {
+    "stream": 10988,
+    "network": {
+      "knownAuthors": 0,
+      "links": 4662,
+      "communities": 1612,
+      "replies": 0,
+      "maxDepth": 0,
+      "crossCommunity": 35,
+      "promoted": 0,
+      "deferred": 0,
+      "linked": 0,
+      "supported": 0
+    },
+    "overall": {
+      "scored": 101,
+      "v1": {
+        "found": 2,
+        "missed": 7,
+        "false_alerts": 42,
+        "reviews": 44,
+        "precision": 0.045454545454545456,
+        "recall": 0.2222222222222222,
+        "f1": 0.07547169811320754,
+        "positive_collections": 3,
+        "matched_collections": 2,
+        "first_hit_ms": [
+          0,
+          0
+        ]
+      },
+      "v2": {
+        "found": 1,
+        "missed": 8,
+        "false_alerts": 22,
+        "reviews": 23,
+        "precision": 0.043478260869565216,
+        "recall": 0.1111111111111111,
+        "f1": 0.0625,
+        "positive_collections": 3,
+        "matched_collections": 1,
+        "first_hit_ms": [
+          0
+        ]
+      },
+      "v3": {
+        "found": 1,
+        "missed": 8,
+        "false_alerts": 22,
+        "reviews": 23,
+        "precision": 0.043478260869565216,
+        "recall": 0.1111111111111111,
+        "f1": 0.0625,
+        "positive_collections": 3,
+        "matched_collections": 1,
+        "first_hit_ms": [
+          0
+        ]
+      },
+      "rules": {
+        "found": 2,
+        "missed": 7,
+        "false_alerts": 14,
+        "reviews": 16,
+        "precision": 0.125,
+        "recall": 0.2222222222222222,
+        "f1": 0.16,
+        "positive_collections": 3,
+        "matched_collections": 2,
+        "first_hit_ms": [
+          0,
+          0
+        ]
+      }
+    },
+    "events": {
+      "baltimoreFlashFlood2020": {
+        "scored": 0,
+        "v1": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1,
+          "f1": -1,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        },
+        "v2": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1,
+          "f1": -1,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        },
+        "v3": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1,
+          "f1": -1,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        },
+        "rules": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1,
+          "f1": -1,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        }
+      },
+      "gilroygarlicShooting2020": {
+        "scored": 0,
+        "v1": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1,
+          "f1": -1,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        },
+        "v2": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1,
+          "f1": -1,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        },
+        "v3": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1,
+          "f1": -1,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        },
+        "rules": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1,
+          "f1": -1,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        }
+      },
+      "sanFranciscoPierFire2020": {
+        "scored": 1,
+        "v1": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 1,
+          "reviews": 1,
+          "precision": 0.0,
+          "recall": -1,
+          "f1": 0.0,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        },
+        "v2": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1,
+          "f1": -1,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        },
+        "v3": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1,
+          "f1": -1,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        },
+        "rules": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 1,
+          "reviews": 1,
+          "precision": 0.0,
+          "recall": -1,
+          "f1": 0.0,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        }
+      },
+      "sandiegoSynagogueShooting2019": {
+        "scored": 0,
+        "v1": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1,
+          "f1": -1,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        },
+        "v2": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1,
+          "f1": -1,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        },
+        "v3": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1,
+          "f1": -1,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        },
+        "rules": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1,
+          "f1": -1,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        }
+      },
+      "tennesseeTornadoOutbreak2020": {
+        "scored": 27,
+        "v1": {
+          "found": 0,
+          "missed": 3,
+          "false_alerts": 3,
+          "reviews": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "positive_collections": 1,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        },
+        "v2": {
+          "found": 0,
+          "missed": 3,
+          "false_alerts": 2,
+          "reviews": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "positive_collections": 1,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        },
+        "v3": {
+          "found": 0,
+          "missed": 3,
+          "false_alerts": 2,
+          "reviews": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "positive_collections": 1,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        },
+        "rules": {
+          "found": 0,
+          "missed": 3,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": 0.0,
+          "f1": 0.0,
+          "positive_collections": 1,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        }
+      },
+      "texasAMCommerceShooting2020": {
+        "scored": 5,
+        "v1": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 2,
+          "reviews": 2,
+          "precision": 0.0,
+          "recall": -1,
+          "f1": 0.0,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        },
+        "v2": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1,
+          "f1": -1,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        },
+        "v3": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1,
+          "f1": -1,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        },
+        "rules": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 0,
+          "reviews": 0,
+          "precision": -1,
+          "recall": -1,
+          "f1": -1,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        }
+      },
+      "trecisSB20181107Woolseywildfire2018": {
+        "scored": 19,
+        "v1": {
+          "found": 1,
+          "missed": 0,
+          "false_alerts": 11,
+          "reviews": 12,
+          "precision": 0.08333333333333333,
+          "recall": 1.0,
+          "f1": 0.15384615384615385,
+          "positive_collections": 1,
+          "matched_collections": 1,
+          "first_hit_ms": [
+            0
+          ]
+        },
+        "v2": {
+          "found": 0,
+          "missed": 1,
+          "false_alerts": 6,
+          "reviews": 6,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "positive_collections": 1,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        },
+        "v3": {
+          "found": 0,
+          "missed": 1,
+          "false_alerts": 6,
+          "reviews": 6,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "positive_collections": 1,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        },
+        "rules": {
+          "found": 1,
+          "missed": 0,
+          "false_alerts": 4,
+          "reviews": 5,
+          "precision": 0.2,
+          "recall": 1.0,
+          "f1": 0.3333333333333333,
+          "positive_collections": 1,
+          "matched_collections": 1,
+          "first_hit_ms": [
+            0
+          ]
+        }
+      },
+      "trecisSB2018marylandflood": {
+        "scored": 29,
+        "v1": {
+          "found": 1,
+          "missed": 4,
+          "false_alerts": 10,
+          "reviews": 11,
+          "precision": 0.09090909090909091,
+          "recall": 0.2,
+          "f1": 0.125,
+          "positive_collections": 1,
+          "matched_collections": 1,
+          "first_hit_ms": [
+            0
+          ]
+        },
+        "v2": {
+          "found": 1,
+          "missed": 4,
+          "false_alerts": 5,
+          "reviews": 6,
+          "precision": 0.16666666666666666,
+          "recall": 0.2,
+          "f1": 0.18181818181818182,
+          "positive_collections": 1,
+          "matched_collections": 1,
+          "first_hit_ms": [
+            0
+          ]
+        },
+        "v3": {
+          "found": 1,
+          "missed": 4,
+          "false_alerts": 5,
+          "reviews": 6,
+          "precision": 0.16666666666666666,
+          "recall": 0.2,
+          "f1": 0.18181818181818182,
+          "positive_collections": 1,
+          "matched_collections": 1,
+          "first_hit_ms": [
+            0
+          ]
+        },
+        "rules": {
+          "found": 1,
+          "missed": 4,
+          "false_alerts": 2,
+          "reviews": 3,
+          "precision": 0.3333333333333333,
+          "recall": 0.2,
+          "f1": 0.25,
+          "positive_collections": 1,
+          "matched_collections": 1,
+          "first_hit_ms": [
+            0
+          ]
+        }
+      },
+      "trecisSB20191025kincadewildfire2019": {
+        "scored": 20,
+        "v1": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 15,
+          "reviews": 15,
+          "precision": 0.0,
+          "recall": -1,
+          "f1": 0.0,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        },
+        "v2": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 9,
+          "reviews": 9,
+          "precision": 0.0,
+          "recall": -1,
+          "f1": 0.0,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        },
+        "v3": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 9,
+          "reviews": 9,
+          "precision": 0.0,
+          "recall": -1,
+          "f1": 0.0,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        },
+        "rules": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 7,
+          "reviews": 7,
+          "precision": 0.0,
+          "recall": -1,
+          "f1": 0.0,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        }
+      }
+    },
+    "search_rescue_proxy": {
+      "v1": {
+        "found": 1,
+        "missed": 36,
+        "false_alerts": 51,
+        "reviews": 52,
+        "precision": 0.019230769230769232,
+        "recall": 0.02702702702702703,
+        "f1": 0.02247191011235955,
+        "positive_collections": 3,
+        "matched_collections": 1,
+        "first_hit_ms": [
+          0
+        ]
+      },
+      "v2": {
+        "found": 1,
+        "missed": 36,
+        "false_alerts": 28,
+        "reviews": 29,
+        "precision": 0.034482758620689655,
+        "recall": 0.02702702702702703,
+        "f1": 0.030303030303030304,
+        "positive_collections": 3,
+        "matched_collections": 1,
+        "first_hit_ms": [
+          0
+        ]
+      },
+      "v3": {
+        "found": 1,
+        "missed": 36,
+        "false_alerts": 28,
+        "reviews": 29,
+        "precision": 0.034482758620689655,
+        "recall": 0.02702702702702703,
+        "f1": 0.030303030303030304,
+        "positive_collections": 3,
+        "matched_collections": 1,
+        "first_hit_ms": [
+          0
+        ]
+      },
+      "rules": {
+        "found": 0,
+        "missed": 37,
+        "false_alerts": 23,
+        "reviews": 23,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "positive_collections": 3,
+        "matched_collections": 0,
+        "first_hit_ms": []
+      }
+    }
+  },
+  "ferguson": {
+    "stream": 23403,
+    "network": {
+      "knownAuthors": 10834,
+      "links": 39767,
+      "communities": 102,
+      "replies": 21743,
+      "maxDepth": 47,
+      "crossCommunity": 7111,
+      "promoted": 0,
+      "deferred": 4,
+      "linked": 24,
+      "supported": 0
+    },
+    "overall": {
+      "scored": 115,
+      "v1": {
+        "found": 0,
+        "missed": 0,
+        "false_alerts": 85,
+        "reviews": 85,
+        "precision": 0.0,
+        "recall": -1,
+        "f1": 0.0,
+        "positive_collections": 0,
+        "matched_collections": 0,
+        "first_hit_ms": []
+      },
+      "v2": {
+        "found": 0,
+        "missed": 0,
+        "false_alerts": 6,
+        "reviews": 6,
+        "precision": 0.0,
+        "recall": -1,
+        "f1": 0.0,
+        "positive_collections": 0,
+        "matched_collections": 0,
+        "first_hit_ms": []
+      },
+      "v3": {
+        "found": 0,
+        "missed": 0,
+        "false_alerts": 2,
+        "reviews": 2,
+        "precision": 0.0,
+        "recall": -1,
+        "f1": 0.0,
+        "positive_collections": 0,
+        "matched_collections": 0,
+        "first_hit_ms": []
+      },
+      "rules": {
+        "found": 0,
+        "missed": 0,
+        "false_alerts": 35,
+        "reviews": 35,
+        "precision": 0.0,
+        "recall": -1,
+        "f1": 0.0,
+        "positive_collections": 0,
+        "matched_collections": 0,
+        "first_hit_ms": []
+      }
+    },
+    "events": {
+      "ferguson": {
+        "scored": 115,
+        "v1": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 85,
+          "reviews": 85,
+          "precision": 0.0,
+          "recall": -1,
+          "f1": 0.0,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        },
+        "v2": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 6,
+          "reviews": 6,
+          "precision": 0.0,
+          "recall": -1,
+          "f1": 0.0,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        },
+        "v3": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 2,
+          "reviews": 2,
+          "precision": 0.0,
+          "recall": -1,
+          "f1": 0.0,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        },
+        "rules": {
+          "found": 0,
+          "missed": 0,
+          "false_alerts": 35,
+          "reviews": 35,
+          "precision": 0.0,
+          "recall": -1,
+          "f1": 0.0,
+          "positive_collections": 0,
+          "matched_collections": 0,
+          "first_hit_ms": []
+        }
+      }
+    }
+  }
+}

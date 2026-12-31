@@ -16,6 +16,9 @@ ALIASES = {
 }
 USAGE = """Usage: python crisis.py COMMAND [options]
 
+  course      Train the reconstructed NLTK and GRU baseline
+  combined_eval  Compare three systems on cached historical US events
+  combined    Build the local review dashboard, optionally with --input posts.json
   help        Find immediate requests in an archived JSON array
   help_tune    Fine-tune BGE on cached US archives
   help_transfer  Compare rules and tuned triage on held-out events
