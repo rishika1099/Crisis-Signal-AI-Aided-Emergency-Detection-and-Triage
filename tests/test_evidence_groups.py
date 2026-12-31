@@ -259,3 +259,61 @@ class SparseReviewTests(unittest.TestCase):
             self.assertEqual(expanded["matched"] + expanded["missed"], split["references"])
         self.assertGreater(data["congress"]["sparse"]["matched"], data["congress"]["merged"]["matched"])
         self.assertEqual(data["congress"]["control_added"], 0)
+
+
+class EarlyReviewTests(unittest.TestCase):
+    def plan(self, texts):
+        from crisissignal.network.incidents import detect, consolidate, review_cards
+        from crisissignal.network.early_review import decide, apply_decisions
+        import numpy as np
+
+        rows = [dict(idx=i, time=100+i, text=text) for i, text in enumerate(texts)]
+        def classify(items):
+            return np.ones(len(items)), np.ones((len(items), 1))
+        index = {"boston": "boston", "denver": "denver"}
+        groups = detect(rows, classify, set(index))
+        links = consolidate(groups)
+        plan = decide(rows, groups, links, [], index)
+        cards = apply_decisions(review_cards(groups, links), plan)
+        self.assertEqual(sorted((c["reviewTime"], c["place"] or "", c["kind"])
+                                for c in cards if c["reviewTime"] is not None),
+                         sorted((t, place or "", k) for t, place, k in plan[0]))
+        return cards
+
+    def test_appeals_and_idioms_are_auditable(self):
+        cards = self.plan(["Help us pass this bill in Congress", "We have one shot to get this right"])
+        self.assertEqual(len(cards), 2)
+        self.assertTrue(all(c["reviewTime"] is None and c["filteredReason"] for c in cards))
+        self.assertEqual([c["previousTime"] for c in cards], [100, 101])
+
+    def test_unlocated_danger_overrides(self):
+        for plea in ["Please help us", "Help us reach safety", "I am hiding at a campaign event",
+                     "Help us, call 911 at the election office", "Help us escape the fire"]:
+            with self.subTest(plea=plea):
+                self.assertEqual(self.plan([plea])[0]["reviewTime"], 100)
+
+    def test_later_evidence_does_not_replace_early_report(self):
+        text = "Breaking shooting reported in Boston"
+        first = self.plan([text])
+        full = self.plan([text]*3)
+        self.assertEqual([c["reviewTime"] for c in first if c["tier"] == "early"], [100])
+        self.assertEqual([c["reviewTime"] for c in full if c["tier"] == "early"], [100])
+        self.assertEqual(full[0]["reviewTime"], 102)
+        self.assertEqual(full[0]["followupOf"], 1)
+
+    def test_reports_with_ambiguous_or_stale_context(self):
+        from crisissignal.network.early_review import bulletin
+        for text in ["Breaking active shooter drill in Denver", "Shooting reported on Denver Street",
+                     "Shooting reported in Denver yesterday", "Shooting reported in Denver and in Boston! Shooting reported in Boston"]:
+            with self.subTest(text=text):
+                self.assertIsNone(bulletin(dict(idx=1, text=text, time=0), {"denver":"denver", "boston":"boston"}))
+
+    def test_preserves_every_first_match(self):
+        report = json.loads((HERE / "results/incidents.json").read_text())
+        for r in [report] + [report[k] for k in ("holdout", "unseen", "congress", "fresh_us")]:
+            audit = r["review_audit"]
+            self.assertEqual((audit["lost"], audit["delayed"]), (0, 0))
+            self.assertEqual(r["early"]["alerts"], r["sparse"]["alerts"] + audit["leads"]
+                             - sum(audit["filtered"].values()))
+            for k, t in r["sparse"]["seconds"].items():
+                self.assertLessEqual(r["early"]["seconds"][k], t)

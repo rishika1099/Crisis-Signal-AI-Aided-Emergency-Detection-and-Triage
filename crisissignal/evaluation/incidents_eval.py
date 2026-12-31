@@ -6,6 +6,8 @@ from pathlib import Path
 from datetime import datetime
 from collections import Counter
 import numpy as np
+from zoneinfo import ZoneInfo
+from crisissignal.network.early_review import decide, apply_decisions
 from sklearn.linear_model import LogisticRegression
 from crisissignal.archives.trec_data import ROOT, load, congress_rows
 from crisissignal.archives.fetch_calls import DATA
@@ -78,6 +80,8 @@ def prepare():
     city_holdout()
     city_holdout(2021)
     city_holdout(2020)
+    city_holdout(2019)
+    congress_rows(FRESH_DAYS, fetch=True)
     city_index.build_localities()
     traffic_sample(fetch=True)
     congress_rows(SHOOTING_DAYS, fetch=True)
@@ -240,6 +244,26 @@ NEW_EVENTS = {
 }
 
 
+FRESH_US = {
+    "southaven": ("2019-07-30T06:30-05:00", "shooting", {"southaven"}),
+    "midland_odessa": ("2019-08-31T15:17-05:00", "shooting", {"midland", "odessa"}),
+    "pensacola": ("2019-12-06T06:51-06:00", "shooting", {"pensacola"}),
+    "boulder": ("2021-03-22T14:30-06:00", "shooting", {"boulder"}),
+    "orange": ("2021-03-31T17:34-07:00", "shooting", {"orange"}),
+    "buffalo": ("2022-05-14T14:32-04:00", "shooting", {"buffalo"}),
+    "dupont": ("2017-12-18T07:34-08:00", "crash", {"dupont", "du pont"}),
+    "crozet": ("2018-01-31T11:16-05:00", "crash", {"crozet"}),
+    "cayce": ("2018-02-04T02:27-05:00", "crash", {"cayce"}),
+    "miami": ("2018-03-15T13:46-04:00", "collapse", {"miami", "sweetwater"}),
+    "merrimack": (
+        "2018-09-13T16:00-04:00",
+        "explosion",
+        {"lawrence", "andover", "north andover"},
+    ),
+}
+FRESH_DAYS = {start[:10] for start, _, _ in FRESH_US.values()} | {"2021-04-01"}
+
+
 def holdout_rows(unseen=False):
 
     ids = set()
@@ -335,7 +359,9 @@ def compare(groups, reference):
     )
 
 
-def evaluate_sparse(rows, groups, updates, reference, report):
+def evaluate_sparse(
+    rows, groups, updates, reference, report, cards=None, event_days=None
+):
     baseline = [
         (t, c.place, c.kind)
         for i, c in enumerate(groups)
@@ -356,6 +382,43 @@ def evaluate_sparse(rows, groups, updates, reference, report):
         )
         for name, (start, _, _) in reference.items()
     }
+    plan = decide(rows, groups, updates, provisional)
+    final, decisions, reasons, leads, parents = plan
+    before = report["sparse"]
+    after = match(final, reference)
+    report["early"] = after
+    a, b = before["seconds"], after["seconds"]
+    common = a.keys() & b.keys()
+    audit = dict(
+        unlocated_before=sum(not p for t, p, k in baseline + alerts),
+        unlocated_after=sum(not p for t, p, k in final),
+        filtered=dict(reasons),
+        leads=len(leads),
+        followups=len(parents),
+        lost=len(a.keys() - b.keys()),
+        gained=len(b.keys() - a.keys()),
+        earlier=sum(b[k] < a[k] for k in common),
+        delayed=sum(b[k] > a[k] for k in common),
+        paired_saved_seconds=sum(a[k] - b[k] for k in common),
+    )
+    if event_days:
+
+        def control(t):
+            return (
+                datetime.fromtimestamp(t, ZoneInfo("America/New_York"))
+                .date()
+                .isoformat()
+                not in event_days
+            )
+
+        audit.update(
+            control_posts=sum(control(r["time"]) for r in rows),
+            control_before=sum(control(t) for t, p, k in baseline + alerts),
+            control_after=sum(control(t) for t, p, k in final),
+        )
+    report["review_audit"] = audit
+    if cards is not None:
+        apply_decisions(append_sparse(cards, provisional), plan)
     return provisional
 
 
@@ -455,7 +518,7 @@ def run():
     comparison, updates = compare(groups, REFERENCE)
     out.update(comparison)
     cards = review_cards(groups, updates)
-    provisional = evaluate_sparse(test, groups, updates, REFERENCE, out)
+    evaluate_sparse(test, groups, updates, REFERENCE, out, cards=cards)
     blocked = texts[0] | texts[1]
     fresh = holdout_rows()
     rows = [r for r in fresh if not (p := parse(r, set())) or p["text"] not in blocked]
@@ -480,18 +543,18 @@ def run():
         test=len(rows), excluded=len(fresh) - len(rows), references=len(HOLDOUT)
     )
     out["holdout"] = extra
-    out["tiers"] = dict(Counter(c["tier"] for c in cards))
+    original = cards[: len(groups)]
+    out["tiers"] = dict(Counter(c["tier"] for c in original))
     out["graph"] = dict(
-        broadcasts=sum(c["broadcast"] for c in cards),
-        rapid_pairs=sum(c["bursts"] for c in cards),
-        posts=sum(c["posts"] for c in cards),
-        linked=sum(bool(c["links"]) for c in cards),
-        accounts=sum(c["network"]["mentions"] for c in cards),
-        co_mentions=sum(c["network"]["coMentions"] for c in cards),
-        directed=sum(c["network"]["directed"] for c in cards),
-        edges=dict(sum((Counter(c["links"]) for c in cards), Counter())),
+        broadcasts=sum(c["broadcast"] for c in original),
+        rapid_pairs=sum(c["bursts"] for c in original),
+        posts=sum(c["posts"] for c in original),
+        linked=sum(bool(c["links"]) for c in original),
+        accounts=sum(c["network"]["mentions"] for c in original),
+        co_mentions=sum(c["network"]["coMentions"] for c in original),
+        directed=sum(c["network"]["directed"] for c in original),
+        edges=dict(sum((Counter(c["links"]) for c in original), Counter())),
     )
-    append_sparse(cards, provisional)
     from crisissignal.models.build import tokens
 
     blocked = {" ".join(tokens(r["text"])) for r in train + test + fresh}
@@ -513,8 +576,9 @@ def run():
     stream = [r for r in days if " ".join(tokens(r["text"])) not in blocked]
     day_groups = detect(stream, classify)
     day_report, links = compare(day_groups, SHOOTINGS)
-    extra_cards = evaluate_sparse(stream, day_groups, links, SHOOTINGS, day_report)
-    from zoneinfo import ZoneInfo
+    extra_cards = evaluate_sparse(
+        stream, day_groups, links, SHOOTINGS, day_report, event_days=SHOOTING_DAYS
+    )
 
     def control(t):
         return (
@@ -543,6 +607,29 @@ def run():
         test=len(stream), references=len(SHOOTINGS), excluded=len(days) - len(stream)
     )
     out["congress"] = day_report
+    blocked.update(" ".join(tokens(r["text"])) for r in days)
+    raw = congress_rows(FRESH_DAYS)
+    # Exclude the Cincinnati date that also falls one week before Merrimack.
+    sample = [
+        r
+        for r in raw
+        if " ".join(tokens(r["text"])) not in blocked
+        and datetime.fromtimestamp(r["time"], ZoneInfo("America/New_York"))
+        .date()
+        .isoformat()
+        not in SHOOTING_DAYS
+    ]
+    groups = detect(sample, classify)
+    fresh_report, links = compare(groups, FRESH_US)
+    evaluate_sparse(
+        sample, groups, links, FRESH_US, fresh_report, event_days=FRESH_DAYS
+    )
+    fresh_report.update(
+        test=len(sample), excluded=len(raw) - len(sample), references=len(FRESH_US)
+    )
+    out["fresh_us"] = fresh_report
+    out["nyc_shootings_2019"] = city_incidents(year=2019)
+    out["nyc_crashes_2019"] = city_incidents(True, year=2019)
     out["nyc_shootings_2020"] = city_incidents(year=2020)
     out["nyc_crashes_2020"] = city_incidents(True, year=2020)
     out["nyc_shootings"] = city_incidents()
@@ -585,13 +672,17 @@ def analyze(items):
         seen.add(uid)
         rows.append(dict(r, idx=i, time=time_ms(r) // 1000))
     groups = detect(rows, classify)
-    cards = review_cards(groups, consolidate(groups))
+    links = consolidate(groups)
+    cards = review_cards(groups, links)
     baseline = [
         (c["reviewTime"], c["place"], c["kind"])
         for c in cards
         if c["reviewTime"] is not None
     ]
-    return append_sparse(cards, sparse_reviews(rows, baseline))
+    sparse = list(sparse_reviews(rows, baseline))
+    return apply_decisions(
+        append_sparse(cards, sparse), decide(rows, groups, links, sparse)
+    )
 
 
 if __name__ == "__main__":
