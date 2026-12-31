@@ -2,7 +2,13 @@
 
 CrisisSignal looks for people asking for immediate help in archived US emergency posts. It connects each plea to related reports, groups repeated sources and keeps isolated pleas visible for human review. There is no live monitoring, messaging or dispatch.
 
-## Start here
+## Combined system
+
+[Run the offline dashboard and compare three versions](docs/COMBINED.md). The reconstructed NLTK and GRU baseline, fine-tuned BGE, and BGE with social evidence share an archive replay. The dashboard shows a US city map, conversation graph, candidate groups and local response previews. No transport is connected.
+
+Across ten new US collections, each version caught one of two provisionally labeled requests. BGE reduced false priority flags from 76 to 23. The network version matched BGE there. On a separate Ferguson replay, conversation context deferred four false priority flags. That sample had no labeled requests.
+
+## Lightweight request review
 
 Install the dependencies in `requirements.txt`. See the [request review guide](docs/IMMEDIATE_HELP.md) for the input format and limits of the evidence.
 
