@@ -199,3 +199,63 @@ class IncidentReplayTests(unittest.TestCase):
         for kind in ["shootings", "crashes"]:
             city = report[f"nyc_{kind}_2021"]
             self.assertEqual(city["tight"]["lost"], 0)
+
+
+class SparseReviewTests(unittest.TestCase):
+    index = {"boston": "boston", "mit": "cambridge", "watertown": "watertown",
+             "sanfrancisco": "san francisco", "denver": "denver"}
+
+    def reviews(self, rows, baseline=()):
+        from unittest.mock import patch
+        from crisissignal.network.incidents import sparse_reviews, append_sparse
+        with patch("crisissignal.network.incidents.cities", return_value=set(self.index)):
+            posts = [dict({"time": i+1, "idx": i}, **r) for i, r in enumerate(rows)]
+            return append_sparse([], sparse_reviews(posts, baseline, self.index))
+
+    def test_clause_and_time(self):
+        rows = [dict(text="Explosion in Boston, and now a shooting at MIT.")]
+        cards = self.reviews(rows, [(2, "cambridge", "shooting")])
+        self.assertEqual((cards[0]["place"], cards[0]["kind"]), ("cambridge", "shooting"))
+        self.assertEqual(cards[0]["reviewTime"], 1)
+        self.assertIsNone(cards[0]["timeline"][0][3])
+        self.assertFalse(self.reviews(rows, [(0, "cambridge", "shooting")]))
+
+    def test_sparse_roles(self):
+        for text, kind in [("Shots fired in Watertown", "shooting"),
+                           ("Crash blocking lanes in #SanFrancisco", "crash"),
+                           ("Person unconscious in Denver", "medical"),
+                           ("Man stabbed in Boston", "violence")]:
+            with self.subTest(text=text):
+                self.assertEqual(self.reviews([dict(text=text)])[0]["kind"], kind)
+
+    def test_rejected_signals(self):
+        for text in ["RT @news Shots fired in Boston", "No shots fired in Boston",
+                     "Active shooter drill in Denver", "Shots fired on Boston Road",
+                     "Shots fired in Denver?", "Shots fired in Watertown last night",
+                     "Active shooter in Boston and active shooter in Denver"]:
+            with self.subTest(text=text):
+                self.assertFalse(self.reviews([dict(text=text)]))
+
+    def test_pair_support(self):
+        first = dict(text="Police responding to depot accident in Boston", author_id="one")
+        second = dict(text="Reports of crash in Boston near depot bridge", author_id="two")
+        cards = self.reviews([first, second])
+        self.assertEqual(cards[0]["reviewTime"], 2)
+        self.assertEqual(cards[0]["firstSupport"], [0, 1])
+        self.assertFalse(self.reviews([first, first]))
+        self.assertFalse(self.reviews([first, dict(second, author_id="one")]))
+        self.assertFalse(self.reviews([first, dict(second, time=1900)]))
+        self.assertFalse(self.reviews([dict(r, text=r["text"]+" @source") for r in (first,second)]))
+
+    def test_replay_retains_first_matches(self):
+        data = json.loads((HERE / "results/incidents.json").read_text())
+        for split in (data, data["holdout"], data["unseen"], data["congress"]):
+            original = split["merged"]
+            expanded = split["sparse"]
+            self.assertEqual(original["alerts"] + sum(split["added_by_kind"].values()),
+                             expanded["alerts"])
+            for name, t in original["seconds"].items():
+                self.assertLessEqual(expanded["seconds"][name], t)
+            self.assertEqual(expanded["matched"] + expanded["missed"], split["references"])
+        self.assertGreater(data["congress"]["sparse"]["matched"], data["congress"]["merged"]["matched"])
+        self.assertEqual(data["congress"]["control_added"], 0)

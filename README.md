@@ -14,7 +14,7 @@ python3 -m unittest tests.test_incident.BenchmarkTests tests.test_us_requests.Da
 
 ### Incident detection and social networks
 
-Read the [incident benchmark and dashboard guide](docs/INCIDENT_NETWORK.md). Linking likely updates cut the original replay from 253 to 104 reviews with all 11 first matches unchanged. On six further US incidents, both versions matched only one, missing both shootings. Reviews fell from 28 to 26. These selected archives cannot establish operational precision.
+Read the [incident benchmark and dashboard guide](docs/INCIDENT_NETWORK.md). The new sparse tier matched six of six shootings on archived US congressional posting days, up from three, with 74 reviews instead of 70. Only one matched within an hour. These posts include official reactions and news. On a separate TREC replay, two of five events matched and one had no usable text. The archives cannot establish operational precision or a need for dispatch.
 
 After installing dependencies from requirements-study.txt, use `python crisis.py incidents --fetch` to cache historical inputs and models and `python crisis.py incidents` to build the local dashboard at `data/requests/incidents.html`. Use `python crisis.py cluster < posts.json` to analyze a separate archived batch without event IDs.
 

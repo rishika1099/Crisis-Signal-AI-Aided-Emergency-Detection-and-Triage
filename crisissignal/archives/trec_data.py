@@ -90,3 +90,31 @@ if __name__=='__main__':
     for group in [TRAIN,TEST]:
         print(len({r['event'] for r in rows if r['event'] in group}),Counter(r['role'] for r in rows if r['event'] in group),flush=True)
     vectors(rows)
+
+
+def congress_rows(dates, fetch=False):
+    """Historical daily files only, including same-weekday controls a week earlier."""
+    from datetime import date, timedelta
+    from crisissignal.archives.fetch_calls import DATA
+    from crisissignal.network.evidence import time_ms
+
+    revision = "f5c837de11a67f07a8a8565d2961202c28885155"
+    days = {date.fromisoformat(day) - timedelta(days=offset)
+            for day in dates for offset in (0, 7)}
+    seen = set()
+    rows = []
+    for day in sorted(days):
+        path = DATA / f"congress-{day}.json"
+        if fetch and not path.exists():
+            url = f"https://raw.githubusercontent.com/alexlitel/congresstweets/{revision}/data/{day}.json"
+            raw = subprocess.check_output(["curl", "-fsSL", "--retry", "2", url])
+            json.loads(raw)
+            path.write_bytes(raw)
+        for item in json.loads(path.read_bytes()):
+            uid = str(item["id"])
+            if uid in seen or not item["text"]:
+                continue
+            seen.add(uid)
+            rows.append(dict(text=item["text"], idx=len(rows), author_id=item["screen_name"],
+                             time=time_ms(dict(tweet_id=uid)) // 1000))
+    return rows

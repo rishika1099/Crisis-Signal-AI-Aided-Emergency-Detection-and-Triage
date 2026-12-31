@@ -163,6 +163,74 @@
     "repeated text or URL": 20
   },
   "reopened": 0,
+  "sparse": {
+    "within30": 6,
+    "within60": 8,
+    "median_seconds": 1478.0,
+    "alerts": 117,
+    "matched": 11,
+    "repeat": 27,
+    "unmatched": 106,
+    "shootings": 7,
+    "seconds": {
+      "west": 9706,
+      "lax": 1181,
+      "metro_north": 3582,
+      "durham": 414,
+      "stem": 1383,
+      "brooklyn": 220,
+      "el_paso": 2785,
+      "dayton": 3676,
+      "saugus": 892,
+      "commerce": 9369,
+      "pier": 1478
+    },
+    "missed": 0
+  },
+  "shooting_priority": {
+    "within30": 6,
+    "within60": 7,
+    "median_seconds": 1478.0,
+    "alerts": 113,
+    "matched": 11,
+    "repeat": 26,
+    "unmatched": 102,
+    "shootings": 7,
+    "seconds": {
+      "west": 9706,
+      "lax": 1181,
+      "metro_north": 7265,
+      "durham": 414,
+      "stem": 1383,
+      "brooklyn": 220,
+      "el_paso": 2785,
+      "dayton": 3676,
+      "saugus": 892,
+      "commerce": 9369,
+      "pier": 1478
+    },
+    "missed": 0
+  },
+  "pairs": 1,
+  "added_by_kind": {
+    "crash": 1,
+    "explosion": 1,
+    "fire": 2,
+    "shooting": 9
+  },
+  "window_posts": {
+    "dayton": 149,
+    "el_paso": 159,
+    "stem": 603,
+    "commerce": 1239,
+    "pier": 613,
+    "durham": 945,
+    "saugus": 1435,
+    "brooklyn": 355,
+    "lax": 342,
+    "metro_north": 158,
+    "west": 268
+  },
   "holdout": {
     "volume": {
       "within30": 1,
@@ -210,6 +278,54 @@
       "shared details": 2
     },
     "reopened": 0,
+    "sparse": {
+      "within30": 2,
+      "within60": 2,
+      "median_seconds": 3603.0,
+      "alerts": 56,
+      "matched": 5,
+      "repeat": 2,
+      "unmatched": 51,
+      "shootings": 2,
+      "seconds": {
+        "marathon": 1799,
+        "mit": 3603,
+        "watertown": 243,
+        "thomas": 8620,
+        "woolsey": 12318
+      },
+      "missed": 1
+    },
+    "shooting_priority": {
+      "within30": 2,
+      "within60": 2,
+      "median_seconds": 1799.0,
+      "alerts": 29,
+      "matched": 3,
+      "repeat": 1,
+      "unmatched": 26,
+      "shootings": 2,
+      "seconds": {
+        "marathon": 1799,
+        "mit": 3603,
+        "watertown": 243
+      },
+      "missed": 3
+    },
+    "pairs": 0,
+    "added_by_kind": {
+      "shooting": 3,
+      "fire": 25,
+      "crash": 2
+    },
+    "window_posts": {
+      "marathon": 583,
+      "mit": 272,
+      "watertown": 192,
+      "thomas": 303,
+      "woolsey": 57,
+      "kincade": 0
+    },
     "coverage": {
       "marathon": {
         "posts": 583,
@@ -259,6 +375,293 @@
       "link": 19,
       "copy": 8104
     }
+  },
+  "unseen": {
+    "volume": {
+      "within30": 0,
+      "within60": 0,
+      "median_seconds": -1,
+      "alerts": 34,
+      "matched": 0,
+      "repeat": 0,
+      "unmatched": 34,
+      "shootings": 0,
+      "seconds": {},
+      "missed": 5
+    },
+    "merged": {
+      "within30": 0,
+      "within60": 0,
+      "median_seconds": -1,
+      "alerts": 31,
+      "matched": 0,
+      "repeat": 0,
+      "unmatched": 31,
+      "shootings": 0,
+      "seconds": {},
+      "missed": 5
+    },
+    "audit": {
+      "repeats": 0,
+      "late": 2,
+      "unlocated": 25,
+      "other": 7
+    },
+    "remaining": {
+      "repeats": 0,
+      "late": 2,
+      "unlocated": 25,
+      "other": 4
+    },
+    "lost": 0,
+    "delayed": 0,
+    "reasons": {
+      "shared details": 3
+    },
+    "reopened": 0,
+    "sparse": {
+      "within30": 0,
+      "within60": 1,
+      "median_seconds": 11628.5,
+      "alerts": 50,
+      "matched": 2,
+      "repeat": 1,
+      "unmatched": 48,
+      "shootings": 0,
+      "seconds": {
+        "lilac": 2589,
+        "saddle_ridge": 20668
+      },
+      "missed": 3
+    },
+    "shooting_priority": {
+      "within30": 0,
+      "within60": 0,
+      "median_seconds": -1,
+      "alerts": 32,
+      "matched": 0,
+      "repeat": 0,
+      "unmatched": 32,
+      "shootings": 0,
+      "seconds": {},
+      "missed": 5
+    },
+    "pairs": 0,
+    "added_by_kind": {
+      "fire": 15,
+      "crash": 3,
+      "shooting": 1
+    },
+    "window_posts": {
+      "parkland": 0,
+      "lilac": 733,
+      "holy": 220,
+      "klamathon": 96,
+      "saddle_ridge": 231
+    },
+    "test": 9026,
+    "references": 5,
+    "excluded": 403
+  },
+  "traffic_singletons": {
+    "positive": 327,
+    "negative": 185,
+    "baseline_positive": 0,
+    "baseline_negative": 1,
+    "sparse_positive": 31,
+    "sparse_negative": 1
+  },
+  "congress": {
+    "volume": {
+      "within30": 0,
+      "within60": 0,
+      "median_seconds": 10086.0,
+      "alerts": 73,
+      "matched": 3,
+      "repeat": 3,
+      "unmatched": 70,
+      "shootings": 3,
+      "seconds": {
+        "santa_fe": 10086,
+        "jacksonville": 11273,
+        "virginia_beach": 7627
+      },
+      "missed": 3
+    },
+    "merged": {
+      "within30": 0,
+      "within60": 0,
+      "median_seconds": 10086.0,
+      "alerts": 70,
+      "matched": 3,
+      "repeat": 0,
+      "unmatched": 67,
+      "shootings": 3,
+      "seconds": {
+        "santa_fe": 10086,
+        "jacksonville": 11273,
+        "virginia_beach": 7627
+      },
+      "missed": 3
+    },
+    "audit": {
+      "repeats": 3,
+      "late": 0,
+      "unlocated": 61,
+      "other": 6
+    },
+    "remaining": {
+      "repeats": 0,
+      "late": 0,
+      "unlocated": 61,
+      "other": 6
+    },
+    "lost": 0,
+    "delayed": 0,
+    "reasons": {
+      "shared details": 3
+    },
+    "reopened": 0,
+    "sparse": {
+      "within30": 0,
+      "within60": 1,
+      "median_seconds": 4234.5,
+      "alerts": 74,
+      "matched": 6,
+      "repeat": 1,
+      "unmatched": 68,
+      "shootings": 6,
+      "seconds": {
+        "parkland": 3216,
+        "santa_fe": 10086,
+        "annapolis": 3983,
+        "jacksonville": 11273,
+        "cincinnati": 3895,
+        "virginia_beach": 4486
+      },
+      "missed": 0
+    },
+    "shooting_priority": {
+      "within30": 0,
+      "within60": 1,
+      "median_seconds": 4234.5,
+      "alerts": 74,
+      "matched": 6,
+      "repeat": 1,
+      "unmatched": 68,
+      "shootings": 6,
+      "seconds": {
+        "parkland": 3216,
+        "santa_fe": 10086,
+        "annapolis": 3983,
+        "jacksonville": 11273,
+        "cincinnati": 3895,
+        "virginia_beach": 4486
+      },
+      "missed": 0
+    },
+    "pairs": 1,
+    "added_by_kind": {
+      "shooting": 4
+    },
+    "window_posts": {
+      "parkland": 1440,
+      "santa_fe": 1490,
+      "annapolis": 1264,
+      "jacksonville": 405,
+      "cincinnati": 1687,
+      "virginia_beach": 718
+    },
+    "control_posts": 13041,
+    "control_baseline": 23,
+    "control_added": 0,
+    "window_mentions": {
+      "parkland": 163,
+      "santa_fe": 188,
+      "annapolis": 94,
+      "jacksonville": 48,
+      "cincinnati": 11,
+      "virginia_beach": 97
+    },
+    "test": 27974,
+    "references": 6,
+    "excluded": 191
+  },
+  "nyc_shootings_2020": {
+    "reference": 1531,
+    "raw": {
+      "alerts": 24566,
+      "matched": 1085,
+      "unmatched": 23481,
+      "missed": 446,
+      "median_signed_seconds": 78.0
+    },
+    "grouped": {
+      "alerts": 24279,
+      "matched": 1084,
+      "unmatched": 23195,
+      "missed": 447,
+      "median_signed_seconds": 76.5,
+      "lost": 1,
+      "gained": 0
+    },
+    "tight": {
+      "alerts": 24548,
+      "matched": 1085,
+      "unmatched": 23463,
+      "missed": 446,
+      "median_signed_seconds": 78.0,
+      "lost": 0,
+      "gained": 0
+    },
+    "three_calls": {
+      "alerts": 13,
+      "matched": 0,
+      "unmatched": 13,
+      "missed": 1531,
+      "median_signed_seconds": -1,
+      "lost": 1085,
+      "gained": 0
+    },
+    "singletons": 24006
+  },
+  "nyc_crashes_2020": {
+    "reference": 7031,
+    "raw": {
+      "alerts": 13903,
+      "matched": 4054,
+      "unmatched": 9849,
+      "missed": 2977,
+      "median_signed_seconds": 50.0
+    },
+    "grouped": {
+      "alerts": 13836,
+      "matched": 4054,
+      "unmatched": 9782,
+      "missed": 2977,
+      "median_signed_seconds": 50.0,
+      "lost": 0,
+      "gained": 0
+    },
+    "tight": {
+      "alerts": 13894,
+      "matched": 4054,
+      "unmatched": 9840,
+      "missed": 2977,
+      "median_signed_seconds": 50.0,
+      "lost": 0,
+      "gained": 0
+    },
+    "three_calls": {
+      "alerts": 1,
+      "matched": 1,
+      "unmatched": 0,
+      "missed": 7030,
+      "median_signed_seconds": 551.0,
+      "lost": 4053,
+      "gained": 0
+    },
+    "singletons": 13770
   },
   "nyc_shootings": {
     "reference": 1285,

@@ -16,6 +16,50 @@ The first command caches historical NYC records, TREC-IS assessments, CrisisBenc
 
 The dashboard includes the full review queue, a watch filter, role estimates, report timelines, a post graph and an account graph. The first 50 reports and up to 120 links are shown in the post graph. The account view displays up to 30 accounts by weighted degree. Node size encodes PageRank and color indicates Louvain community. Selecting a node shows betweenness. A high rank measures structural prominence only.
 
+## Sparse reports and localities
+
+Run the fetch command again to cache the smaller US locality index, historical tweets, traffic sample and 2020 city records. The dashboard opens with the merged queue plus sparse shooting reports. Select **Include all sparse reports** for other hazards. The displayed graphs cover the original eleven-event stream. Expand **Compare detection methods** for the separate replays.
+
+The new tier supplements the existing classifier. It considers smaller US places down to a GeoNames population threshold of 1,000, joined place tags, selected campus aliases and nearby hazard phrases. For example, an earlier city in a list should not override a shooting explicitly located at a campus. Missing coordinates, ambiguous names across states, incomplete neighborhood coverage and abbreviations can still lead to errors.
+
+A specific report with local context can trigger provisional review alone. Weaker reports need two posts in 30 minutes with a common detail and no observed author, reply, mention, duplicate or URL link between them. The rule excludes common repost, correction, discussion and historical cues. It retains up to 50 recent candidates per location and hazard. Source independence is uncertain, especially when accounts are missing or posts quote another source. The sparse tier has no probability estimate. Batch cards carry tier `sparse`, a null score and the input row indices supporting review.
+
+A prior review at the same normalized place and hazard blocks an additional sparse alert for 24 hours. This may obscure a second weak incident in the same city. Existing alerts and direct danger cues remain available at their original times. A later baseline alert can repeat a provisional one. The two policies below use the same input, six-hour matching and one credit per reference.
+
+| Replay | Merged matches | Expanded matches | Reviews | Expanded matches within 1 hour |
+| --- | ---: | ---: | ---: | ---: |
+| Original 11, development | 11/11 | 11/11 | 104 to 117 | 8 |
+| Prior six, development | 1/6 | 5/6 | 26 to 56 | 2 |
+| New TREC cases | 0/5 | 2/5 | 31 to 50 | 1 |
+| Congressional shooting days | 3/6 | 6/6 | 70 to 74 | 1 |
+
+The original eleven had five earlier first matches. Both development shootings in Massachusetts were recovered. Kincade had no posts in the window. Adding only sparse shootings gave 3/6 on the earlier six with 29 reviews. The broader option added 25 fire and two crash cards beyond that. The dashboard defaults to the shooting option to limit extra work. All expanded results include every sparse category. The model fitting set stayed fixed. The prior six informed the new rules, including the MIT alias.
+
+### New US incident tests
+
+The five-case TREC replay used 9,026 posts after excluding normalized overlaps with earlier splits. The [Parkland](https://www.fdle.state.fl.us/MSDHS/MSD-Report-2-Public-Version.pdf#page=224) collection supplied 1,118 IDs with no usable text. We counted it as a miss in this replay. The detector matched [Lilac](https://www.fire.ca.gov/incidents/2017/12/7/lilac-fire/) and [Saddle Ridge](https://www.fire.ca.gov/incidents/2019/10/10/saddle-ridge-fire), missing [Holy](https://www.fire.ca.gov/incidents/2018/8/6/holy-fire/) and [Klamathon](https://www.fire.ca.gov/incidents/2018/7/5/klamathon-fire). Small unincorporated places can be absent from the index.
+
+We kept the detector fixed and tested [Tweets of Congress](https://github.com/alexlitel/congresstweets) on six shooting dates and the same weekdays one week earlier. We excluded 191 posts matching prior normalized text and retained 27,974 posts. Public accounts often share quotes and reactions. The day files contain unrelated topics. We used account metadata for network links and ID-derived publication times. No timeline lookup or live connection is needed.
+
+| Reference | Merged delay in minutes | Expanded delay in minutes |
+| --- | ---: | ---: |
+| Parkland | Miss | 53.6 |
+| Santa Fe | 168.1 | 168.1 |
+| Annapolis | Miss | 66.4 |
+| Jacksonville | 187.9 | 187.9 |
+| Cincinnati | Miss | 64.9 |
+| Virginia Beach | 127.1 | 74.8 |
+
+Three new matches and one earlier repeat came from three single reports and one pair. No sparse reviews were added on the comparison days (13,041 posts, 23 baseline reviews). Overall, 68 of 74 reviews were unmatched, including many unlocated cues. Six events are too few for a reliable generalization estimate. Parkland appears in two sources and must not be counted twice. These are retrospective place, hazard and time matches to known events. They do not measure eyewitness detection, authenticity or individual requests for assistance.
+
+Approximate start times use the [2018 FBI study](https://www.fbi.gov/file-repository/reports-and-publications/active-shooter-incidents-in-the-us-2018-041019.pdf#page=10), [Parkland commission](https://www.fdle.state.fl.us/msdhs/commissionreport.pdf#page=127), [Annapolis reporting](https://pressfreedomtracker.us/all-incidents/reporter-hid-from-capital-gazette-newsroom-gunman/) for the June 28 date, and [Virginia Beach investigation](https://s3.us-east-1.amazonaws.com/virginia-beach-departments-docs/communications/May-31/VBPD-final-report.pdf#page=3).
+
+### Everyday emergencies
+
+We evaluated the [archived traffic sample](https://gist.github.com/davidedup/b2545e4d10112094730eaa73a6cfda92) one post at a time, after a US place-name screen and normalized deduplication. The screen cannot verify the country of every post. Source category 1 indicates traffic relevance and includes updates. Of 327 such posts, 31 reached review, up from zero. One of 185 category 0 posts reached review under both policies. These labels cannot establish crash-level recall. Medical and assault examples are covered by unit tests only.
+
+A separate 2020 NYC linkage check found 24,006 of 24,279 shooting-related record groups and 13,770 of 13,836 June crash groups contained only one entry. Requiring three entries yielded zero shooting and one crash match. Tight grouping retained 1,085 of 1,531 shooting and 4,054 of 7,031 crash references, the same matches as individual entries. These are dispatch system records. A single record can represent multiple callers. This check does not evaluate the social detector.
+
 ## Social replay
 
 [Aggregate results](../results/incidents.json) cover 15,225 posts pooled across eleven reference incidents. Development used 9,246 posts from Dallas, Pittsburgh, Poway, Gilroy and Houston. The [TREC-IS](https://www.dcs.gla.ac.uk/~richardm/TREC_IS/2020/data.html) and [CrisisBench](https://huggingface.co/datasets/timhigins/crisisbench) evaluation incidents are excluded from fitting. Some appeared in prior request experiments. The place rules include targeted US names and aliases. This is a retrospective event-held-out benchmark with incomplete ground truth.
@@ -47,11 +91,11 @@ The 253-card replay informed this change. The comparison uses the original trigg
 
 The detector compares the first three qualifying reports at trigger time against earlier original cards for the same place (including aliases) and hazard. Conflicting detected venue names block a link. Within 24 hours, matching text or URL linked 20 cards. Two shared details and embedding cosine of at least 0.84 linked 114. Within six hours, one shared detail and cosine of at least 0.91 linked 15. A shared account allows 0.80 in that shorter window, but contributed no additional links here. Updates cannot extend the original window. A direct danger trigger or missing location prevents folding. A later direct cue reopens an update at the cue time.
 
-The dashboard opens on the merged queue. Select linked updates to inspect their original graphs or use All original alerts. The batch command preserves every cluster. Filter on non-null `reviewTime` to get the queue. Each `card` has zero-based `updates` indices. Linked cards include `parent` and `mergeReason`.
+The original merged queue remains available in the filter. Select linked updates to inspect their original graphs or use All original alerts. The batch command preserves every cluster. Filter on non-null `reviewTime` to get all reviewable cards including sparse reports. Each `card` has zero-based `updates` indices. Linked cards include `parent` and `mergeReason`.
 
-## Separate US replay
+## Six-event development replay
 
-We froze the linking criteria before scoring 12,837 additional posts from four event collections, excluding one normalized candidate duplicate. These cases were held out of incident fitting and the original replay. Earlier request experiments used some of these archives. Six reference incidents include three related Massachusetts events, so the cases are not independent. Both policies found the marathon bombing at 1,799 seconds and missed the other five. Reviews fell from 28 to 26 (3.57% to 3.85% matches per review). Fifteen lacked a place.
+For the previous merge experiment we froze the linking criteria before scoring 12,837 additional posts from four event collections, excluding one normalized candidate duplicate. These cases were held out of incident fitting and the original replay. Earlier request experiments used some of these archives. Six reference incidents include three related Massachusetts events, so the cases are not independent. Both policies found the marathon bombing at 1,799 seconds and missed the other five. Reviews fell from 28 to 26 (3.57% to 3.85% matches per review). Fifteen lacked a place.
 
 | Reference | Posts in six hours | Candidates assigned the place and hazard |
 | --- | ---: | ---: |

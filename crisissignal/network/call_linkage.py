@@ -158,7 +158,8 @@ def city_incidents(traffic=False, year=2022):
         for r in raw
         if location(r)
     ]
-    anchors = [g[0] for g in clusters(entries)]
+    groups = clusters(entries)
+    anchors = [g[0] for g in groups]
     unique = {}
     for t, uid, p, code in sorted(entries):
         unique.setdefault(uid, (t, p, code))
@@ -217,4 +218,10 @@ def city_incidents(traffic=False, year=2022):
         scores, found = match(alerts)
         scores.update(lost=len(baseline - found), gained=len(found - baseline))
         result[name] = scores
+    if year == 2020:
+        # A separate density check. Match at the arrival of the third call.
+        triple, supported = match([g[2] for g in groups if len(g) >= 3])
+        triple.update(lost=len(baseline - supported), gained=len(supported - baseline))
+        result["three_calls"] = triple
+        result["singletons"] = sum(len(g) == 1 for g in groups)
     return result

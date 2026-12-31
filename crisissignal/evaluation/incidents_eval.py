@@ -7,7 +7,7 @@ from datetime import datetime
 from collections import Counter
 import numpy as np
 from sklearn.linear_model import LogisticRegression
-from crisissignal.archives.trec_data import ROOT, load
+from crisissignal.archives.trec_data import ROOT, load, congress_rows
 from crisissignal.archives.fetch_calls import DATA
 from crisissignal.network.incidents import (
     detect,
@@ -15,6 +15,9 @@ from crisissignal.network.incidents import (
     consolidate,
     review_time,
     review_cards,
+    sparse_reviews,
+    append_sparse,
+    locality_index,
 )
 from crisissignal.network.evidence import time_ms
 from crisissignal.models.context_vectors import vectors
@@ -74,6 +77,10 @@ def prepare():
 
     city_holdout()
     city_holdout(2021)
+    city_holdout(2020)
+    city_index.build_localities()
+    traffic_sample(fetch=True)
+    congress_rows(SHOOTING_DAYS, fetch=True)
     if not (DATA / "cities.json").exists():
         city_index.build()
     for name in SOURCES:
@@ -199,7 +206,42 @@ HOLDOUT = {
 }
 
 
-def holdout_rows():
+# Frozen after development on the Massachusetts and California replay.
+UNSEEN = {
+    "parkland": ("2018-02-14T14:21-05:00", "shooting", {"parkland"}),
+    "lilac": ("2017-12-07T11:15-08:00", "fire", {"bonsall", "fallbrook"}),
+    "holy": (
+        "2018-08-06T13:20-07:00",
+        "fire",
+        {"holy jim canyon", "lake elsinore", "trabuco canyon"},
+    ),
+    "klamathon": ("2018-07-05T12:31-07:00", "fire", {"hornbrook"}),
+    "saddle_ridge": (
+        "2019-10-10T21:02-07:00",
+        "fire",
+        {"sylmar", "los angeles", "porter ranch"},
+    ),
+}
+SHOOTINGS = {
+    "parkland": UNSEEN["parkland"],
+    "santa_fe": ("2018-05-18T07:30-05:00", "shooting", {"santa fe"}),
+    "annapolis": ("2018-06-28T14:34-04:00", "shooting", {"annapolis"}),
+    "jacksonville": ("2018-08-26T13:34-04:00", "shooting", {"jacksonville"}),
+    "cincinnati": ("2018-09-06T09:10-04:00", "shooting", {"cincinnati"}),
+    "virginia_beach": ("2019-05-31T16:03-04:00", "shooting", {"virginia beach"}),
+}
+SHOOTING_DAYS = {start[:10] for start, _, _ in SHOOTINGS.values()}
+NEW_EVENTS = {
+    "flSchoolShooting2018",
+    "trecisSB20191010saddleridgewildfire2019",
+    "trecisSB20171207lilacwildfire2017",
+    "trecisSB20180805holywildfire2018",
+    "trecisSB20180723klamathonwildfire2018",
+}
+
+
+def holdout_rows(unseen=False):
+
     ids = set()
     r = []
 
@@ -210,14 +252,22 @@ def holdout_rows():
         ids.add(uid)
         r.append(dict(text=t, idx=len(r), time=time_ms(dict(tweet_id=uid)) // 1000))
 
-    for e in load("test.gz"):
-        if e["eventid"] in {
+    events = (
+        NEW_EVENTS
+        if unseen
+        else {
             "trecisSB20171204thomaswildfire2017",
             "trecisSB20181107Woolseywildfire2018",
             "trecisSB20191025kincadewildfire2019",
-        }:
-            for t in e["tweets"]:
-                put(t.get("postText"), t["postID"])
+        }
+    )
+    for file in (("labels.gz", "test.gz") if unseen else ("test.gz",)):
+        for e in load(file):
+            if e["eventid"] in events:
+                for t in e["tweets"]:
+                    put(t.get("postText"), t["postID"])
+    if unseen:
+        return r
     for part in ("train", "dev", "test"):
         with (ROOT / (part + ".tsv")).open() as f:
             for x in csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE):
@@ -285,6 +335,94 @@ def compare(groups, reference):
     )
 
 
+def evaluate_sparse(rows, groups, updates, reference, report):
+    baseline = [
+        (t, c.place, c.kind)
+        for i, c in enumerate(groups)
+        if (t := review_time(c, i in updates)) is not None
+    ]
+    provisional = list(sparse_reviews(rows, baseline))
+    alerts = [(c.members[-1]["time"], c.place, c.kind) for c in provisional]
+    report["sparse"] = match(baseline + alerts, reference)
+    report["shooting_priority"] = match(
+        baseline + [a for a in alerts if a[2] == "shooting"], reference
+    )
+    report["pairs"] = sum(len(c.members) == 2 for c in provisional)
+    report["added_by_kind"] = dict(Counter(c.kind for c in provisional))
+    report["window_posts"] = {
+        name: sum(
+            0 <= r["time"] - datetime.fromisoformat(start).timestamp() <= 21600
+            for r in rows
+        )
+        for name, (start, _, _) in reference.items()
+    }
+    return provisional
+
+
+def traffic_sample(fetch=False):
+    import re, subprocess
+
+    path = DATA / "traffic.csv"
+    if fetch and not path.exists():
+        subprocess.run(
+            [
+                "curl",
+                "-fsSL",
+                "https://gist.githubusercontent.com/davidedup/b2545e4d10112094730eaa73a6cfda92/raw/twitter_dados.csv",
+                "-o",
+                str(path),
+            ],
+            check=True,
+        )
+    if (
+        hashlib.sha256(path.read_bytes()).hexdigest()
+        != "ff7e21d6e3d1e099d2883cd3193b132300de516ce5ad27d24f258dde55f5bc3e"
+    ):
+        raise ValueError("Traffic sample changed")
+    # Independent location screen. Source labels denote traffic relevance only.
+    us = re.compile(
+        r"\b(?:Brooklyn|New York|Queens|Bronx|Manhattan|NYC|New Jersey|Philadelphia|Boston|Florida|Seattle|Chicago|California|Texas|Los Angeles|San Francisco|Miami|Dallas|Houston|Atlanta|Las Vegas|Orlando|Washington DC|San Diego|Denver|Baltimore|Detroit|Phoenix|Portland OR|San Jose|Pittsburgh|Minneapolis|Indianapolis|Cleveland|Nashville|Cincinnati|Jacksonville|Tampa|Sacramento|Memphis|Louisville|San Antonio)\b",
+        re.I,
+    )
+    examples = {}
+    with path.open() as f:
+        for r in csv.DictReader(f):
+            if us.search(r["text"]):
+                examples.setdefault(r["text"], int(r["category"]))
+    return examples
+
+
+def traffic_check(blocked):
+    from crisissignal.models.build import tokens
+
+    index = locality_index()
+    counts = Counter(
+        positive=0,
+        negative=0,
+        baseline_positive=0,
+        baseline_negative=0,
+        sparse_positive=0,
+        sparse_negative=0,
+    )
+    seen = set(blocked)
+    for text, label in traffic_sample().items():
+        key = " ".join(tokens(text))
+        if key in seen:
+            continue
+        seen.add(key)
+        category = "positive" if label else "negative"
+        counts[category] += 1
+        row = dict(text=text, idx=0, time=0)
+        # A singleton can enter the baseline only through a direct danger cue.
+        candidate = parse(row, set())
+        direct = candidate and candidate["role"] == "danger" and not candidate["rt"]
+        if direct:
+            counts["baseline_" + category] += 1
+        if direct or any(sparse_reviews([row], [], index)):
+            counts["sparse_" + category] += 1
+    return dict(counts)
+
+
 def run():
     train, test = archive()
     assert not DEV & TEST
@@ -317,11 +455,13 @@ def run():
     comparison, updates = compare(groups, REFERENCE)
     out.update(comparison)
     cards = review_cards(groups, updates)
+    provisional = evaluate_sparse(test, groups, updates, REFERENCE, out)
     blocked = texts[0] | texts[1]
     fresh = holdout_rows()
     rows = [r for r in fresh if not (p := parse(r, set())) or p["text"] not in blocked]
     fresh_groups = detect(rows, classify)
-    extra, _ = compare(fresh_groups, HOLDOUT)
+    extra, links = compare(fresh_groups, HOLDOUT)
+    evaluate_sparse(rows, fresh_groups, links, HOLDOUT, extra)
     coverage = {}
     for name, (start, kind, places) in HOLDOUT.items():
         t = int(datetime.fromisoformat(start).timestamp())
@@ -351,6 +491,60 @@ def run():
         directed=sum(c["network"]["directed"] for c in cards),
         edges=dict(sum((Counter(c["links"]) for c in cards), Counter())),
     )
+    append_sparse(cards, provisional)
+    from crisissignal.models.build import tokens
+
+    blocked = {" ".join(tokens(r["text"])) for r in train + test + fresh}
+    assert NEW_EVENTS.isdisjoint(DEV | TEST)
+    new = holdout_rows(unseen=True)
+    sample = [r for r in new if " ".join(tokens(r["text"])) not in blocked]
+    unseen_groups = detect(sample, classify)
+    result, links = compare(unseen_groups, UNSEEN)
+    evaluate_sparse(sample, unseen_groups, links, UNSEEN, result)
+    result.update(
+        test=len(sample), references=len(UNSEEN), excluded=len(new) - len(sample)
+    )
+    out["unseen"] = result
+    out["traffic_singletons"] = traffic_check(
+        blocked | {" ".join(tokens(r["text"])) for r in sample}
+    )
+    blocked.update(" ".join(tokens(r["text"])) for r in sample)
+    days = congress_rows(SHOOTING_DAYS)
+    stream = [r for r in days if " ".join(tokens(r["text"])) not in blocked]
+    day_groups = detect(stream, classify)
+    day_report, links = compare(day_groups, SHOOTINGS)
+    extra_cards = evaluate_sparse(stream, day_groups, links, SHOOTINGS, day_report)
+    from zoneinfo import ZoneInfo
+
+    def control(t):
+        return (
+            datetime.fromtimestamp(t, ZoneInfo("America/New_York")).date().isoformat()
+            not in SHOOTING_DAYS
+        )
+
+    day_report["control_posts"] = sum(control(r["time"]) for r in stream)
+    day_report["control_baseline"] = sum(
+        control(t)
+        for i, c in enumerate(day_groups)
+        if (t := review_time(c, i in links)) is not None
+    )
+    day_report["control_added"] = sum(
+        control(c.members[-1]["time"]) for c in extra_cards
+    )
+    day_report["window_mentions"] = {}
+    for name, (start, _, places) in SHOOTINGS.items():
+        t = datetime.fromisoformat(start).timestamp()
+        day_report["window_mentions"][name] = sum(
+            0 <= r["time"] - t <= 21600
+            and any(place in r["text"].lower() for place in places)
+            for r in stream
+        )
+    day_report.update(
+        test=len(stream), references=len(SHOOTINGS), excluded=len(days) - len(stream)
+    )
+    out["congress"] = day_report
+    out["nyc_shootings_2020"] = city_incidents(year=2020)
+    out["nyc_crashes_2020"] = city_incidents(True, year=2020)
     out["nyc_shootings"] = city_incidents()
     out["nyc_crashes"] = city_incidents(True)
     out["nyc_shootings_2021"] = city_incidents(year=2021)
@@ -391,7 +585,13 @@ def analyze(items):
         seen.add(uid)
         rows.append(dict(r, idx=i, time=time_ms(r) // 1000))
     groups = detect(rows, classify)
-    return review_cards(groups, consolidate(groups))
+    cards = review_cards(groups, consolidate(groups))
+    baseline = [
+        (c["reviewTime"], c["place"], c["kind"])
+        for c in cards
+        if c["reviewTime"] is not None
+    ]
+    return append_sparse(cards, sparse_reviews(rows, baseline))
 
 
 if __name__ == "__main__":
