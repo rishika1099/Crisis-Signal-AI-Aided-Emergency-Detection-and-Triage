@@ -231,6 +231,45 @@
     "metro_north": 158,
     "west": 268
   },
+  "early": {
+    "within30": 6,
+    "within60": 8,
+    "median_seconds": 1478.0,
+    "alerts": 136,
+    "matched": 11,
+    "repeat": 29,
+    "unmatched": 125,
+    "shootings": 7,
+    "seconds": {
+      "west": 9706,
+      "lax": 1181,
+      "metro_north": 3376,
+      "durham": 414,
+      "stem": 1383,
+      "brooklyn": 220,
+      "el_paso": 2785,
+      "dayton": 3676,
+      "saugus": 892,
+      "commerce": 9369,
+      "pier": 1478
+    },
+    "missed": 0
+  },
+  "review_audit": {
+    "unlocated_before": 23,
+    "unlocated_after": 21,
+    "filtered": {
+      "figurative help": 1,
+      "civic appeal": 1
+    },
+    "leads": 21,
+    "followups": 3,
+    "lost": 0,
+    "gained": 0,
+    "earlier": 1,
+    "delayed": 0,
+    "paired_saved_seconds": 206
+  },
   "holdout": {
     "volume": {
       "within30": 1,
@@ -325,6 +364,38 @@
       "thomas": 303,
       "woolsey": 57,
       "kincade": 0
+    },
+    "early": {
+      "within30": 2,
+      "within60": 2,
+      "median_seconds": 3603.0,
+      "alerts": 57,
+      "matched": 5,
+      "repeat": 3,
+      "unmatched": 52,
+      "shootings": 2,
+      "seconds": {
+        "marathon": 1443,
+        "mit": 3603,
+        "watertown": 243,
+        "thomas": 8620,
+        "woolsey": 12318
+      },
+      "missed": 1
+    },
+    "review_audit": {
+      "unlocated_before": 15,
+      "unlocated_after": 14,
+      "filtered": {
+        "figurative help": 1
+      },
+      "leads": 2,
+      "followups": 1,
+      "lost": 0,
+      "gained": 0,
+      "earlier": 1,
+      "delayed": 0,
+      "paired_saved_seconds": 356
     },
     "coverage": {
       "marathon": {
@@ -459,6 +530,36 @@
       "klamathon": 96,
       "saddle_ridge": 231
     },
+    "early": {
+      "within30": 0,
+      "within60": 1,
+      "median_seconds": 11628.5,
+      "alerts": 61,
+      "matched": 2,
+      "repeat": 1,
+      "unmatched": 59,
+      "shootings": 0,
+      "seconds": {
+        "lilac": 2589,
+        "saddle_ridge": 20668
+      },
+      "missed": 3
+    },
+    "review_audit": {
+      "unlocated_before": 25,
+      "unlocated_after": 20,
+      "filtered": {
+        "civic appeal": 2,
+        "figurative help": 3
+      },
+      "leads": 16,
+      "followups": 0,
+      "lost": 0,
+      "gained": 0,
+      "earlier": 0,
+      "delayed": 0,
+      "paired_saved_seconds": 0
+    },
     "test": 9026,
     "references": 5,
     "excluded": 403
@@ -572,6 +673,44 @@
       "cincinnati": 1687,
       "virginia_beach": 718
     },
+    "early": {
+      "within30": 0,
+      "within60": 3,
+      "median_seconds": 3614.5,
+      "alerts": 31,
+      "matched": 6,
+      "repeat": 6,
+      "unmatched": 25,
+      "shootings": 6,
+      "seconds": {
+        "parkland": 2256,
+        "santa_fe": 5063,
+        "annapolis": 3251,
+        "jacksonville": 4572,
+        "cincinnati": 3895,
+        "virginia_beach": 3334
+      },
+      "missed": 0
+    },
+    "review_audit": {
+      "unlocated_before": 61,
+      "unlocated_after": 9,
+      "filtered": {
+        "civic appeal": 30,
+        "figurative help": 19,
+        "figurative shot": 3
+      },
+      "leads": 9,
+      "followups": 3,
+      "lost": 0,
+      "gained": 0,
+      "earlier": 5,
+      "delayed": 0,
+      "paired_saved_seconds": 14568,
+      "control_posts": 13041,
+      "control_before": 23,
+      "control_after": 6
+    },
     "control_posts": 13041,
     "control_baseline": 23,
     "control_added": 0,
@@ -586,6 +725,208 @@
     "test": 27974,
     "references": 6,
     "excluded": 191
+  },
+  "fresh_us": {
+    "volume": {
+      "within30": 0,
+      "within60": 0,
+      "median_seconds": 8285.5,
+      "alerts": 126,
+      "matched": 2,
+      "repeat": 1,
+      "unmatched": 124,
+      "shootings": 2,
+      "seconds": {
+        "midland_odessa": 7901,
+        "pensacola": 8670
+      },
+      "missed": 9
+    },
+    "merged": {
+      "within30": 0,
+      "within60": 0,
+      "median_seconds": 8285.5,
+      "alerts": 125,
+      "matched": 2,
+      "repeat": 0,
+      "unmatched": 123,
+      "shootings": 2,
+      "seconds": {
+        "midland_odessa": 7901,
+        "pensacola": 8670
+      },
+      "missed": 9
+    },
+    "audit": {
+      "repeats": 1,
+      "late": 0,
+      "unlocated": 102,
+      "other": 21
+    },
+    "remaining": {
+      "repeats": 0,
+      "late": 0,
+      "unlocated": 102,
+      "other": 21
+    },
+    "lost": 0,
+    "delayed": 0,
+    "reasons": {
+      "shared details": 1
+    },
+    "reopened": 0,
+    "sparse": {
+      "within30": 0,
+      "within60": 0,
+      "median_seconds": 8576.0,
+      "alerts": 141,
+      "matched": 5,
+      "repeat": 1,
+      "unmatched": 136,
+      "shootings": 4,
+      "seconds": {
+        "dupont": 17602,
+        "midland_odessa": 7901,
+        "pensacola": 8576,
+        "boulder": 16801,
+        "buffalo": 8098
+      },
+      "missed": 6
+    },
+    "shooting_priority": {
+      "within30": 0,
+      "within60": 0,
+      "median_seconds": 8337.0,
+      "alerts": 132,
+      "matched": 4,
+      "repeat": 1,
+      "unmatched": 128,
+      "shootings": 4,
+      "seconds": {
+        "midland_odessa": 7901,
+        "pensacola": 8576,
+        "boulder": 16801,
+        "buffalo": 8098
+      },
+      "missed": 7
+    },
+    "pairs": 1,
+    "added_by_kind": {
+      "crash": 8,
+      "violence": 1,
+      "shooting": 7
+    },
+    "window_posts": {
+      "southaven": 811,
+      "midland_odessa": 395,
+      "pensacola": 1602,
+      "boulder": 1004,
+      "orange": 235,
+      "buffalo": 564,
+      "dupont": 1214,
+      "crozet": 1459,
+      "cayce": 16,
+      "miami": 1305,
+      "merrimack": 1048
+    },
+    "early": {
+      "within30": 0,
+      "within60": 0,
+      "median_seconds": 8337.0,
+      "alerts": 109,
+      "matched": 8,
+      "repeat": 4,
+      "unmatched": 101,
+      "shootings": 5,
+      "seconds": {
+        "dupont": 5478,
+        "crozet": 4542,
+        "miami": 9725,
+        "midland_odessa": 7197,
+        "pensacola": 8576,
+        "boulder": 13013,
+        "orange": 12076,
+        "buffalo": 8098
+      },
+      "missed": 3
+    },
+    "review_audit": {
+      "unlocated_before": 102,
+      "unlocated_after": 49,
+      "filtered": {
+        "figurative help": 28,
+        "civic appeal": 25
+      },
+      "leads": 21,
+      "followups": 1,
+      "lost": 0,
+      "gained": 3,
+      "earlier": 3,
+      "delayed": 0,
+      "paired_saved_seconds": 16616,
+      "control_posts": 25724,
+      "control_before": 71,
+      "control_after": 46
+    },
+    "test": 53781,
+    "excluded": 3667,
+    "references": 11
+  },
+  "nyc_shootings_2019": {
+    "reference": 777,
+    "raw": {
+      "alerts": 15518,
+      "matched": 537,
+      "unmatched": 14981,
+      "missed": 240,
+      "median_signed_seconds": 55.0
+    },
+    "grouped": {
+      "alerts": 15339,
+      "matched": 537,
+      "unmatched": 14802,
+      "missed": 240,
+      "median_signed_seconds": 55.0,
+      "lost": 0,
+      "gained": 0
+    },
+    "tight": {
+      "alerts": 15512,
+      "matched": 537,
+      "unmatched": 14975,
+      "missed": 240,
+      "median_signed_seconds": 55.0,
+      "lost": 0,
+      "gained": 0
+    }
+  },
+  "nyc_crashes_2019": {
+    "reference": 17843,
+    "raw": {
+      "alerts": 30440,
+      "matched": 10387,
+      "unmatched": 20053,
+      "missed": 7456,
+      "median_signed_seconds": 42.0
+    },
+    "grouped": {
+      "alerts": 30223,
+      "matched": 10380,
+      "unmatched": 19843,
+      "missed": 7463,
+      "median_signed_seconds": 42.0,
+      "lost": 7,
+      "gained": 0
+    },
+    "tight": {
+      "alerts": 30419,
+      "matched": 10386,
+      "unmatched": 20033,
+      "missed": 7457,
+      "median_signed_seconds": 42.0,
+      "lost": 1,
+      "gained": 0
+    }
   },
   "nyc_shootings_2020": {
     "reference": 1531,

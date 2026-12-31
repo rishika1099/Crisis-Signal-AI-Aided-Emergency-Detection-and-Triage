@@ -16,9 +16,53 @@ The first command caches historical NYC records, TREC-IS assessments, CrisisBenc
 
 The dashboard includes the full review queue, a watch filter, role estimates, report timelines, a post graph and an account graph. The first 50 reports and up to 120 links are shown in the post graph. The account view displays up to 30 accounts by weighted degree. Node size encodes PageRank and color indicates Louvain community. Selecting a node shows betweenness. A high rank measures structural prominence only.
 
+## Early review and unlocated appeals
+
+Run the fetch command again for the additional historical dates. The dashboard opens on **Current review queue**. Batch output uses non-null `reviewTime` for the current queue and `previousTime` for the previous full sparse queue. **Filtered appeals and idioms** retains excluded cards with `filteredReason`. No locations are inferred from a political account's identity or constituency.
+
+On the six earlier shooting days, 61 of 68 unmatched cards had no location. Reviewing the trigger text revealed 56 unlocated uses of "help us", including political appeals. The new rule set aside 30 civic appeals, 19 figurative requests and three figurative uses of "shot". It preserved nine unlocated reviews. The rule checks for physical danger, 911 and immediate distress first. These heuristics can still misread a real plea. An unlocated alert cannot match the location-based benchmark, so preservation of reference recall alone cannot validate this filter.
+
+The detector also surfaces a local report when a current-event cue and a hazard occur near a place in the same clause. A repost can trigger a provisional card but does not count as independent evidence. Earlier reviews at the same place and hazard limit new bulletins for 24 hours. The baseline detector remains active. Later evidence with matching text, post or URL within two hours links to the bulletin through `followupOf`. We count both reviews. Folding the later card delayed an original Brooklyn match because its first bulletin predated the reference window. The final policy keeps every previously located review.
+
+| Replay | Matches before and after | Reviews | Unlocated | Unmatched |
+| --- | ---: | ---: | ---: | ---: |
+| Earlier congressional shooting dates | 6 to 6 of 6 | 74 to 31 | 61 to 9 | 68 to 25 |
+| Additional US dates | 5 to 8 of 11 | 141 to 109 | 102 to 49 | 136 to 101 |
+| Original eleven | 11 to 11 of 11 | 117 to 136 | 23 to 21 | 106 to 125 |
+| Massachusetts and California | 5 to 5 of 6 | 56 to 57 | 15 to 14 | 51 to 52 |
+| Prior TREC cases | 2 to 2 of 5 | 50 to 61 | 25 to 20 | 48 to 59 |
+
+The prior six shooting dates informed rule development. Median first match fell from 70.6 to 60.2 minutes. Five matches came earlier and three arrived within an hour, up from one. The count of repeat matches increased from one to six. Total review volume increased in the three event-selected archives. The filter works best in streams rich in civic appeals.
+
+### Additional US dates
+
+The additional [Tweets of Congress archive](https://github.com/alexlitel/congresstweets) replay contains 53,781 posts after earlier normalized text and date exclusions. It includes six shootings, three rail crashes, a pedestrian bridge collapse and gas explosions. We included the day after Orange to cover its six-hour window and removed a comparison day overlapping Cincinnati. Reviews on the remaining comparison dates fell from 71 to 46 across 25,724 posts. The model fit excluded these events. After the first evaluation we kept all linked follow-ups to correct the Brooklyn regression in development. A fresh replication is needed before making deployment claims.
+
+| Incident | Previous minutes | Current minutes |
+| --- | ---: | ---: |
+| Southaven | Miss | Miss |
+| Midland and Odessa | 131.7 | 120.0 |
+| Pensacola | 142.9 | 142.9 |
+| Boulder | 280.0 | 216.9 |
+| Orange | Miss | 201.3 |
+| Buffalo | 135.0 | 135.0 |
+| DuPont | 293.4 | 91.3 |
+| Crozet | Miss | 75.7 |
+| Cayce | Miss | Miss |
+| Miami | Miss | 162.1 |
+| Merrimack Valley | Miss | Miss |
+
+Three of five previously matched cases arrived earlier and two were unchanged. Their mean saving was 55.4 minutes, driven by DuPont. None of the eight matches arrived within an hour. The archive had no literal Southaven or Cayce mentions during their windows. The Merrimack Valley miss needs better handling of multi-town reports. Congressional accounts can post reactions hours after an event. The six-hour window measures the combined archive and detector delay. The new collapse category contributed one match. Unmatched cards include other real incidents. The [aggregate report](../results/incidents.json) records each first-match delay in seconds, including the comparison with the previous full sparse queue.
+
+Approximate times come from the FBI studies for [2019](https://www.fbi.gov/file-repository/reports-and-publications/active-shooter-incidents-in-the-us-2019-042820.pdf), [2021](https://www.fbi.gov/file-repository/reports-and-publications/active-shooter-incidents-in-the-us-2021-052422.pdf) and [2022](https://www.fbi.gov/file-repository/reports-and-publications/active-shooter-incidents-in-the-us-2022-042623.pdf), and NTSB reports for [DuPont](https://www.ntsb.gov/investigations/Pages/RRD18MR001.aspx), [Crozet](https://data.ntsb.gov/Docket/?NTSBNumber=HWY18MH005), [Cayce](https://www.ntsb.gov/investigations/AccidentReports/Reports/RAR1902.pdf), [Miami](https://www.ntsb.gov/investigations/Pages/HWY18MH009.ASPX) and the [Merrimack Valley](https://www.ntsb.gov/investigations/pages/PLD18MR003.aspx).
+
+### Routine incident coverage
+
+The archived social events are unusually newsworthy. We separately repeated the NYC record linkage check below on 2019 shootings and June 2019 traffic crashes. Individual entries matched 537 of 777 shooting references and 10,387 of 17,843 crash references. Tight grouping retained the shooting matches but lost one crash. Broader grouping lost seven crash matches. These records provide a separate test of linkage. They cannot estimate social detection recall for routine crashes, assaults or medical calls.
+
 ## Sparse reports and localities
 
-Run the fetch command again to cache the smaller US locality index, historical tweets, traffic sample and 2020 city records. The dashboard opens with the merged queue plus sparse shooting reports. Select **Include all sparse reports** for other hazards. The displayed graphs cover the original eleven-event stream. Expand **Compare detection methods** for the separate replays.
+Run the fetch command again to cache the smaller US locality index, historical tweets, traffic sample and 2020 city records. Select **Previous full queue** for the earlier sparse policy. The displayed graphs cover the original eleven-event stream. Expand **Compare detection methods** for the separate replays.
 
 The new tier supplements the existing classifier. It considers smaller US places down to a GeoNames population threshold of 1,000, joined place tags, selected campus aliases and nearby hazard phrases. For example, an earlier city in a list should not override a shooting explicitly located at a campus. Missing coordinates, ambiguous names across states, incomplete neighborhood coverage and abbreviations can still lead to errors.
 
@@ -33,7 +77,7 @@ A prior review at the same normalized place and hazard blocks an additional spar
 | New TREC cases | 0/5 | 2/5 | 31 to 50 | 1 |
 | Congressional shooting days | 3/6 | 6/6 | 70 to 74 | 1 |
 
-The original eleven had five earlier first matches. Both development shootings in Massachusetts were recovered. Kincade had no posts in the window. Adding only sparse shootings gave 3/6 on the earlier six with 29 reviews. The broader option added 25 fire and two crash cards beyond that. The dashboard defaults to the shooting option to limit extra work. All expanded results include every sparse category. The model fitting set stayed fixed. The prior six informed the new rules, including the MIT alias.
+The original eleven had five earlier first matches. Both development shootings in Massachusetts were recovered. Kincade had no posts in the window. Adding only sparse shootings gave 3/6 on the earlier six with 29 reviews. The broader option added 25 fire and two crash cards beyond that. The earlier dashboard default included sparse shootings only. All expanded results include every sparse category. The model fitting set stayed fixed. The prior six informed the new rules, including the MIT alias.
 
 ### New US incident tests
 
